@@ -97,6 +97,10 @@ ul.plan{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:14px}
 .ltext{font-size:17px;margin:14px 2px}
 .dots{display:flex;justify-content:center;gap:6px;margin:6px 0}
 .dots i{width:8px;height:8px;border-radius:50%;background:#3a372f}.dots i.on{background:var(--acc)}
+.acctchip{padding:6px 12px;font-size:14px;border-radius:999px}
+.acctrow{padding:6px 0;border-top:1px solid rgba(128,128,128,.25);margin-top:6px;align-items:center}
+.acctdel{padding:6px 10px;margin-left:6px}
+#acctPanel input{min-width:0;font-size:16px;padding:9px 10px;border-radius:10px;border:1px solid rgba(128,128,128,.5);background:transparent;color:inherit}
 </style>
 </head>
 <body>
@@ -104,7 +108,8 @@ ul.plan{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:14px}
 
 <!-- HOME -->
 <div id="home">
-  <h1>go1d</h1>
+  <div class="row" style="align-items:center"><h1 class="sp" style="margin:0">go1d</h1><button id="acctBtn" class="acctchip"></button></div>
+  <div class="card hide" id="acctPanel"></div>
   <p class="sub">A small offline Go (weiqi) trainer for 9x9 boards. Lessons, puzzles and a bot for each of 4 stages, from 20 kyu to 1 dan.</p>
   <div class="card">
     <div class="row"><div><div class="mute">Continue where you left off</div><div class="big" id="contTitle"></div></div><div class="sp"></div><div id="streak" class="big"></div></div>
@@ -514,7 +519,17 @@ var LESSONS = [{"stage":1,"id":"l1-liberties","title":"Liberties","blurb":"What 
 (function(){
 var E = window.GoEngine, N = 9, B = 1, W = 2;
 var $ = function(id){return document.getElementById(id);};
-var KEY = 'go9p.v1';
+/* ---------- Accounts (name only, no password; per device) ---------- */
+var ACCTS_KEY = 'go1d.accts', ACT_KEY = 'go1d.acct';
+function cleanName(n){ return String(n || '').replace(/[^A-Za-z0-9 _\-\u00C0-\u1EF9]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20); }
+function readAccts(){ var a = []; try { a = JSON.parse(localStorage.getItem(ACCTS_KEY) || '[]'); } catch (e) {} if (!Array.isArray(a)) a = []; a = a.map(cleanName).filter(Boolean); if (!a.length) a = ['leo']; return a; }
+var accts = readAccts(), acct = 'leo';
+try { var wantA = cleanName(localStorage.getItem(ACT_KEY)); if (wantA) { var hit = accts.filter(function(x){ return x.toLowerCase() === wantA.toLowerCase(); })[0]; acct = hit || accts[0]; } else acct = accts.filter(function(x){ return x.toLowerCase() === 'leo'; })[0] || accts[0]; } catch (e) {}
+function saveAccts(){ try { localStorage.setItem(ACCTS_KEY, JSON.stringify(accts)); localStorage.setItem(ACT_KEY, acct); } catch (e) {} }
+saveAccts();
+function acctSuffix(n){ return n.toLowerCase() === 'leo' ? '' : '.' + encodeURIComponent(n.toLowerCase()); }
+var SUF = acctSuffix(acct);
+var KEY = 'go9p.v1' + SUF, GUIDE_KEY = 'go9p.guide' + SUF;
 var save = {solved:{}, missed:[], streak:0, best:0, lastDaily:'', lessons:{}};
 try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); for (var k in o) save[k] = o[k]; } } catch (e) {}
 if (!save.lessons) save.lessons = {};
@@ -538,6 +553,16 @@ var STAGES = [
 ];
 function stageLessons(s){ return LESSONS.filter(function(l){return l.stage === s;}); }
 function stagePuzzles(s){ return PUZZLES.filter(function(p){return (p.stage || 1) === s;}); }
+/* One-time starting progress for leo on a brand-new device: stage 1-2 lessons and stage 2 puzzles done. */
+(function seedLeo(){
+  try {
+    if (acct.toLowerCase() !== 'leo' || localStorage.getItem(KEY) || localStorage.getItem('go1d.seeded')) return;
+    var t = Date.now();
+    LESSONS.forEach(function(l){ if (l.stage <= 2) save.lessons[l.id] = t; });
+    PUZZLES.forEach(function(p){ if ((p.stage || 1) === 2) save.solved[p.id] = t; });
+    persist(); localStorage.setItem('go1d.seeded', '1');
+  } catch (e) {}
+})();
 
 /* ---------- Home ---------- */
 function nextPuzzle(){ for (var i = 0; i < PUZZLES.length; i++) if (!save.solved[PUZZLES[i].id]) return PUZZLES[i]; return null; }
@@ -822,7 +847,7 @@ $('ansBtn').onclick = function(){
 
 
 /* ---------- Game vs bot ---------- */
-var GKEY = 'go9p.game', KOMI = 7, game = null, gs = null, gBusy = false, gPrev = null, gConfirm = '';
+var GKEY = 'go9p.game' + SUF, KOMI = 7, game = null, gs = null, gBusy = false, gPrev = null, gConfirm = '';
 var STAGE_BOT = {1:{level:1, name:'Beginner bot', note:'Makes simple mistakes. A good first opponent.'}, 2:{level:3, name:'Normal bot', note:'Saves stones, avoids self-atari, looks one move ahead.'}, 3:{level:4, name:'Fighting bot', note:'Tries thousands of random games to choose a move. Takes a few seconds.'}, 4:{level:5, name:'Whole-board bot', note:'Thinks longer and responds to ataris. Takes several seconds.'}};
 function botStage(lv){ return lv === 1 ? 1 : lv === 3 ? 2 : lv === 4 ? 3 : 4; }
 try { var rg = localStorage.getItem(GKEY); if (rg) game = JSON.parse(rg); } catch (e) {}
@@ -978,10 +1003,10 @@ var guideSel = {1:true, 2:true, 3:false, 4:false}, guideOpen = {};
 function guideLoad(){
   var def = {}; var bs = game ? botStage(game.level) : 2;
   for (var i = 1; i <= 4; i++) def[i] = i <= bs;
-  try { var r = localStorage.getItem('go9p.guide'); if (r) { var o = JSON.parse(r); if (o && o.sel) { for (var k in o.sel) def[k] = !!o.sel[k]; } if (o && o.open) guideOpen = o.open; } } catch (e) {}
+  try { var r = localStorage.getItem(GUIDE_KEY); if (r) { var o = JSON.parse(r); if (o && o.sel) { for (var k in o.sel) def[k] = !!o.sel[k]; } if (o && o.open) guideOpen = o.open; } } catch (e) {}
   guideSel = def;
 }
-function guideSave(){ try { localStorage.setItem('go9p.guide', JSON.stringify({sel:guideSel, open:guideOpen, t:Date.now()})); } catch (e) {} scheduleSync(); }
+function guideSave(){ try { localStorage.setItem(GUIDE_KEY, JSON.stringify({sel:guideSel, open:guideOpen, t:Date.now()})); } catch (e) {} scheduleSync(); }
 function guideDia(g){
   if (g.d) return g.d;
   if (!g.ref) return null;
@@ -1079,7 +1104,7 @@ $('cBack').onclick = function(){ if (chBack === 'stage') openStage(curStage, 'pu
 /* ---------- Cross-device sync (artifact db, private per person; off elsewhere) ---------- */
 var syncDoc = null, syncTimer = null, syncBusy = false, syncAgain = false, syncMerging = false, syncState = 'off';
 function dnum(s){ var a = String(s || '').split('-'); return a.length === 3 ? (+a[0]) * 10000 + (+a[1]) * 100 + (+a[2]) : 0; }
-function readGuide(){ try { return JSON.parse(localStorage.getItem('go9p.guide') || 'null'); } catch (e) { return null; } }
+function readGuide(){ try { return JSON.parse(localStorage.getItem(GUIDE_KEY) || 'null'); } catch (e) { return null; } }
 function syncSig(o){ return JSON.stringify({save:o.save, guide:o.guide}); }
 function mergeRemote(rem){
   if (!rem || !rem.save) return false;
@@ -1091,12 +1116,12 @@ function mergeRemote(rem){
   if (dnum(r.lastDaily) > dnum(save.lastDaily)) { save.lastDaily = r.lastDaily; save.streak = r.streak || 0; ch = true; }
   if ((r.best || 0) > (save.best || 0)) { save.best = r.best; ch = true; }
   var lg = readGuide();
-  if (rem.guide && rem.guide.t && (!lg || !lg.t || rem.guide.t > lg.t)) { try { localStorage.setItem('go9p.guide', JSON.stringify(rem.guide)); } catch (e) {} guideLoad(); ch = true; }
+  if (rem.guide && rem.guide.t && (!lg || !lg.t || rem.guide.t > lg.t)) { try { localStorage.setItem(GUIDE_KEY, JSON.stringify(rem.guide)); } catch (e) {} guideLoad(); ch = true; }
   return ch;
 }
 function showSync(){
   var n = $('syncNote'); if (!n) return;
-  n.textContent = syncState === 'on' ? 'Progress syncs across your devices (this Claude account).' : syncState === 'err' ? 'Sync paused (offline?). Progress is still saved on this device.' : 'Progress is saved on this device only.';
+  n.textContent = syncState === 'on' ? 'Progress syncs across your devices (this Claude account).' : syncState === 'err' ? 'Sync paused (offline?). Progress is still saved on this device.' : 'Progress is saved on this device (account: ' + acct + ').';
 }
 function syncNow(){
   if (!syncDoc) return Promise.resolve();
@@ -1116,11 +1141,48 @@ function scheduleSync(){ if (!syncDoc) return; clearTimeout(syncTimer); syncTime
   var cl = window.claude; if (!cl || !cl.use) return;
   Promise.all([cl.use('db'), cl.use('user')]).then(function(a){
     if (!a[0] || !a[1]) return null;
-    return a[1].id().then(function(id){ if (!id) return null; syncDoc = a[0].doc('data/users/' + id + '/progress'); return syncNow(); });
+    return a[1].id().then(function(id){ if (!id) return null; syncDoc = a[0].doc('data/users/' + id + '/progress' + SUF); return syncNow(); });
   }).catch(function(){});
   document.addEventListener('visibilitychange', function(){ if (!document.hidden && syncDoc) syncNow(); });
 })();
-window.__go = {winning: function(){ return solver.winningMoves(S, dLeft); }, cells: function(){ return solver.cells.slice(); }, state: function(){ return {b: Array.prototype.slice.call(S.b), dLeft: dLeft, finished: finished}; }, openStage: openStage, openPuzzle: openPuzzle, game: function(){ return game; }, choice: function(){ return chCur; }};
+
+function renderAcct(){
+  var b = $('acctBtn'); if (b) b.textContent = '\uD83D\uDC64 ' + acct + ' \u25BE';
+  var p = $('acctPanel'); if (!p) return;
+  var h = '<div class="mute">Accounts on this device (name only, no password)</div>';
+  accts.forEach(function(n, i){
+    var on = n === acct;
+    h += '<div class="row acctrow"><div class="sp big">' + esc(n) + (on ? ' <span class="mute">\u00B7 current</span>' : '') + '</div>' + (on ? '' : '<button data-sw="' + i + '">Switch</button>') + (accts.length > 1 ? '<button data-del="' + i + '" class="acctdel" aria-label="Delete ' + esc(n) + '">\u2715</button>' : '') + '</div>';
+  });
+  h += '<div class="row" style="margin-top:10px"><input id="acctNew" maxlength="20" placeholder="New account name" autocomplete="off" class="sp"><button class="pri" id="acctAdd">Add</button></div><div class="mute" id="acctMsg" style="margin-top:6px"></div>';
+  p.innerHTML = h;
+  Array.prototype.forEach.call(p.querySelectorAll('[data-sw]'), function(x){ x.onclick = function(){ switchAcct(accts[+x.getAttribute('data-sw')]); }; });
+  Array.prototype.forEach.call(p.querySelectorAll('[data-del]'), function(x){ x.onclick = function(){ delAcct(accts[+x.getAttribute('data-del')]); }; });
+  $('acctAdd').onclick = addAcct;
+  $('acctNew').onkeydown = function(e){ if (e.key === 'Enter') addAcct(); };
+}
+function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function acctMsg(t){ var m = $('acctMsg'); if (m) m.textContent = t; }
+function switchAcct(n){ acct = n; saveAccts(); location.reload(); }
+function addAcct(){
+  var n = cleanName($('acctNew').value);
+  if (!n) { acctMsg('Type a name first.'); return; }
+  if (accts.some(function(x){ return x.toLowerCase() === n.toLowerCase(); })) { acctMsg('That name already exists.'); return; }
+  accts.push(n); acct = n; saveAccts(); location.reload();
+}
+var delArm = '';
+function delAcct(n){
+  if (accts.length < 2) return;
+  if (delArm !== n) { delArm = n; acctMsg('Tap \u2715 again to delete "' + n + '" and its progress.'); return; }
+  var suf = acctSuffix(n);
+  try { localStorage.removeItem('go9p.v1' + suf); localStorage.removeItem('go9p.game' + suf); localStorage.removeItem('go9p.guide' + suf); } catch (e) {}
+  accts = accts.filter(function(x){ return x !== n; });
+  if (n === acct) { acct = accts.filter(function(x){ return x.toLowerCase() === 'leo'; })[0] || accts[0]; saveAccts(); location.reload(); return; }
+  saveAccts(); delArm = ''; renderAcct();
+}
+$('acctBtn').onclick = function(){ var p = $('acctPanel'); if (p.classList.contains('hide')) { delArm = ''; renderAcct(); p.classList.remove('hide'); } else p.classList.add('hide'); };
+renderAcct();
+window.__go = {accts:function(){return accts.slice();}, acct:function(){return acct;}, winning: function(){ return solver.winningMoves(S, dLeft); }, cells: function(){ return solver.cells.slice(); }, state: function(){ return {b: Array.prototype.slice.call(S.b), dLeft: dLeft, finished: finished}; }, openStage: openStage, openPuzzle: openPuzzle, game: function(){ return game; }, choice: function(){ return chCur; }};
 renderHome();
 })();
 try { if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js'); } catch (e) {}
