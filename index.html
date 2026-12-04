@@ -1121,7 +1121,7 @@ function mergeRemote(rem){
 }
 function showSync(){
   var n = $('syncNote'); if (!n) return;
-  n.textContent = syncState === 'on' ? 'Progress syncs across your devices (this Claude account).' : syncState === 'err' ? 'Sync paused (offline?). Progress is still saved on this device.' : 'Progress is saved on this device (account: ' + acct + ').';
+  n.textContent = syncState === 'on' ? 'Progress syncs across your devices (account: ' + acct + ').' : syncState === 'err' ? 'Sync paused (offline?). Progress is still saved on this device (account: ' + acct + ').' : 'Progress is saved on this device (account: ' + acct + ').';
 }
 function syncNow(){
   if (!syncDoc) return Promise.resolve();
@@ -1137,12 +1137,33 @@ function syncNow(){
   }).then(function(){ syncState = 'on'; showSync(); }, function(){ syncState = 'err'; showSync(); }).then(function(){ syncBusy = false; if (syncAgain) { syncAgain = false; scheduleSync(); } });
 }
 function scheduleSync(){ if (!syncDoc) return; clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, 1500); }
+var SB_URL = 'https://jhmdfcyehbcfhbxpwtcn.supabase.co', SB_KEY = 'sb_publishable_EbmtHuj_MbRHhHiPBJSUQQ_dbHBZN7T';
+function sbDoc(name){
+  var base = SB_URL + '/rest/v1/progress', H = {apikey: SB_KEY};
+  return {
+    get: function(){
+      return fetch(base + '?select=data&name=eq.' + encodeURIComponent(name), {headers: H}).then(function(r){
+        if (!r.ok) throw new Error('get ' + r.status);
+        return r.json();
+      }).then(function(rows){ var d = rows && rows[0] ? rows[0].data : null; return {exists: !!d, data: function(){ return d; }}; });
+    },
+    set: function(obj){
+      return fetch(base + '?on_conflict=name', {method: 'POST', headers: {apikey: SB_KEY, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal'}, body: JSON.stringify({name: name, data: obj, updated_at: new Date().toISOString()})}).then(function(r){ if (!r.ok) throw new Error('set ' + r.status); });
+    }
+  };
+}
+function sbDelete(name){ try { fetch(SB_URL + '/rest/v1/progress?name=eq.' + encodeURIComponent(name), {method: 'DELETE', headers: {apikey: SB_KEY}}).catch(function(){}); } catch (e) {} }
 (function initSync(){
-  var cl = window.claude; if (!cl || !cl.use) return;
-  Promise.all([cl.use('db'), cl.use('user')]).then(function(a){
-    if (!a[0] || !a[1]) return null;
-    return a[1].id().then(function(id){ if (!id) return null; syncDoc = a[0].doc('data/users/' + id + '/progress' + SUF); return syncNow(); });
-  }).catch(function(){});
+  var cl = window.claude;
+  if (cl && cl.use) {
+    Promise.all([cl.use('db'), cl.use('user')]).then(function(a){
+      if (!a[0] || !a[1]) return null;
+      return a[1].id().then(function(id){ if (!id) return null; syncDoc = a[0].doc('data/users/' + id + '/progress' + SUF); return syncNow(); });
+    }).catch(function(){});
+  } else if (/^https?:/.test(location.protocol) && typeof fetch === 'function') {
+    syncDoc = sbDoc(acct.toLowerCase()); syncNow();
+    window.addEventListener('online', function(){ syncNow(); });
+  }
   document.addEventListener('visibilitychange', function(){ if (!document.hidden && syncDoc) syncNow(); });
 })();
 
@@ -1176,6 +1197,7 @@ function delAcct(n){
   if (delArm !== n) { delArm = n; acctMsg('Tap \u2715 again to delete "' + n + '" and its progress.'); return; }
   var suf = acctSuffix(n);
   try { localStorage.removeItem('go9p.v1' + suf); localStorage.removeItem('go9p.game' + suf); localStorage.removeItem('go9p.guide' + suf); } catch (e) {}
+  sbDelete(n.toLowerCase());
   accts = accts.filter(function(x){ return x !== n; });
   if (n === acct) { acct = accts.filter(function(x){ return x.toLowerCase() === 'leo'; })[0] || accts[0]; saveAccts(); location.reload(); return; }
   saveAccts(); delArm = ''; renderAcct();
