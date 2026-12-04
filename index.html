@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#1b1a17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Go Path">
+<title>Go Path to 1 Dan</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Go 1 Dan">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+:root{--bg:#1b1a17;--card:#2a2824;--ink:#f1ece2;--mute:#a79f90;--acc:#e8b04a;--ok:#6fbf73;--bad:#e0675a;--wood:#d9a85b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:480px;margin:0 auto;padding:14px 14px 32px}
+h1{font-size:22px;margin:6px 0 2px}
+h2{font-size:18px;margin:0}
+.sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px}
+.row{display:flex;align-items:center;gap:10px}
+.sp{flex:1}
+.big{font-size:19px;font-weight:650}
+.mute{color:var(--mute);font-size:14px}
+button{font:inherit;color:var(--ink);background:#3a372f;border:0;border-radius:12px;padding:12px 14px;min-height:44px}
+button.pri{background:var(--acc);color:#2a2000;font-weight:650}
+button:disabled{opacity:.4}
+.bar{height:8px;background:#3a372f;border-radius:6px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--ok);width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{width:42px;height:42px;padding:0;border-radius:12px;background:#3a372f;font-weight:600}
+.chip.done{background:var(--ok);color:#10260f}
+.chip.miss{box-shadow:inset 0 0 0 2px var(--bad)}
+.stage{display:block;width:100%;text-align:left;padding:14px;margin-bottom:10px;border-radius:16px;background:var(--card)}
+.stage .k{color:var(--acc);font-weight:650;font-size:14px}
+.stage.soon{opacity:.75}
+.tabs{display:flex;gap:6px;margin:10px 0 12px}
+.tabs button{flex:1;padding:10px 6px}
+.tabs button.on{background:var(--acc);color:#2a2000;font-weight:650}
+.lesson{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-bottom:8px;background:var(--card);border-radius:14px;padding:12px 14px}
+.lesson .ck{width:26px;height:26px;border-radius:50%;background:#3a372f;display:grid;place-items:center;font-size:14px;flex:none}
+.lesson.done .ck{background:var(--ok);color:#10260f}
+.sec{font-weight:650;margin:14px 0 2px}
+#board,#dia{width:100%;display:block;touch-action:manipulation;border-radius:12px;background:var(--wood)}
+#dia{max-width:360px;margin:0 auto}
+.msg{min-height:74px;margin:12px 0 10px}
+.msg b{font-size:18px}
+.msg.ok b{color:var(--ok)}.msg.bad b{color:var(--bad)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btns button{flex:1;min-width:30%}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.top .t{flex:1;text-align:center;font-weight:650}
+.hide{display:none!important}
+.gcols{display:block}
+#guide{position:fixed;top:0;right:0;bottom:0;width:min(90vw,360px);background:#201e1b;box-shadow:-10px 0 28px #000a;transform:translateX(105%);visibility:hidden;transition:transform .2s,visibility 0s .2s;overflow:auto;padding:calc(12px + env(safe-area-inset-top)) 12px 28px;z-index:20}
+#guide.open{transform:none;visibility:visible;transition:transform .2s}
+.ghead{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:8px}
+.gst{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.gst label{display:flex;align-items:center;gap:8px;background:#3a372f;border-radius:10px;padding:9px 10px;font-size:14px;min-height:44px}
+.gst input{width:20px;height:20px;accent-color:var(--acc);flex:none}
+.gst label.on{box-shadow:inset 0 0 0 2px var(--acc)}
+.gbox{border:2px solid var(--gc);border-radius:16px;padding:8px;margin:12px 0 0}
+.gbox.do{--gc:var(--ok)}.gbox.avoid{--gc:var(--bad)}.gbox.think{--gc:var(--acc)}
+.gsec{font-weight:700;margin:2px 4px 8px;font-size:15px;color:var(--gc)}
+.gi{background:var(--card);border-radius:12px;margin-bottom:6px;overflow:hidden}
+.gi:last-child{margin-bottom:0}
+.gi .gh{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border-radius:0;padding:10px 12px;min-height:44px}
+.gi .gh b{flex:1;font-size:14px;line-height:1.25}
+.gi .gh .ch{color:var(--mute);font-size:12px;transition:transform .15s}
+.gi.open .gh .ch{transform:rotate(180deg)}
+.gi .gb{display:none;gap:10px;align-items:flex-start;padding:0 12px 12px}
+.gi.open .gb{display:flex}
+.gi svg{width:92px;flex:none;border-radius:6px}
+.gi .gt{flex:1;min-width:0}
+.gi .gb{flex-wrap:wrap}
+.gx{flex-basis:100%;display:flex;gap:8px}
+.gxi{flex:none;width:112px;border:2px solid var(--ok);border-radius:10px;padding:4px;text-align:center;font-size:12px;color:var(--ink)}
+.gxi svg{width:100%;display:block;margin:0 0 4px;border-radius:6px}
+.gi p{margin:0;font-size:13px;line-height:1.35;color:#d8d2c4}
+.tg{font-size:11px;font-weight:700;border-radius:6px;padding:2px 6px;color:#10150f}
+.tg.do{background:var(--ok)}.tg.avoid{background:var(--bad)}.tg.think{background:var(--acc)}
+.tg.st{background:#4a463c;color:var(--ink)}
+@media(min-width:860px){
+ body.ingame .wrap{max-width:920px}
+ .gcols{display:grid;grid-template-columns:minmax(0,470px) minmax(0,1fr);gap:16px;align-items:start}
+ #guide{position:sticky;top:8px;transform:none;visibility:visible;width:auto;max-height:calc(100vh - 16px);box-shadow:none;border-radius:16px;background:#201e1b;transition:none}
+ #gGuideBtn,#guideClose{display:none}
+}
+.ghost{animation:gf .8s ease-out forwards;pointer-events:none}@keyframes gf{from{opacity:1}to{opacity:0}}
+.pulse{animation:p 1s infinite}@keyframes p{50%{opacity:.35}}
+ul.plan{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:14px}
+.ltext{font-size:17px;margin:14px 2px}
+.dots{display:flex;justify-content:center;gap:6px;margin:6px 0}
+.dots i{width:8px;height:8px;border-radius:50%;background:#3a372f}.dots i.on{background:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HOME -->
+<div id="home">
+  <h1>Go Path to 1 Dan</h1>
+  <p class="sub">Lessons, puzzles and play, one stage at a time. Works offline once installed.</p>
+  <div class="card">
+    <div class="row"><div><div class="mute">Continue where you left off</div><div class="big" id="contTitle"></div></div><div class="sp"></div><div id="streak" class="big"></div></div>
+    <div class="row" style="margin-top:12px"><button class="pri sp" id="contBtn">Continue</button></div>
+  </div>
+  <div class="card hide" id="resumeCard"><div class="mute">Game in progress</div><div class="big" id="resumeTitle"></div><div class="row" style="margin-top:12px"><button class="pri sp" id="resumeBtn">Resume game</button></div></div>
+  <div id="stages"></div>
+  <p class="mute" id="syncNote" style="text-align:center;margin-top:14px">Progress is saved on this device only.</p>
+</div>
+
+<!-- STAGE -->
+<div id="stage" class="hide">
+  <div class="top"><button id="stBack">‹ Home</button><div class="t" id="stTitle"></div><div style="width:64px"></div></div>
+  <div class="tabs" id="tabs"><button data-t="lessons">Lessons</button><button data-t="puzzles">Puzzles</button><button data-t="play">Play</button></div>
+  <div id="tabBody"></div>
+</div>
+
+<!-- LESSON -->
+<div id="lesson" class="hide">
+  <div class="top"><button id="lsBack">‹ Back</button><div class="t" id="lsTitle"></div><div style="width:64px"></div></div>
+  <svg id="dia" role="img" aria-label="Diagram"></svg>
+  <div class="ltext" id="lsText"></div>
+  <div class="dots" id="lsDots"></div>
+  <div class="btns"><button id="lsPrev">‹ Prev</button><button id="lsNext" class="pri">Next ›</button></div>
+  <div class="btns" style="margin-top:8px"><button id="lsPractice" class="hide"></button></div>
+  <div class="btns" style="margin-top:8px"><a id="lsVideo" class="hide" target="_blank" rel="noopener" style="display:block;width:100%;text-align:center;padding:14px;border-radius:14px;background:var(--card);color:var(--fg,#eee);text-decoration:none;font-weight:600"></a></div>
+</div>
+
+<!-- GAME -->
+<div id="game" class="hide">
+  <div class="top"><button id="gBack">‹ Back</button><div class="t" id="gTitle"></div><button id="gGuideBtn" style="min-width:64px">Guide</button></div>
+  <div class="gcols"><div class="gleft">
+  <svg id="gboard" viewBox="0 0 388 388" style="width:100%;display:block;border-radius:12px;background:#d9a85b;touch-action:manipulation" role="img" aria-label="Go board"></svg>
+  <div class="msg" id="gmsg"></div>
+  <div class="btns"><button id="gPass">Pass</button><button id="gUndo">Undo</button></div>
+  <div class="btns" style="margin-top:8px"><button id="gRestart">Restart</button><button id="gResign">Resign</button></div>
+  </div>
+  <aside id="guide" aria-label="Shape and thinking guide">
+    <div class="ghead"><b>Shapes and thinking</b><button id="guideClose">Close</button></div>
+    <div class="gst" id="gStages"></div>
+    <div id="gList"></div>
+  </aside>
+  </div>
+</div>
+
+<!-- CHOICE PUZZLE -->
+<div id="choice" class="hide">
+  <div class="top"><button id="cBack">‹ Back</button><div class="t" id="cTitle"></div><div style="width:64px"></div></div>
+  <svg id="cdia" style="width:100%;max-width:420px;display:block;margin:0 auto;border-radius:12px;background:#d9a85b" role="img" aria-label="Diagram"></svg>
+  <div class="ltext" id="cQ"></div>
+  <div class="btns" id="cOpts"></div>
+  <div class="msg" id="cMsg"></div>
+  <div class="btns"><button id="cRetry">Try again</button><button id="cNext" class="pri hide">Next puzzle ›</button></div>
+</div>
+
+<!-- PUZZLE -->
+<div id="play" class="hide">
+  <div class="top"><button id="backBtn">‹ Back</button><div class="t" id="pTitle"></div><div style="width:64px"></div></div>
+  <svg id="board" viewBox="0 0 388 388" role="img" aria-label="Go board"></svg>
+  <div class="msg" id="msg"></div>
+  <div class="btns">
+    <button id="hintBtn">Hint</button>
+    <button id="retryBtn">Retry</button>
+    <button id="ansBtn">Show answer</button>
+    <button id="nextBtn" class="pri hide">Next puzzle ›</button>
+  </div>
+</div>
+
+</div>
+<script>
+// Go engine + tsumego solver. Works in node (module.exports) and in the browser (window.GoEngine).
+(function (root) {
+  var N = 9, EMPTY = 0, B = 1, W = 2;
+
+  function idx(x, y) { return y * N + x; }
+  function nbrs(i) {
+    var x = i % N, y = (i / N) | 0, r = [];
+    if (x > 0) r.push(i - 1);
+    if (x < N - 1) r.push(i + 1);
+    if (y > 0) r.push(i - N);
+    if (y < N - 1) r.push(i + N);
+    return r;
+  }
+  var NB = []; for (var i = 0; i < N * N; i++) NB.push(nbrs(i));
+
+  function parse(rows) {
+    var b = new Int8Array(N * N);
+    for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
+      var c = (rows[y] || '').charAt(x);
+      b[idx(x, y)] = c === 'X' ? B : c === 'O' ? W : EMPTY;
+    }
+    return { b: b, ko: -1 };
+  }
+
+  // group stones and liberty count of the group containing i
+  function group(b, i) {
+    var col = b[i], stones = [i], seen = {}, libs = {}, nl = 0;
+    seen[i] = 1;
+    for (var k = 0; k < stones.length; k++) {
+      var nb = NB[stones[k]];
+      for (var j = 0; j < nb.length; j++) {
+        var n = nb[j];
+        if (b[n] === EMPTY) { if (!libs[n]) { libs[n] = 1; nl++; } }
+        else if (b[n] === col && !seen[n]) { seen[n] = 1; stones.push(n); }
+      }
+    }
+    return { stones: stones, libs: nl };
+  }
+
+  // returns {b, ko, captured:[idx...]} or null if illegal
+  function play(s, i, color) {
+    var b0 = s.b;
+    if (b0[i] !== EMPTY) return null;
+    if (i === s.ko) return null;
+    var b = new Int8Array(b0);
+    b[i] = color;
+    var opp = color === B ? W : B, captured = [], nb = NB[i];
+    for (var j = 0; j < nb.length; j++) {
+      var n = nb[j];
+      if (b[n] === opp) {
+        var g = group(b, n);
+        if (g.libs === 0) for (var k = 0; k < g.stones.length; k++) { b[g.stones[k]] = EMPTY; captured.push(g.stones[k]); }
+      }
+    }
+    var mine = group(b, i);
+    if (mine.libs === 0) return null; // suicide
+    var ko = -1;
+    if (captured.length === 1 && mine.stones.length === 1 && mine.libs === 1) ko = captured[0];
+    return { b: b, ko: ko, captured: captured };
+  }
+
+  function key(s, color, d) {
+    var str = '';
+    for (var i = 0; i < s.b.length; i++) str += s.b[i];
+    return str + '|' + s.ko + '|' + color + '|' + d;
+  }
+
+  // Puzzle: {rows, region:[x0,y0,x1,y1], target:[[x,y],...]} ; black to play, goal = capture ANY target stone.
+  function makeSolver(p) {
+    var st = parse(p.rows);
+    var r = p.region || [0, 0, N - 1, N - 1];
+    var cells = [];
+    if (p.cells) cells = p.cells.slice();
+    else for (var y = r[1]; y <= r[3]; y++) for (var x = r[0]; x <= r[2]; x++) cells.push(idx(x, y));
+    var targets = p.target.map(function (t) { return idx(t[0], t[1]); });
+    var memoB = {}, memoW = {};
+
+    function captured(b) { for (var i = 0; i < targets.length; i++) if (b[targets[i]] !== W) return true; return false; }
+
+    // black to move, can black capture within d black moves?
+    function blackWins(s, d) {
+      if (d <= 0) return false;
+      var k = key(s, B, d); if (memoB[k] !== undefined) return memoB[k];
+      var res = false;
+      for (var c = 0; c < cells.length && !res; c++) {
+        var s2 = play(s, cells[c], B); if (!s2) continue;
+        if (captured(s2.b)) { res = true; break; }
+        if (d > 1 && !whiteSurvives(s2, d - 1)) res = true;
+      }
+      return (memoB[k] = res);
+    }
+    // white to move; true if white can avoid capture within d more black moves
+    function whiteSurvives(s, d) {
+      var k = key(s, W, d); if (memoW[k] !== undefined) return memoW[k];
+      var res = false;
+      // pass
+      if (!blackWins({ b: s.b, ko: -1 }, d)) res = true;
+      for (var c = 0; c < cells.length && !res; c++) {
+        var s2 = play(s, cells[c], W); if (!s2) continue;
+        if (captured(s2.b)) continue; // (white move never captures target; safety)
+        if (!blackWins(s2, d)) res = true;
+      }
+      return (memoW[k] = res);
+    }
+    // minimal d (<= maxD) in which black wins from s, or 0 if none
+    function minDepth(s, maxD) { for (var d = 1; d <= maxD; d++) if (blackWins(s, d)) return d; return 0; }
+
+    // all winning black moves from s with d moves available (cells indices)
+    function winningMoves(s, d) {
+      var out = [];
+      for (var c = 0; c < cells.length; c++) {
+        var s2 = play(s, cells[c], B); if (!s2) continue;
+        if (captured(s2.b) || (d > 1 && !whiteSurvives(s2, d - 1))) out.push(cells[c]);
+      }
+      return out;
+    }
+    // White's best reply after black's winning move: survives if possible, else lasts longest;
+    // ties go to the move that leaves the target group the most liberties. Passes only if no real move is legal.
+    function targetLibs(b) { var best = 0; for (var i = 0; i < targets.length; i++) if (b[targets[i]] === W) { var l = group(b, targets[i]).libs; if (l > best) best = l; } return best; }
+    function distToTarget(i) { var best = 99, x = i % N, y = (i / N) | 0; for (var t = 0; t < targets.length; t++) { var g = group(st.b, targets[t]); for (var k = 0; k < g.stones.length; k++) { var sx = g.stones[k] % N, sy = (g.stones[k] / N) | 0; var dd = Math.max(Math.abs(sx - x), Math.abs(sy - y)); if (dd < best) best = dd; } } return best; }
+    function bestWhiteReply(s, d) {
+      var best = null, bestLen = -1, bestLibs = -1, bestDist = 99, any = false;
+      for (var c = 0; c < cells.length; c++) {
+        var s2 = play(s, cells[c], W); if (!s2) continue; any = true;
+        var len = minDepth(s2, d); // 0 = black cannot win
+        if (len === 0) return { move: cells[c], survives: true, state: s2 };
+        var lb = targetLibs(s2.b), dt = distToTarget(cells[c]);
+        if (len > bestLen || (len === bestLen && (lb > bestLibs || (lb === bestLibs && dt < bestDist)))) { bestLen = len; bestLibs = lb; bestDist = dt; best = { move: cells[c], survives: false, state: s2, len: len }; }
+      }
+      if (!any) { var sp = { b: s.b, ko: -1 }; var l0 = minDepth(sp, d); return { move: -1, survives: l0 === 0, state: sp, len: l0 }; }
+      return best;
+    }
+    // White reply that refutes a wrong black move (survives), real moves first, pass last
+    function refutation(s, d) {
+      var opts = cells.concat([-1]);
+      for (var c = 0; c < opts.length; c++) {
+        var s2 = opts[c] < 0 ? { b: s.b, ko: -1 } : play(s, opts[c], W); if (!s2) continue;
+        if (!blackWins(s2, d)) return { move: opts[c], state: s2 };
+      }
+      return null;
+    }
+    return {
+      start: st, cells: cells, targets: targets, captured: captured,
+      blackWins: blackWins, whiteSurvives: whiteSurvives, minDepth: minDepth,
+      winningMoves: winningMoves, bestWhiteReply: bestWhiteReply, refutation: refutation
+    };
+  }
+
+  var api = { N: N, EMPTY: EMPTY, B: B, W: W, idx: idx, parse: parse, group: group, play: play, makeSolver: makeSolver };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.GoEngine = api;
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+// Beginner Go bot (levels 1-3) + area scoring. UMD: window.GoBot / module.exports
+(function (root) {
+  var E = (typeof module !== 'undefined' && module.exports) ? require('./engine.js') : root.GoEngine;
+  var N = 9, B = 1, W = 2;
+  function nb(i) { var x = i % N, y = (i / N) | 0, r = []; if (x > 0) r.push(i - 1); if (x < N - 1) r.push(i + 1); if (y > 0) r.push(i - N); if (y < N - 1) r.push(i + N); return r; }
+  function diag(i) { var x = i % N, y = (i / N) | 0, r = []; [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function (d) { var a = x + d[0], c = y + d[1]; if (a >= 0 && a < N && c >= 0 && c < N) r.push(c * N + a); }); return r; }
+  function cheb(a, b) { return Math.max(Math.abs(a % N - b % N), Math.abs(((a / N) | 0) - ((b / N) | 0))); }
+  function isEye(b, i, c) {
+    if (b[i]) return false; var o = nb(i);
+    for (var k = 0; k < o.length; k++) if (b[o[k]] !== c) return false;
+    var opp = c === B ? W : B, d = diag(i), bad = 0;
+    for (var j = 0; j < d.length; j++) if (b[d[j]] === opp) bad++;
+    return o.length < 4 ? bad === 0 : bad < 2;
+  }
+  // Chinese area scoring. Dead stones are NOT removed (play on until clear).
+  function score(b, komi) {
+    var black = 0, white = 0, seen = {};
+    for (var i = 0; i < N * N; i++) {
+      if (b[i] === B) black++; else if (b[i] === W) white++;
+      else if (!seen[i]) {
+        var st = [i], touchB = false, touchW = false; seen[i] = 1;
+        for (var k = 0; k < st.length; k++) { var o = nb(st[k]); for (var j = 0; j < o.length; j++) { var n = o[j]; if (b[n] === 0) { if (!seen[n]) { seen[n] = 1; st.push(n); } } else if (b[n] === B) touchB = true; else touchW = true; } }
+        if (touchB && !touchW) black += st.length; else if (touchW && !touchB) white += st.length;
+      }
+    }
+    return { black: black, white: white, komi: komi, diff: black - white - komi };
+  }
+  var STAR = { 20: 1, 24: 1, 56: 1, 60: 1, 40: 1 }; // C7,G7,C3,G3,E5
+  function pick(s, color, level, last, moveCount, oppPassed, komi) {
+    var b = s.b, opp = color === B ? W : B, cands = [];
+    if (oppPassed) { var sc = score(b, komi || 0); var myLead = color === W ? -sc.diff : sc.diff; if (myLead > 0 && level >= 2) return -1; }
+    var atari = []; if (level >= 2) { var seenG = {}; for (var q = 0; q < N * N; q++) if (b[q] === color && !seenG[q]) { var g = E.group(b, q); g.stones.forEach(function (x) { seenG[x] = 1; }); if (g.libs === 1) atari.push({ rep: q, size: g.stones.length }); } }
+    var noise = level === 1 ? 12 : level === 2 ? 4 : 1.2;
+    for (var i = 0; i < N * N; i++) {
+      if (b[i]) continue; var s2 = E.play(s, i, color); if (!s2) continue; if (isEye(b, i, color)) continue;
+      var v = 0, caps = s2.captured.length;
+      if (caps && !(level === 1 && Math.random() < 0.3)) v += caps * 6;
+      if (level >= 2) {
+        atari.forEach(function (a) { if (s2.b[a.rep] === color && E.group(s2.b, a.rep).libs >= 2) v += 7 + a.size; });
+        var seenO = {}; nb(i).forEach(function (n) { if (s2.b[n] === opp && !seenO[n]) { var g2 = E.group(s2.b, n); g2.stones.forEach(function (x) { seenO[x] = 1; }); if (g2.libs === 1) v += 4 + g2.stones.length; else if (g2.libs === 2) v += 1.2; } });
+        var me = E.group(s2.b, i); if (me.libs === 1 && !caps) v -= 6 + me.stones.length * 2;
+        var x0 = i % N, y0 = (i / N) | 0, edge = (x0 === 0 || x0 === N - 1 ? 1 : 0) + (y0 === 0 || y0 === N - 1 ? 1 : 0);
+        if (edge && !caps) v -= 2.5 * edge; else if ((x0 === 1 || x0 === N - 2 || y0 === 1 || y0 === N - 2) && !caps) v -= 0.8;
+        if (moveCount < 8 && STAR[i]) v += 4;
+      }
+      if (last >= 0) v -= 0.25 * cheb(i, last);
+      if (level >= 2 && moveCount >= 4) { var near = false; for (var k = 0; k < N * N && !near; k++) if (b[k] && cheb(i, k) <= 2) near = true; if (!near) v -= 1.5; }
+      cands.push({ i: i, v: v + Math.random() * noise, s2: s2, base: v });
+    }
+    if (!cands.length) return -1;
+    cands.sort(function (a, c) { return c.v - a.v; });
+    if (level >= 3) {
+      var top = cands.slice(0, 6);
+      top.forEach(function (c) { var worst = 0; for (var j = 0; j < N * N; j++) { if (c.s2.b[j]) continue; var s3 = E.play(c.s2, j, opp); if (s3 && s3.captured.length > worst) worst = s3.captured.length; } c.v -= worst * 5; });
+      top.sort(function (a, c) { return c.v - a.v; }); cands = top.concat(cands.slice(6));
+    }
+    if (level >= 2 && cands[0].base < -4 && moveCount > 16) return -1;
+    return cands[0].i;
+  }
+  var api = { pick: pick, score: score, isEye: isEye };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.GoBot = api;
+})(typeof window !== 'undefined' ? window : this);
+
+// Monte-Carlo tree search bot for 9x9 Go (levels 4-5). UMD: window.GoMC / module.exports
+(function (root) {
+  var N = 9, NN = 81, EMPTY = 0, B = 1, W = 2;
+  var NB = [], DG = [];
+  (function () { for (var i = 0; i < NN; i++) { var x = i % N, y = (i / N) | 0, a = [], d = [];
+    if (x > 0) a.push(i - 1); if (x < N - 1) a.push(i + 1); if (y > 0) a.push(i - N); if (y < N - 1) a.push(i + N);
+    if (x > 0 && y > 0) d.push(i - N - 1); if (x < N - 1 && y > 0) d.push(i - N + 1); if (x > 0 && y < N - 1) d.push(i + N - 1); if (x < N - 1 && y < N - 1) d.push(i + N + 1);
+    NB.push(a); DG.push(d); } })();
+  var mark = new Int32Array(NN), lmark = new Int32Array(NN), stamp = 1, grp = new Int16Array(NN), gl = 0, KO = -1;
+  function group(b, i) { // fills grp[0..gl), returns liberties
+    var c = b[i], libs = 0; stamp++; gl = 0; grp[gl++] = i; mark[i] = stamp;
+    for (var k = 0; k < gl; k++) { var o = NB[grp[k]]; for (var j = 0; j < o.length; j++) { var n = o[j], v = b[n];
+      if (v === EMPTY) { if (lmark[n] !== stamp) { lmark[n] = stamp; libs++; } }
+      else if (v === c && mark[n] !== stamp) { mark[n] = stamp; grp[gl++] = n; } } }
+    return libs;
+  }
+  // returns captured count (>=0) or -1 if illegal. Sets KO.
+  function play(b, i, c, ko) {
+    if (b[i] !== EMPTY || i === ko) return -1;
+    b[i] = c; var opp = 3 - c, cap = 0, capIdx = -1, o = NB[i];
+    for (var j = 0; j < o.length; j++) { var n = o[j];
+      if (b[n] === opp && group(b, n) === 0) { cap += gl; for (var k = 0; k < gl; k++) { capIdx = grp[k]; b[capIdx] = EMPTY; } } }
+    var libs = group(b, i);
+    if (libs === 0) { b[i] = EMPTY; return -1; }
+    KO = (cap === 1 && gl === 1 && libs === 1) ? capIdx : -1;
+    return cap;
+  }
+  function isEye(b, i, c) {
+    var o = NB[i]; for (var k = 0; k < o.length; k++) if (b[o[k]] !== c) return false;
+    var opp = 3 - c, d = DG[i], bad = 0; for (var j = 0; j < d.length; j++) if (b[d[j]] === opp) bad++;
+    return o.length < 4 ? bad === 0 : bad < 2;
+  }
+  function areaScore(b) { // black - white (no komi); empty regions count for the single colour that touches them
+    var bl = 0, wh = 0; stamp++;
+    for (var i = 0; i < NN; i++) {
+      var v = b[i]; if (v === B) bl++; else if (v === W) wh++;
+      else if (mark[i] !== stamp) { var sz = 0, tb = 0, tw = 0; grp[0] = i; var n2 = 1; mark[i] = stamp;
+        for (var k = 0; k < n2; k++) { sz++; var o = NB[grp[k]]; for (var j = 0; j < o.length; j++) { var n = o[j], u = b[n]; if (u === EMPTY) { if (mark[n] !== stamp) { mark[n] = stamp; grp[n2++] = n; } } else if (u === B) tb = 1; else tw = 1; } }
+        if (tb && !tw) bl += sz; else if (tw && !tb) wh += sz; }
+    }
+    return bl - wh;
+  }
+  var tmp = new Int8Array(NN);
+  // random playout; returns area score (black - white) after playout. heavy=true uses atari heuristics
+  function playout(b, ko, color, heavy, maxMoves) {
+    var passes = 0, last = -1, moves = 0;
+    while (passes < 2 && moves < maxMoves) {
+      var mv = -1, opp = 3 - color;
+      if (heavy && last >= 0) { // respond to atari around the last move
+        var o = NB[last];
+        for (var j = 0; j < o.length && mv < 0; j++) { var n = o[j];
+          if (b[n] === color && group(b, n) === 1) { // my group in atari: extend
+            for (var k = 0; k < gl; k++) { var q = grp[k], oq = NB[q]; for (var t = 0; t < oq.length; t++) if (b[oq[t]] === EMPTY) { mv = oq[t]; break; } if (mv >= 0) break; }
+          } else if (b[n] === opp && group(b, n) === 1) { // opponent group in atari: capture
+            for (var k2 = 0; k2 < gl && mv < 0; k2++) { var q2 = grp[k2], oq2 = NB[q2]; for (var t2 = 0; t2 < oq2.length; t2++) if (b[oq2[t2]] === EMPTY) { mv = oq2[t2]; break; } }
+          } }
+        if (mv >= 0) { tmp.set(b); var cp = play(b, mv, color, ko); if (cp < 0) { mv = -1; } else { if (cp === 0 && group(b, mv) === 1 && Math.random() < 0.9) { b.set(tmp); mv = -1; } } }
+        if (mv >= 0) { ko = KO; last = mv; color = opp; moves++; passes = 0; continue; }
+      }
+      var start = (Math.random() * NN) | 0, found = false;
+      for (var s = 0; s < NN && !found; s++) { var i = (start + s) % NN; if (b[i] !== EMPTY || i === ko) continue; if (isEye(b, i, color)) continue;
+        if (heavy) tmp.set(b);
+        var c2 = play(b, i, color, ko); if (c2 < 0) continue;
+        if (heavy && c2 === 0 && group(b, i) === 1 && gl >= 1 && Math.random() < 0.9) { b.set(tmp); continue; } // avoid self-atari
+        mv = i; found = true; }
+      if (found) { ko = KO; last = mv; passes = 0; } else { ko = -1; last = -1; passes++; }
+      color = opp; moves++;
+    }
+    return areaScore(b);
+  }
+  function Node(move, color, parent) { this.move = move; this.color = color; this.parent = parent; this.kids = []; this.untried = null; this.w = 0; this.n = 0; }
+  // color = player to move at root. returns move index or -1 for pass.
+  function pick(s, color, level, last, moveCount, oppPassed, komi, opts) {
+    opts = opts || {}; var heavy = level >= 5, iters = opts.iters || (level >= 5 ? 5000 : 2500), ms = opts.ms || (level >= 5 ? 3500 : 1800);
+    var root0 = s.b; komi = komi == null ? 7 : komi;
+    if (oppPassed) { var sc0 = areaScore(root0) - komi, lead = color === B ? sc0 : -sc0; if (lead > 0) return -1; }
+    var root = new Node(-1, 3 - color, null), t0 = Date.now(), b = new Int8Array(NN), it = 0;
+    function legalList(bb, c, ko) { var a = []; for (var i = 0; i < NN; i++) if (bb[i] === EMPTY && i !== ko && !isEye(bb, i, c)) a.push(i); return a; }
+    var rootKo = s.ko;
+    while (it < iters && (it & 31 || Date.now() - t0 < ms)) {
+      it++; b.set(root0); var ko = rootKo, node = root, c = color, passed = 0;
+      // selection
+      while (true) {
+        if (!node.untried) node.untried = legalList(b, c, ko);
+        if (node.untried.length) break;
+        if (!node.kids.length) break;
+        var best = null, bv = -1, lg = Math.log(node.n + 1);
+        for (var k = 0; k < node.kids.length; k++) { var ch = node.kids[k], v = ch.w / (ch.n + 1e-9) + 0.55 * Math.sqrt(lg / (ch.n + 1e-9)); if (v > bv) { bv = v; best = ch; } }
+        var r = play(b, best.move, c, ko); if (r < 0) { node.kids.splice(node.kids.indexOf(best), 1); continue; }
+        ko = KO; node = best; c = 3 - c;
+      }
+      // expansion
+      var expanded = false;
+      while (node.untried && node.untried.length) {
+        var ri = (Math.random() * node.untried.length) | 0, mv = node.untried[ri]; node.untried[ri] = node.untried[node.untried.length - 1]; node.untried.pop();
+        var r2 = play(b, mv, c, ko); if (r2 < 0) continue;
+        ko = KO; var kid = new Node(mv, c, node); node.kids.push(kid); node = kid; c = 3 - c; expanded = true; break;
+      }
+      var res = playout(b, ko, c, heavy, 160) - komi; // black perspective (black - white - komi)
+      // backprop: node.color = player who just moved into node
+      while (node) { var win = node.color === B ? (res > 0 ? 1 : 0) : (res < 0 ? 1 : 0); node.n++; node.w += win; node = node.parent; }
+    }
+    var bestKid = null, bn = -1; for (var q = 0; q < root.kids.length; q++) if (root.kids[q].n > bn) { bn = root.kids[q].n; bestKid = root.kids[q]; }
+    if (!bestKid) return -1;
+    var wr = bestKid.w / bestKid.n;
+    pick.last = { iters: it, winrate: wr };
+    if (wr < 0.04 && moveCount > 30) return -1;
+    return bestKid.move;
+  }
+  var api = { pick: pick, areaScore: areaScore, play: play, isEye: isEye };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.GoMC = api;
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+var PUZZLES = [{"id":1,"level":1,"kind":"capture1","sec":"Capture","title":"Capture!","tip":"A group with one liberty is in atari. Fill its last liberty to capture it.","rows":[".........",".........",".........","....X....","...XOX...",".........",".........",".........","........."],"target":[[4,4]],"cells":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,32,33,34,35,36,37,38,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80],"d":1},{"id":2,"level":1,"kind":"capture1","sec":"Capture","title":"Capture!","tip":"A group with one liberty is in atari. Fill its last liberty to capture it.","rows":["..XOOX...","...X.....",".........",".........",".........",".........",".........",".........","........."],"target":[[3,0]],"cells":[0,1,6,7,8,9,10,11,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44],"d":1},{"id":3,"level":1,"kind":"capture1","sec":"Capture","title":"Capture!","tip":"A group with one liberty is in atari. Fill its last liberty to capture it.","rows":[".........",".........",".........","X........","OX.......",".........",".........",".........","........."],"target":[[0,4]],"cells":[0,1,2,3,4,9,10,11,12,13,18,19,20,21,22,28,29,30,31,38,39,40,45,46,47,48,49,54,55,56,57,58,63,64,65,66,67,72,73,74,75,76],"d":1},{"id":4,"level":1,"kind":"capture1","sec":"Capture","title":"Capture!","tip":"A group with one liberty is in atari. Fill its last liberty to capture it.","rows":[".........",".........",".........","...XXX...","..XOOOX..","...X.X...",".........",".........","........."],"target":[[4,4]],"cells":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,33,34,35,36,37,43,44,45,46,47,49,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80],"d":1},{"id":5,"level":1,"kind":"capture1","sec":"Capture","title":"Capture!","tip":"A group with one liberty is in atari. Fill its last liberty to capture it.","rows":["OX.......",".........",".........",".........",".........",".........",".........",".........","........."],"target":[[0,0]],"cells":[2,3,4,9,10,11,12,13,18,19,20,21,22,27,28,29,30,31,36,37,38,39,40],"d":1},{"id":6,"level":2,"kind":"double","sec":"Atari tactics","title":"Double atari","tip":"One stone can threaten two groups at once. White can only save one, so you capture the other.","rows":[".........","..X.X....",".XO.OX...",".........",".........",".........",".........",".........","........."],"target":[[2,2],[4,2]],"cells":[0,1,2,3,4,5,6,7,8,9,10,12,14,15,16,17,18,21,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62],"d":2},{"id":7,"level":2,"kind":"snapback","sec":"Atari tactics","title":"Snapback","tip":"Sacrifice a stone on purpose. When White captures it, play there again and capture the whole group.","rows":["..OX.....","OOOX.....","XXXX.....",".........",".........",".........",".........",".........","........."],"target":[[0,1]],"cells":[0,1,4,5,6,13,14,15,22,23,24,27,28,29,30,31,32,33,36,37,38,39,40,41,42,45,46,47,48,49,50,51],"d":2},{"id":8,"level":2,"kind":"chase2","sec":"Atari tactics","title":"Atari from the right side","tip":"Before you atari, picture White's escape. Pick the side where White cannot gain liberties.","rows":[".........","........O","......XXO",".......XO",".......XO","........X",".........",".........","........."],"target":[[8,2]],"cells":[5,6,7,8,14,15,16,23,32,33,41,42,50,51,52,59,60,61,62,68,69,70,71],"d":2},{"id":9,"level":2,"kind":"chase2","sec":"Atari tactics","title":"Atari from the right side","tip":"Before you atari, picture White's escape. Pick the side where White cannot gain liberties.","rows":["OO.......",".OX......","XOX......",".X.......",".........","....X....",".........",".........","........."],"target":[[1,0]],"cells":[2,3,4,9,12,13,21,22,27,29,30,31,36,37,38,39,40,45,46,47,48],"d":2},{"id":10,"level":2,"kind":"chase2","sec":"Atari tactics","title":"Atari from the right side","tip":"Before you atari, picture White's escape. Pick the side where White cannot gain liberties.","rows":[".........",".......XO","....X...O",".....XXOO",".......XX",".........",".......X.",".........","........."],"target":[[8,3]],"cells":[4,5,6,7,8,13,14,15,23,24,25,31,40,41,42,49,50,51,52,53,58,59,60,62],"d":2},{"id":11,"level":2,"kind":"chase2","sec":"Atari tactics","title":"Atari from the right side","tip":"Before you atari, picture White's escape. Pick the side where White cannot gain liberties.","rows":[".........",".........",".........","..X......","XX.......","OOX......","OOX......","OO.......",".X......."],"target":[[0,6]],"cells":[18,19,20,21,22,27,28,30,31,38,39,40,48,49,57,58,65,66,67,72,74,75,76],"d":2},{"id":12,"level":2,"kind":"chase2","sec":"Atari tactics","title":"Atari from the right side","tip":"Before you atari, picture White's escape. Pick the side where White cannot gain liberties.","rows":[".........",".........",".........",".........",".......XX","......XOO",".......OO","......XOO",".....X.X."],"target":[[8,6]],"cells":[22,23,24,25,26,31,32,33,34,35,40,41,42,49,50,58,59,60,67,68,76,78,80],"d":2},{"id":13,"level":2,"kind":"chase2","sec":"Atari tactics","title":"Atari from the right side","tip":"Before you atari, picture White's escape. Pick the side where White cannot gain liberties.","rows":[".OOX.....","OOO......","OXX......","X........",".........","XX.......",".........",".........","........."],"target":[[1,1]],"cells":[0,4,5,12,13,14,21,22,23,28,29,30,31,32,36,37,38,39,40,41,47,48],"d":2},{"id":14,"level":3,"kind":"net3","sec":"Nets and chases","title":"Build a net","tip":"Not every capture starts with atari. A quiet move can close every escape route first.","rows":["..X.X....",".OOX.....","OOOX.....",".XXX.....",".........","....X....",".........",".........","........."],"target":[[1,2]],"cells":[0,1,3,5,9,13,14,22,23,27,31,32,36,37,38,39,40,41,45,46,47,48,50],"d":3},{"id":15,"level":3,"kind":"net3","sec":"Nets and chases","title":"Build a net","tip":"Not every capture starts with atari. A quiet move can close every escape route first.","rows":[".........",".........",".........",".........",".........",".....XX..","......OXX","......O.O",".....XOOO"],"target":[[7,8]],"cells":[30,31,32,33,34,35,39,40,41,42,43,44,48,49,52,53,57,58,59,66,67,68,70,75,76],"d":3},{"id":16,"level":3,"kind":"net3","sec":"Nets and chases","title":"Build a net","tip":"Not every capture starts with atari. A quiet move can close every escape route first.","rows":["OOX......","OOXX.....","OOO......","XX.......",".........",".........",".........",".........","........."],"target":[[0,1]],"cells":[3,4,5,13,14,21,22,23,29,30,31,32,36,37,38,39,40,41,45,46,47,48,49,50],"d":3},{"id":17,"level":3,"kind":"net3","sec":"Nets and chases","title":"Build a net","tip":"Not every capture starts with atari. A quiet move can close every escape route first.","rows":["....XOOO.","....XOOO.","......XX.",".......X.",".........",".........",".........",".........","........."],"target":[[6,1]],"cells":[2,3,8,11,12,17,20,21,22,23,26,29,30,31,32,33,35,38,39,40,41,42,43,44],"d":3},{"id":18,"level":3,"kind":"net3","sec":"Nets and chases","title":"Build a net","tip":"Not every capture starts with atari. A quiet move can close every escape route first.","rows":[".........",".........",".........",".........","........X","......XOO","......XOO",".....X.O.","......XOO"],"target":[[7,8]],"cells":[22,23,24,25,26,31,32,33,34,35,40,41,42,43,49,50,58,59,67,69,71,76,77],"d":3},{"id":19,"level":3,"kind":"net3","sec":"Nets and chases","title":"Build a net","tip":"Not every capture starts with atari. A quiet move can close every escape route first.","rows":["....XXOO.",".....OOX.","...X.X.X.","..O......",".........",".........",".........",".........","........."],"target":[[7,0]],"cells":[2,3,8,11,12,13,17,20,22,24,26,30,31,32,33,34,35,38,39,40,41,42,43,44],"d":3},{"id":20,"level":3,"kind":"net3","sec":"Nets and chases","title":"Build a net","tip":"Not every capture starts with atari. A quiet move can close every escape route first.","rows":[".........",".........",".........",".........","..X......",".XX......",".OOX.....",".OO......","OOOX....."],"target":[[0,8]],"cells":[27,28,29,30,31,32,36,37,39,40,41,45,48,49,50,54,58,59,63,66,67,68,76,77],"d":3},{"id":21,"level":3,"kind":"chase3","sec":"Nets and chases","title":"Keep the pressure","tip":"Atari, then atari again. If every extension by White stays in atari, the group is doomed.","rows":["OOOO.....","OOOX.....","XX.......",".X.X.....","..X......",".........",".........",".........","........."],"target":[[1,0]],"cells":[4,5,6,13,14,15,20,21,22,23,24,27,29,31,32,33,36,37,39,40,41],"d":3},{"id":22,"level":4,"kind":"eye3","sec":"Eyes and vital points","title":"Straight three: play the middle","tip":"Three eye points in a row live if White gets the middle point. Take the middle first.","rows":["...OX....","OOOOX....","XXXX.....",".........",".........",".........",".........",".........","........."],"target":[[0,1]],"cells":[0,1,2],"d":4},{"id":23,"level":4,"kind":"eye3","sec":"Eyes and vital points","title":"Straight three: play the middle","tip":"Three eye points in a row live if White gets the middle point. Take the middle first.","rows":["XO...OX..","XOOOOOX..",".XXXXX...",".........",".........",".........",".........",".........","........."],"target":[[1,0]],"cells":[2,3,4],"d":4},{"id":24,"level":4,"kind":"eye3","sec":"Eyes and vital points","title":"Straight three: play the middle","tip":"Three eye points in a row live if White gets the middle point. Take the middle first.","rows":[".........","..XXXXX..",".XOOOOOX.",".XO...OX.",".XOOOOOX.","..XXXXX..",".........",".........","........."],"target":[[2,2]],"cells":[30,31,32],"d":4},{"id":25,"level":4,"kind":"eye3","sec":"Eyes and vital points","title":"Straight three: play the middle","tip":"Three eye points in a row live if White gets the middle point. Take the middle first.","rows":["XX.......","OOX......",".OX......",".OX......",".OX......","OOX......","XX.......",".........","........."],"target":[[0,1]],"cells":[18,27,36],"d":4},{"id":26,"level":4,"kind":"bent3","sec":"Eyes and vital points","title":"Bent three: play the bend","tip":"In a bent three, the vital point is the bend. Play there and White cannot make two eyes.","rows":["..OX.....",".OOX.....","OOX......","XX.......",".........",".........",".........",".........","........."],"target":[[1,1]],"cells":[0,1,9],"d":4},{"id":27,"level":4,"kind":"bent3","sec":"Eyes and vital points","title":"Bent three: play the bend","tip":"In a bent three, the vital point is the bend. Play there and White cannot make two eyes.","rows":["XO..OX...","XO.OOX...","XOOOX....",".XXX.....",".........",".........",".........",".........","........."],"target":[[1,0]],"cells":[2,3,11],"d":4},{"id":28,"level":4,"kind":"bent3","sec":"Eyes and vital points","title":"Bent three: play the bend","tip":"In a bent three, the vital point is the bend. Play there and White cannot make two eyes.","rows":[".........","..XXXX...",".XOOOOX..",".XO..OX..",".XO.OOX..",".XOOOX...","..XXX....",".........","........."],"target":[[2,2]],"cells":[30,31,39],"d":4},{"id":29,"level":4,"kind":"vital4","sec":"Eyes and vital points","title":"Find the vital point","tip":"The group looks alive, but one point removes its eye space. Find that move.","rows":[".........",".........",".........",".........",".........","......X.X",".....XO.O",".....XOOO","......X.O"],"target":[[6,7]],"cells":[40,41,42,43,44,49,50,52,58,61,67,76,77,79],"d":4},{"id":30,"level":4,"kind":"vital4","sec":"Eyes and vital points","title":"Find the vital point","tip":"The group looks alive, but one point removes its eye space. Find that move.","rows":[".........","........X",".....X.OO",".......XO",".......XX","......X..",".........",".........","........."],"target":[[8,3]],"cells":[5,6,7,8,14,15,16,24,32,33,41,42,52,53],"d":4},{"id":31,"level":5,"kind":"t4","sec":"Hard life and death","title":"Pyramid four: play the center","tip":"A T-shaped eye space of four points dies to the center point. Take it, then fill carefully.","rows":["OOOOOX...","O...OX...","OO.OOX...","XOOOX....",".XXX.....",".........",".........",".........","........."],"target":[[0,0]],"cells":[10,11,12,20],"d":7},{"id":32,"level":5,"kind":"sq4","sec":"Hard life and death","title":"Square four is dead","tip":"A 2x2 eye space can only ever make one eye. Fill it from the inside, one point at a time.","rows":["OOOOX....","O..OX....","O..OX....","OOOOX....","XXXX.....",".........",".........",".........","........."],"target":[[0,0]],"cells":[10,11,19,20],"d":7},{"id":33,"level":5,"kind":"bulky5","sec":"Hard life and death","title":"Bulky five: the vital point","tip":"In a bulky five the vital point is the one that touches three other eye points.","rows":["...OX....","..OOX....","OOOX.....","XXX......",".........",".........",".........",".........","........."],"target":[[2,1]],"cells":[0,1,9,10,2],"d":7},{"id":34,"level":5,"kind":"eye3open","sec":"Hard life and death","title":"Straight three with a gap","tip":"Two things matter: the eye space inside and the gap in your wall. Read both before you play.","rows":["OOO......","O.OX.....","O.OX.....","O.OX.....","OOOX.....","XXX......",".........",".........","........."],"target":[[0,0]],"cells":[3,4,10,13,19,22,28,31,40,48,49,54,55,56,57,58],"d":5},{"id":35,"level":5,"kind":"eye3open","sec":"Hard life and death","title":"Straight three with a gap","tip":"Two things matter: the eye space inside and the gap in your wall. Read both before you play.","rows":["OOOOOX...","O...OX...","OOOOOX...",".XXXX....",".........",".........",".........",".........","........."],"target":[[0,0]],"cells":[6,10,11,12,15,24,27,32,33,36,37,38,39,40,41,42],"d":5},{"id":36,"level":5,"kind":"eye3open","sec":"Hard life and death","title":"Straight three with a gap","tip":"Two things matter: the eye space inside and the gap in your wall. Read both before you play.","rows":["..OX.....","..OX.....","OOOX.....","XX.......",".........",".........",".........",".........","........."],"target":[[2,0]],"cells":[0,1,4,9,10,13,22,29,30,31,36,37,38,39,40],"d":5},{"id":37,"level":5,"kind":"eye3open","sec":"Hard life and death","title":"Straight three with a gap","tip":"Two things matter: the eye space inside and the gap in your wall. Read both before you play.","rows":["OOOX.....","O.OX.....","O.OX.....","O.OX.....","OOOX.....",".XX......",".........",".........","........."],"target":[[0,0]],"cells":[4,10,13,19,22,28,31,40,45,48,49,54,55,56,57,58],"d":5},{"id":38,"level":5,"kind":"eye3open","sec":"Hard life and death","title":"Straight three with a gap","tip":"Two things matter: the eye space inside and the gap in your wall. Read both before you play.","rows":["..OX.....","..OX.....","OOO......","XXX......",".........",".........",".........",".........","........."],"target":[[2,0]],"cells":[0,1,4,9,10,13,21,22,30,31,36,37,38,39,40],"d":5},{"id":39,"level":5,"kind":"eye3open","sec":"Hard life and death","title":"Straight three with a gap","tip":"Two things matter: the eye space inside and the gap in your wall. Read both before you play.","rows":["OOOOO....","O...OX...","OOOOOX...","XXXXX....",".........",".........",".........",".........","........."],"target":[[0,0]],"cells":[5,6,10,11,12,15,24,32,33,36,37,38,39,40,41,42],"d":5},{"q":"White cut at the marked point. Which moves keep Black safe? (more than one works)","title":"Answer the cut","tip":"Look at the white stone: how many liberties does it have after your move?","sec":"Shapes and openings","dia":{"w":5,"h":5,"edges":"","stones":[{"x":1,"y":1,"c":1},{"x":2,"y":1,"c":1},{"x":1,"y":2,"c":2},{"x":1,"y":3,"c":1},{"x":2,"y":3,"c":1}],"dots":[],"letters":[{"x":1,"y":0,"t":"c"},{"x":0,"y":2,"t":"b"},{"x":2,"y":2,"t":"a"},{"x":4,"y":4,"t":"d"}]},"opts":["a","b","c","d"],"ans":["a","b"],"why":{"a":"Correct. Connecting at a is a bamboo joint: the white stone is left with one liberty.","b":"Also works. Atari from the left: if White extends at a, the two white stones still have only one liberty and Black captures at d.","c":"This does not answer the cut. White plays a and the two white stones have two liberties and cut Black in two.","d":"This does not answer the cut. White plays a next and Black is split."},"id":40,"stage":2,"kind":"choice","level":2},{"q":"White cut between the two Black pairs. Which move keeps Black safe?","title":"Answer the cut, again","tip":"Same shape as the bamboo joint, turned on its side.","sec":"Shapes and openings","dia":{"w":5,"h":5,"edges":"","stones":[{"x":1,"y":1,"c":1},{"x":2,"y":1,"c":2},{"x":3,"y":1,"c":1},{"x":1,"y":2,"c":1},{"x":3,"y":2,"c":1}],"dots":[],"letters":[{"x":2,"y":0,"t":"b"},{"x":2,"y":2,"t":"a"},{"x":0,"y":3,"t":"c"},{"x":4,"y":3,"t":"d"}]},"opts":["a","b","c","d"],"ans":["a","b"],"why":{"a":"Correct. A bamboo joint again: Black stays connected and the cutting stone is in atari.","b":"Atari from above works too: White cannot save the cutting stone by extending.","c":"Too far away. White plays a and Black is cut in two.","d":"Too far away. White plays a and Black is cut in two."},"id":41,"stage":2,"kind":"choice","level":2},{"q":"Black wants a strong shape in which a White stone at the empty point between the two Black stones is put in atari at once. Which move makes it?","title":"Build a tiger's mouth","tip":"A tiger's mouth is a V of three stones.","sec":"Shapes and openings","dia":{"w":5,"h":5,"edges":"","stones":[{"x":1,"y":1,"c":1},{"x":3,"y":1,"c":1}],"dots":[],"letters":[{"x":2,"y":2,"t":"a"},{"x":1,"y":3,"t":"b"},{"x":3,"y":3,"t":"c"},{"x":4,"y":3,"t":"d"}]},"opts":["a","b","c","d"],"ans":["a"],"why":{"a":"Correct. The three stones form a V. A White stone inside the mouth would have only one liberty.","b":"This is a diagonal move that does not make a V around the gap.","c":"This is a diagonal move that does not make a V around the gap.","d":"This is too far to help the gap."},"id":42,"stage":2,"kind":"choice","level":2},{"q":"Black wants to add a third stone and stay connected. Which move gives the best shape (most liberties)?","title":"Avoid the empty triangle","tip":"Count liberties. The straight line gives the most.","sec":"Shapes and openings","dia":{"w":7,"h":5,"edges":"","stones":[{"x":2,"y":1,"c":1},{"x":3,"y":1,"c":1}],"dots":[],"letters":[{"x":2,"y":0,"t":"d"},{"x":4,"y":1,"t":"b"},{"x":2,"y":2,"t":"a"},{"x":3,"y":2,"t":"c"}]},"opts":["a","b","c","d"],"ans":["b"],"why":{"a":"This makes an empty triangle: three stones with 7 liberties. Wasteful.","b":"Correct. Three in a line have 8 liberties, the most for three stones.","c":"This makes an empty triangle: three stones with 7 liberties. Wasteful.","d":"This also makes an empty triangle with 7 liberties."},"id":43,"stage":2,"kind":"choice","level":2},{"q":"The Black group has two liberties. Which move is a self-atari (puts the group in atari)?","title":"Spot the self-atari","tip":"Count the liberties the group has AFTER the move.","sec":"Shapes and openings","dia":{"w":6,"h":5,"edges":"","stones":[{"x":1,"y":0,"c":2},{"x":2,"y":0,"c":2},{"x":0,"y":1,"c":2},{"x":1,"y":1,"c":1},{"x":2,"y":1,"c":1},{"x":3,"y":1,"c":2},{"x":0,"y":2,"c":2},{"x":1,"y":3,"c":2}],"dots":[],"letters":[{"x":1,"y":2,"t":"a"},{"x":2,"y":2,"t":"b"},{"x":3,"y":2,"t":"c"},{"x":2,"y":3,"t":"d"}]},"opts":["a","b","c","d"],"ans":["a"],"why":{"a":"Correct. After this move the group has one liberty and White captures it.","b":"This gives the group more liberties, so it is safe.","c":"This is not self-atari: the new stone has room.","d":"This is not self-atari: the new stone has room."},"id":44,"stage":2,"kind":"choice","level":2},{"q":"Which move is a self-atari here? (The board edge is on the left.)","title":"Self-atari near the edge","tip":"On the edge you have fewer liberties, so count carefully.","sec":"Shapes and openings","dia":{"w":6,"h":5,"edges":"L","stones":[{"x":0,"y":0,"c":2},{"x":2,"y":0,"c":2},{"x":4,"y":0,"c":2},{"x":0,"y":2,"c":1},{"x":1,"y":2,"c":1},{"x":2,"y":2,"c":2},{"x":0,"y":3,"c":2},{"x":1,"y":3,"c":2},{"x":2,"y":3,"c":2}],"dots":[],"letters":[{"x":0,"y":1,"t":"c"},{"x":1,"y":1,"t":"a"},{"x":3,"y":2,"t":"d"},{"x":3,"y":3,"t":"b"}]},"opts":["a","b","c","d"],"ans":["c"],"why":{"a":"Not a self-atari: the group still keeps at least two liberties.","b":"Not a self-atari: the group still keeps at least two liberties.","c":"Correct. After this move the group has only one liberty, so White can capture it.","d":"Not a self-atari: the group still keeps at least two liberties."},"id":45,"stage":2,"kind":"choice","level":2},{"q":"Which move is a self-atari here? (Corner: edges on the left and top.)","title":"Self-atari in the corner","tip":"In the corner a stone has only 2 liberties.","sec":"Shapes and openings","dia":{"w":6,"h":5,"edges":"LT","stones":[{"x":1,"y":0,"c":2},{"x":4,"y":0,"c":2},{"x":0,"y":1,"c":1},{"x":1,"y":1,"c":1},{"x":2,"y":1,"c":2},{"x":1,"y":2,"c":2},{"x":2,"y":2,"c":2},{"x":3,"y":3,"c":2},{"x":1,"y":4,"c":2}],"dots":[],"letters":[{"x":0,"y":0,"t":"b"},{"x":3,"y":1,"t":"d"},{"x":0,"y":2,"t":"c"},{"x":1,"y":3,"t":"a"}]},"opts":["a","b","c","d"],"ans":["b"],"why":{"a":"Not a self-atari: the group still keeps at least two liberties.","b":"Correct. After this move the group has only one liberty, so White can capture it.","c":"Not a self-atari: the group still keeps at least two liberties.","d":"Not a self-atari: the group still keeps at least two liberties."},"id":46,"stage":2,"kind":"choice","level":2},{"q":"It is a new 13x13 game and you are Black. Which is the best first move?","title":"The first move","tip":"Corners first.","sec":"Shapes and openings","dia":{"w":13,"h":13,"edges":"LRTB","stones":[],"dots":[],"letters":[{"x":6,"y":0,"t":"b"},{"x":1,"y":1,"t":"d"},{"x":3,"y":3,"t":"c"},{"x":6,"y":6,"t":"a"}]},"opts":["a","b","c","d"],"ans":["c"],"why":{"a":"The center works later, but at the start the corners are worth more.","b":"A first-line stone has few liberties and claims almost nothing.","c":"Correct. The 4-4 point takes a corner with good balance between corner and center.","d":"This is too low: it claims very little territory."},"id":47,"stage":2,"kind":"choice","level":2},{"q":"All four corners are taken. You are Black (1 and 3) and it is your move. Where next?","title":"After the corners","tip":"Sides before the center. Build where you are already strong.","sec":"Shapes and openings","dia":{"w":13,"h":13,"edges":"LRTB","stones":[{"x":3,"y":3,"c":1,"n":3},{"x":9,"y":3,"c":1,"n":1},{"x":3,"y":9,"c":2,"n":2},{"x":9,"y":9,"c":2,"n":4}],"dots":[],"letters":[{"x":6,"y":0,"t":"c"},{"x":6,"y":3,"t":"b"},{"x":6,"y":6,"t":"a"},{"x":6,"y":9,"t":"d"}]},"opts":["a","b","c","d"],"ans":["b"],"why":{"a":"The center is worth less than the sides right now. Take it later.","b":"Correct. The top side links your two corners (1 and 3) and builds a strong top.","c":"Too low: a stone on the first line claims very little.","d":"This is White's side (between White's corners 2 and 4). It is harder for you to make use of."},"id":48,"stage":2,"kind":"choice","level":2},{"q":"Which corner point secures a corner at once, but gives little influence toward the center?","title":"Corner points","tip":"The lower the point, the safer and the smaller.","sec":"Shapes and openings","dia":{"w":8,"h":8,"edges":"LT","stones":[],"dots":[],"letters":[{"x":2,"y":2,"t":"a"},{"x":2,"y":3,"t":"b"},{"x":3,"y":4,"t":"c"},{"x":4,"y":6,"t":"d"}]},"opts":["a","b","c","d"],"ans":["a"],"why":{"a":"Correct. The 3-3 point is the lowest of the usual corner points: safe, but it looks little toward the center.","b":"The 3-4 point is a middle path: it has more influence than 3-3.","c":"The 4-4 point is higher: more influence, a little less safe.","d":"This is far from the corner and does not secure it."},"id":49,"stage":2,"kind":"choice","level":2},{"stage":3,"kind":"choice","sec":"Ladders and reading","opts":["a","b"],"q":"Black will chase the white stone with ataris (a ladder). Does Black capture it?","title":"Does the ladder work?","tip":"Read to the end of the staircase.","dia":{"w":9,"h":9,"edges":"LRTB","stones":[{"x":3,"y":3,"c":1},{"x":2,"y":4,"c":1},{"x":3,"y":4,"c":2},{"x":2,"y":5,"c":1}],"dots":[],"letters":[]},"labels":{"a":"Yes, it works","b":"No, White escapes"},"ans":["a"],"why":{"a":"Correct. Each atari leaves White with two liberties, and the staircase ends at the edge: White runs out of room.","b":"The staircase reaches the edge with no white stone in the way, so Black captures."},"id":50,"level":3},{"stage":3,"kind":"choice","sec":"Ladders and reading","opts":["a","b"],"q":"Black will chase the white stone with ataris (a ladder). Does Black capture it?","title":"A stone in the way","tip":"A runner's stone on the path is a ladder breaker.","dia":{"w":9,"h":9,"edges":"LRTB","stones":[{"x":3,"y":3,"c":1},{"x":2,"y":4,"c":1},{"x":3,"y":4,"c":2},{"x":2,"y":5,"c":1},{"x":6,"y":6,"c":2}],"dots":[],"letters":[]},"labels":{"a":"Yes, it works","b":"No, White escapes"},"ans":["b"],"why":{"a":"A white stone sits on the path. White connects to it and gets enough liberties to escape.","b":"Correct. A white stone on the path (a ladder breaker) lets White connect and escape."},"id":51,"level":3},{"stage":3,"kind":"choice","sec":"Ladders and reading","opts":["a","b"],"q":"Black will chase the white stone with ataris (a ladder). Does Black capture it?","title":"The ladder from the other corner","tip":"The same staircase, rotated. Read to the edge.","dia":{"w":9,"h":9,"edges":"LRTB","stones":[{"x":6,"y":3,"c":1},{"x":5,"y":4,"c":2},{"x":6,"y":4,"c":1},{"x":5,"y":5,"c":1}],"dots":[],"letters":[]},"labels":{"a":"Yes, it works","b":"No, White escapes"},"ans":["a"],"why":{"a":"Correct. Each atari leaves White with two liberties, and the staircase ends at the edge: White runs out of room.","b":"The staircase reaches the edge with no white stone in the way, so Black captures."},"id":52,"level":3},{"stage":3,"kind":"choice","sec":"Ladders and reading","opts":["a","b"],"q":"Black will chase the white stone with ataris (a ladder). Does Black capture it?","title":"Check the path again","tip":"Look along the whole diagonal.","dia":{"w":9,"h":9,"edges":"LRTB","stones":[{"x":4,"y":2,"c":1},{"x":5,"y":2,"c":1},{"x":3,"y":3,"c":1},{"x":4,"y":3,"c":2},{"x":6,"y":6,"c":2}],"dots":[],"letters":[]},"labels":{"a":"Yes, it works","b":"No, White escapes"},"ans":["b"],"why":{"a":"A white stone sits on the path. White connects to it and gets enough liberties to escape.","b":"Correct. A white stone on the path (a ladder breaker) lets White connect and escape."},"id":53,"level":3},{"stage":3,"kind":"choice","sec":"Ladders and reading","opts":["a","b"],"q":"Black will chase the white stone with ataris (a ladder). Does Black capture it?","title":"A stone off the path","tip":"Only stones ON the staircase matter.","dia":{"w":9,"h":9,"edges":"LRTB","stones":[{"x":0,"y":3,"c":2},{"x":5,"y":3,"c":1},{"x":5,"y":4,"c":2},{"x":6,"y":4,"c":1},{"x":6,"y":5,"c":1}],"dots":[],"letters":[]},"labels":{"a":"Yes, it works","b":"No, White escapes"},"ans":["a"],"why":{"a":"Correct. Each atari leaves White with two liberties, and the staircase ends at the edge: White runs out of room.","b":"The staircase reaches the edge with no white stone in the way, so Black captures."},"id":54,"level":3},{"stage":3,"kind":"choice","sec":"Direction","opts":["a","b"],"q":"Black is strong along the top. How should Black attack the white stone so it runs toward Black's strength?","title":"Attack toward your strength","tip":"Make them run into your wall.","dia":{"w":13,"h":13,"edges":"LRTB","stones":[{"x":3,"y":3,"c":1},{"x":6,"y":3,"c":1},{"x":9,"y":3,"c":1},{"x":6,"y":6,"c":2}],"dots":[],"letters":[{"x":6,"y":4,"t":"b"},{"x":6,"y":8,"t":"a"}]},"labels":{"a":"From below (a)","b":"From above (b)"},"ans":["a"],"why":{"a":"Correct. White's way out is upward, straight into Black's strong top.","b":"From above, White simply runs down into the open bottom, away from Black's strength."},"id":55,"level":3},{"stage":3,"kind":"choice","sec":"Direction","opts":["a","b"],"q":"White is strong along the top and Black is strong along the bottom. Black's center stone is under pressure. Which way should it run?","title":"Run toward your strength","tip":"When you are the weak one, run toward your own friends.","dia":{"w":13,"h":13,"edges":"LRTB","stones":[{"x":3,"y":3,"c":2},{"x":6,"y":3,"c":2},{"x":9,"y":3,"c":2},{"x":6,"y":6,"c":1},{"x":3,"y":10,"c":1},{"x":6,"y":10,"c":1},{"x":9,"y":10,"c":1}],"dots":[],"letters":[{"x":6,"y":4,"t":"b"},{"x":6,"y":8,"t":"a"}]},"labels":{"a":"Down, toward the bottom (a)","b":"Up, toward the top (b)"},"ans":["a"],"why":{"a":"Correct. Running toward your own strong stones gives you support and room.","b":"Running up goes toward White's strength, where you have no friends."},"id":56,"level":3},{"stage":3,"kind":"choice","sec":"Direction","opts":["a","b"],"q":"White owns the bottom. Black wants to make it smaller without taking a big risk. Which move?","title":"Reduce, do not invade","tip":"Stay at the edge of their area.","dia":{"w":13,"h":13,"edges":"LRTB","stones":[{"x":3,"y":3,"c":1},{"x":6,"y":3,"c":1},{"x":9,"y":3,"c":1},{"x":3,"y":9,"c":2},{"x":6,"y":9,"c":2},{"x":9,"y":9,"c":2}],"dots":[],"letters":[{"x":6,"y":7,"t":"a"},{"x":6,"y":11,"t":"b"}]},"labels":{"a":"Reduce at the edge (a)","b":"Invade deep inside (b)"},"ans":["a"],"why":{"a":"Correct. It makes White's area smaller and the stone is not alone deep among enemy stones.","b":"A deep invasion is a big risk: the lone stone is often captured."},"id":57,"level":3},{"stage":4,"kind":"choice","sec":"Counting","opts":["a","b"],"q":"The board is settled. Count with Chinese scoring, komi 7 for White. Who wins?","title":"Straight boundary","tip":"Count one side and subtract from 81.","dia":{"w":9,"h":9,"edges":"LRTB","stones":[{"x":4,"y":0,"c":1},{"x":5,"y":0,"c":2},{"x":4,"y":1,"c":1},{"x":5,"y":1,"c":2},{"x":4,"y":2,"c":1},{"x":5,"y":2,"c":2},{"x":4,"y":3,"c":1},{"x":5,"y":3,"c":2},{"x":4,"y":4,"c":1},{"x":5,"y":4,"c":2},{"x":4,"y":5,"c":1},{"x":5,"y":5,"c":2},{"x":4,"y":6,"c":1},{"x":5,"y":6,"c":2},{"x":4,"y":7,"c":1},{"x":5,"y":7,"c":2},{"x":4,"y":8,"c":1},{"x":5,"y":8,"c":2}],"dots":[],"letters":[]},"labels":{"a":"Black wins","b":"White wins"},"ans":["a"],"why":{"a":"Correct. Black has 45, White 36 + 7 komi = 43. Black wins by 2.","b":"Black has 45, White 36 + 7 komi = 43. Black wins by 2."},"id":58,"level":4},{"stage":4,"kind":"choice","sec":"Counting","opts":["a","b"],"q":"The board is settled. Count with Chinese scoring, komi 7 for White. Who wins?","title":"Black loses three points","tip":"The line moved in three rows.","dia":{"w":9,"h":9,"edges":"LRTB","stones":[{"x":4,"y":0,"c":1},{"x":5,"y":0,"c":2},{"x":3,"y":1,"c":1},{"x":4,"y":1,"c":2},{"x":5,"y":1,"c":2},{"x":3,"y":2,"c":1},{"x":4,"y":2,"c":2},{"x":5,"y":2,"c":2},{"x":3,"y":3,"c":1},{"x":4,"y":3,"c":2},{"x":5,"y":3,"c":2},{"x":4,"y":4,"c":1},{"x":5,"y":4,"c":2},{"x":4,"y":5,"c":1},{"x":5,"y":5,"c":2},{"x":4,"y":6,"c":1},{"x":5,"y":6,"c":2},{"x":4,"y":7,"c":1},{"x":5,"y":7,"c":2},{"x":4,"y":8,"c":1},{"x":5,"y":8,"c":2}],"dots":[],"letters":[]},"labels":{"a":"Black wins","b":"White wins"},"ans":["b"],"why":{"a":"Black has 42 and White 39 + 7 komi = 46. White wins by 4.","b":"Correct. Black has 42, White 39 + 7 komi = 46. White wins by 4."},"id":59,"level":4},{"stage":4,"kind":"choice","sec":"Counting","opts":["a","b"],"q":"The board is settled. Count with Chinese scoring, komi 7 for White. Who wins?","title":"Diagonal boundary","tip":"Count the triangle on each side.","dia":{"w":9,"h":9,"edges":"LRTB","stones":[{"x":8,"y":0,"c":1},{"x":7,"y":1,"c":1},{"x":8,"y":1,"c":2},{"x":6,"y":2,"c":1},{"x":7,"y":2,"c":2},{"x":5,"y":3,"c":1},{"x":6,"y":3,"c":2},{"x":4,"y":4,"c":1},{"x":5,"y":4,"c":2},{"x":3,"y":5,"c":1},{"x":4,"y":5,"c":2},{"x":2,"y":6,"c":1},{"x":3,"y":6,"c":2},{"x":1,"y":7,"c":1},{"x":2,"y":7,"c":2},{"x":0,"y":8,"c":1},{"x":1,"y":8,"c":2}],"dots":[],"letters":[]},"labels":{"a":"Black wins","b":"White wins"},"ans":["a"],"why":{"a":"Correct. Black has 45, White 36 + 7 komi = 43. Black wins by 2.","b":"Black has 45, White 36 + 7 komi = 43. Black wins by 2."},"id":60,"level":4},{"stage":4,"kind":"choice","sec":"Counting","opts":["a","b"],"q":"The board is settled. Count with Chinese scoring, komi 7 for White. Who wins?","title":"Black pushes twice","tip":"Each push moves the line one point.","dia":{"w":9,"h":9,"edges":"LRTB","stones":[{"x":4,"y":0,"c":1},{"x":5,"y":0,"c":2},{"x":4,"y":1,"c":1},{"x":5,"y":1,"c":2},{"x":5,"y":2,"c":1},{"x":6,"y":2,"c":2},{"x":4,"y":3,"c":1},{"x":5,"y":3,"c":2},{"x":4,"y":4,"c":1},{"x":5,"y":4,"c":2},{"x":4,"y":5,"c":1},{"x":5,"y":5,"c":2},{"x":5,"y":6,"c":1},{"x":6,"y":6,"c":2},{"x":4,"y":7,"c":1},{"x":5,"y":7,"c":2},{"x":4,"y":8,"c":1},{"x":5,"y":8,"c":2}],"dots":[],"letters":[]},"labels":{"a":"Black wins","b":"White wins"},"ans":["a"],"why":{"a":"Correct. Black has 47, White 34 + 7 komi = 41. Black wins by 6.","b":"Black has 47, White 34 + 7 komi = 41. Black wins by 6."},"id":61,"level":4},{"stage":4,"kind":"choice","sec":"Big moves","opts":["a","b"],"q":"Black's three stones on the left are in atari. Elsewhere the boundary is still open. Which is bigger?","title":"Group before boundary","tip":"Life and death first.","dia":{"w":9,"h":9,"edges":"LRTB","stones":[{"x":1,"y":0,"c":2},{"x":0,"y":1,"c":2},{"x":1,"y":1,"c":1},{"x":2,"y":1,"c":2},{"x":0,"y":2,"c":2},{"x":1,"y":2,"c":1},{"x":2,"y":2,"c":2},{"x":0,"y":3,"c":2},{"x":1,"y":3,"c":1},{"x":2,"y":3,"c":2},{"x":4,"y":4,"c":1},{"x":5,"y":4,"c":2},{"x":4,"y":5,"c":1},{"x":5,"y":5,"c":2},{"x":4,"y":6,"c":1},{"x":6,"y":6,"c":2},{"x":4,"y":7,"c":1},{"x":5,"y":7,"c":2},{"x":4,"y":8,"c":1},{"x":5,"y":8,"c":2}],"dots":[],"letters":[{"x":1,"y":4,"t":"a"},{"x":5,"y":6,"t":"b"}]},"labels":{"a":"Extend the group (a)","b":"Push the boundary (b)"},"ans":["a"],"why":{"a":"Correct. Three stones are in atari. Extending gives them three liberties, and losing them would cost far more than a 2-point push.","b":"A boundary push is worth about 2 points. Three stones in atari are worth more, so save them first."},"id":62,"level":4},{"stage":4,"kind":"choice","sec":"Big moves","opts":["a","b"],"q":"Everything is settled except two spots. Which move is bigger for Black?","title":"Boundary or dame","tip":"A boundary push swings 2 points. A dame point is worth at most 1.","dia":{"w":9,"h":9,"edges":"LRTB","stones":[{"x":3,"y":0,"c":1},{"x":5,"y":0,"c":2},{"x":4,"y":1,"c":1},{"x":5,"y":1,"c":2},{"x":4,"y":2,"c":1},{"x":5,"y":2,"c":2},{"x":4,"y":3,"c":1},{"x":5,"y":3,"c":2},{"x":4,"y":4,"c":1},{"x":6,"y":4,"c":2},{"x":4,"y":5,"c":1},{"x":5,"y":5,"c":2},{"x":4,"y":6,"c":1},{"x":5,"y":6,"c":2},{"x":4,"y":7,"c":1},{"x":5,"y":7,"c":2},{"x":4,"y":8,"c":1},{"x":5,"y":8,"c":2}],"dots":[],"letters":[{"x":4,"y":0,"t":"b"},{"x":5,"y":4,"t":"a"}]},"labels":{"a":"Push the boundary at a","b":"Fill the point at b"},"ans":["a"],"why":{"a":"Correct. Pushing the line moves a point from White to Black: a 2-point swing.","b":"A point like this is worth at most 1. The boundary push is bigger."},"id":63,"level":4},{"kind":"choice","opts":["a","b","c","d"],"q":"Black to play. Which first move captures the marked white stones? Read it to the end.","title":"Read it out","tip":"Check each answer by the white reply. It takes 3 black moves.","sec":"Reading ahead","stage":3,"dia":{"w":9,"h":9,"edges":"","stones":[{"x":4,"y":0,"c":1},{"x":6,"y":0,"c":1},{"x":5,"y":1,"c":1},{"x":6,"y":1,"c":2},{"x":7,"y":1,"c":2},{"x":5,"y":2,"c":1},{"x":6,"y":2,"c":2},{"x":7,"y":2,"c":2},{"x":8,"y":2,"c":2},{"x":5,"y":3,"c":1},{"x":6,"y":3,"c":1},{"x":7,"y":3,"c":1},{"x":4,"y":5,"c":1}],"dots":[],"letters":[{"x":7,"y":0,"t":"b"},{"x":8,"y":1,"t":"d"},{"x":8,"y":3,"t":"a"},{"x":7,"y":4,"t":"c"}],"marks":[{"x":7,"y":2}]},"ans":["b"],"why":{"a":"This does not work: White can answer and live (or escape).","b":"Correct. This move leads to a capture whatever White replies.","c":"This does not work: White can answer and live (or escape).","d":"This does not work: White can answer and live (or escape)."},"id":64,"level":3},{"kind":"choice","opts":["a","b","c","d"],"q":"Black to play. Which first move captures the marked white stones? Read it to the end.","title":"Read it out","tip":"Check each answer by the white reply. It takes 3 black moves.","sec":"Reading ahead","stage":3,"dia":{"w":9,"h":9,"edges":"","stones":[{"x":6,"y":0,"c":1},{"x":7,"y":0,"c":2},{"x":8,"y":0,"c":2},{"x":5,"y":1,"c":1},{"x":7,"y":1,"c":2},{"x":6,"y":2,"c":1},{"x":7,"y":2,"c":2},{"x":8,"y":2,"c":2},{"x":6,"y":3,"c":1},{"x":7,"y":3,"c":2},{"x":8,"y":3,"c":2},{"x":8,"y":4,"c":1}],"dots":[],"letters":[{"x":5,"y":0,"t":"a"},{"x":6,"y":1,"t":"b"},{"x":8,"y":1,"t":"c"},{"x":7,"y":4,"t":"d"}],"marks":[{"x":7,"y":0}]},"ans":["d"],"why":{"a":"This does not work: White can answer and live (or escape).","b":"This does not work: White can answer and live (or escape).","c":"This does not work: White can answer and live (or escape).","d":"Correct. This move leads to a capture whatever White replies."},"id":65,"level":3},{"kind":"choice","opts":["a","b","c","d"],"q":"Black to play. Which first move captures the marked white stones? Read it to the end.","title":"Read it out","tip":"Check each answer by the white reply. It takes 4 black moves.","sec":"Reading ahead","stage":3,"dia":{"w":9,"h":9,"edges":"","stones":[{"x":5,"y":6,"c":1},{"x":6,"y":6,"c":1},{"x":7,"y":6,"c":1},{"x":8,"y":6,"c":1},{"x":4,"y":7,"c":1},{"x":5,"y":7,"c":2},{"x":6,"y":7,"c":2},{"x":7,"y":7,"c":2},{"x":8,"y":7,"c":2},{"x":4,"y":8,"c":1},{"x":5,"y":8,"c":2}],"dots":[],"letters":[{"x":5,"y":4,"t":"c"},{"x":6,"y":8,"t":"a"},{"x":7,"y":8,"t":"b"},{"x":8,"y":8,"t":"d"}],"marks":[{"x":8,"y":7}]},"ans":["b"],"why":{"a":"This does not work: White can answer and live (or escape).","b":"Correct. This move leads to a capture whatever White replies.","c":"This does not work: White can answer and live (or escape).","d":"This does not work: White can answer and live (or escape)."},"id":66,"level":3},{"kind":"choice","opts":["a","b","c","d"],"q":"Black to play. Which first move captures the marked white stones? Read it to the end.","title":"Read it out","tip":"Check each answer by the white reply. It takes 4 black moves.","sec":"Reading ahead","stage":3,"dia":{"w":9,"h":9,"edges":"","stones":[{"x":2,"y":1,"c":1},{"x":3,"y":1,"c":1},{"x":4,"y":1,"c":1},{"x":1,"y":2,"c":1},{"x":2,"y":2,"c":2},{"x":3,"y":2,"c":2},{"x":4,"y":2,"c":2},{"x":5,"y":2,"c":1},{"x":1,"y":3,"c":1},{"x":2,"y":3,"c":2},{"x":4,"y":3,"c":2},{"x":5,"y":3,"c":1},{"x":1,"y":4,"c":1},{"x":2,"y":4,"c":2},{"x":4,"y":4,"c":2},{"x":5,"y":4,"c":1},{"x":1,"y":5,"c":1},{"x":2,"y":5,"c":2},{"x":4,"y":5,"c":2},{"x":5,"y":5,"c":1},{"x":1,"y":6,"c":1},{"x":2,"y":6,"c":2},{"x":3,"y":6,"c":2},{"x":4,"y":6,"c":2},{"x":5,"y":6,"c":1},{"x":2,"y":7,"c":1},{"x":3,"y":7,"c":1},{"x":4,"y":7,"c":1}],"dots":[],"letters":[{"x":0,"y":0,"t":"c"},{"x":3,"y":3,"t":"d"},{"x":3,"y":4,"t":"b"},{"x":3,"y":5,"t":"a"}],"marks":[{"x":2,"y":2}]},"ans":["b"],"why":{"a":"This does not work: White can answer and live (or escape).","b":"Correct. This move leads to a capture whatever White replies.","c":"This does not work: White can answer and live (or escape).","d":"This does not work: White can answer and live (or escape)."},"id":67,"level":3},{"kind":"choice","opts":["a","b","c","d"],"q":"Black to play. Which first move captures the marked white stones? Read it to the end.","title":"Read it out","tip":"Check each answer by the white reply. It takes 4 black moves.","sec":"Reading ahead","stage":3,"dia":{"w":9,"h":9,"edges":"","stones":[{"x":0,"y":3,"c":1},{"x":1,"y":3,"c":1},{"x":0,"y":4,"c":2},{"x":1,"y":4,"c":2},{"x":2,"y":4,"c":1},{"x":1,"y":5,"c":2},{"x":2,"y":5,"c":2},{"x":3,"y":5,"c":1},{"x":2,"y":6,"c":2},{"x":3,"y":6,"c":1},{"x":0,"y":7,"c":2},{"x":1,"y":7,"c":2},{"x":2,"y":7,"c":2},{"x":3,"y":7,"c":1},{"x":0,"y":8,"c":1},{"x":1,"y":8,"c":1},{"x":2,"y":8,"c":1}],"dots":[],"letters":[{"x":3,"y":4,"t":"c"},{"x":0,"y":5,"t":"d"},{"x":0,"y":6,"t":"b"},{"x":1,"y":6,"t":"a"}],"marks":[{"x":0,"y":7}]},"ans":["b"],"why":{"a":"This does not work: White can answer and live (or escape).","b":"Correct. This move leads to a capture whatever White replies.","c":"This does not work: White can answer and live (or escape).","d":"This does not work: White can answer and live (or escape)."},"id":68,"level":3},{"kind":"choice","opts":["a","b","c","d"],"q":"Black to play. Which first move captures the marked white stones? Read it to the end.","title":"Read it out","tip":"Check each answer by the white reply. It takes 7 black moves.","sec":"Reading ahead","stage":3,"dia":{"w":9,"h":9,"edges":"","stones":[{"x":5,"y":0,"c":1},{"x":6,"y":0,"c":2},{"x":7,"y":0,"c":2},{"x":8,"y":0,"c":2},{"x":4,"y":1,"c":1},{"x":5,"y":1,"c":2},{"x":6,"y":1,"c":2},{"x":8,"y":1,"c":2},{"x":4,"y":2,"c":1},{"x":5,"y":2,"c":2},{"x":8,"y":2,"c":2},{"x":4,"y":3,"c":1},{"x":5,"y":3,"c":2},{"x":6,"y":3,"c":2},{"x":8,"y":3,"c":2},{"x":5,"y":4,"c":1},{"x":6,"y":4,"c":2},{"x":7,"y":4,"c":2},{"x":8,"y":4,"c":2},{"x":6,"y":5,"c":1},{"x":7,"y":5,"c":1},{"x":8,"y":5,"c":1}],"dots":[],"letters":[{"x":7,"y":1,"t":"a"},{"x":6,"y":2,"t":"d"},{"x":7,"y":2,"t":"c"},{"x":7,"y":3,"t":"b"}],"marks":[{"x":8,"y":0}]},"ans":["c"],"why":{"a":"This does not work: White can answer and live (or escape).","b":"This does not work: White can answer and live (or escape).","c":"Correct. This move leads to a capture whatever White replies.","d":"This does not work: White can answer and live (or escape)."},"id":69,"level":3},{"kind":"choice","opts":["a","b","c","d"],"q":"Black to play. Which first move captures the marked white stones? Read it to the end.","title":"Read it out","tip":"Check each answer by the white reply. It takes 5 black moves.","sec":"Reading ahead","stage":3,"dia":{"w":9,"h":9,"edges":"","stones":[{"x":6,"y":3,"c":1},{"x":7,"y":3,"c":1},{"x":8,"y":3,"c":1},{"x":5,"y":4,"c":1},{"x":6,"y":4,"c":2},{"x":7,"y":4,"c":2},{"x":8,"y":4,"c":2},{"x":5,"y":5,"c":1},{"x":6,"y":5,"c":2},{"x":8,"y":5,"c":2},{"x":5,"y":6,"c":1},{"x":6,"y":6,"c":2},{"x":8,"y":6,"c":2},{"x":5,"y":7,"c":1},{"x":6,"y":7,"c":2},{"x":8,"y":7,"c":2},{"x":6,"y":8,"c":2},{"x":7,"y":8,"c":2},{"x":8,"y":8,"c":2}],"dots":[],"letters":[{"x":7,"y":5,"t":"b"},{"x":7,"y":6,"t":"a"},{"x":7,"y":7,"t":"c"},{"x":5,"y":8,"t":"d"}],"marks":[{"x":8,"y":8}]},"ans":["a"],"why":{"a":"Correct. This move leads to a capture whatever White replies.","b":"This does not work: White can answer and live (or escape).","c":"This does not work: White can answer and live (or escape).","d":"This does not work: White can answer and live (or escape)."},"id":70,"level":3},{"kind":"choice","opts":["a","b","c","d"],"q":"Black to play. Which first move captures the marked white stones? Read it to the end.","title":"Read it out","tip":"Check each answer by the white reply. It takes 5 black moves.","sec":"Reading ahead","stage":3,"dia":{"w":9,"h":9,"edges":"","stones":[{"x":6,"y":3,"c":1},{"x":7,"y":3,"c":1},{"x":5,"y":4,"c":1},{"x":6,"y":4,"c":2},{"x":7,"y":4,"c":2},{"x":8,"y":4,"c":2},{"x":5,"y":5,"c":1},{"x":6,"y":5,"c":2},{"x":8,"y":5,"c":2},{"x":5,"y":6,"c":1},{"x":6,"y":6,"c":2},{"x":8,"y":6,"c":2},{"x":5,"y":7,"c":1},{"x":6,"y":7,"c":2},{"x":8,"y":7,"c":2},{"x":5,"y":8,"c":1},{"x":6,"y":8,"c":2},{"x":7,"y":8,"c":2},{"x":8,"y":8,"c":2}],"dots":[],"letters":[{"x":7,"y":5,"t":"c"},{"x":7,"y":6,"t":"b"},{"x":7,"y":7,"t":"d"},{"x":4,"y":8,"t":"a"}],"marks":[{"x":8,"y":8}]},"ans":["b"],"why":{"a":"This does not work: White can answer and live (or escape).","b":"Correct. This move leads to a capture whatever White replies.","c":"This does not work: White can answer and live (or escape).","d":"This does not work: White can answer and live (or escape)."},"id":71,"level":3},{"kind":"choice","opts":["a","b","c","d"],"q":"Which move is sente (the opponent must answer it or lose stones)?","title":"Sente on the edge","tip":"An atari is sente. A quiet move is not.","sec":"Sente and gote","stage":4,"dia":{"w":6,"h":4,"edges":"T","stones":[{"x":1,"y":0,"c":1},{"x":2,"y":0,"c":2}],"dots":[],"letters":[{"x":4,"y":0,"t":"d"},{"x":2,"y":1,"t":"a"},{"x":0,"y":3,"t":"c"},{"x":5,"y":3,"t":"b"}],"marks":[]},"ans":["a"],"why":{"a":"Correct. It puts a white stone in atari, so White must answer or lose it. Then you keep the turn.","b":"This threatens nothing. White can ignore it and play a bigger move: that is gote.","c":"This threatens nothing. White can ignore it and play a bigger move: that is gote.","d":"This threatens nothing. White can ignore it and play a bigger move: that is gote."},"id":72,"level":4},{"kind":"choice","opts":["a","b","c","d"],"q":"Which move is sente (the opponent must answer it or lose stones)?","title":"Sente in the open","tip":"An atari is sente. A quiet move is not.","sec":"Sente and gote","stage":4,"dia":{"w":5,"h":5,"edges":"","stones":[{"x":1,"y":2,"c":1},{"x":2,"y":2,"c":2},{"x":2,"y":3,"c":1}],"dots":[],"letters":[{"x":0,"y":0,"t":"b"},{"x":3,"y":2,"t":"a"},{"x":0,"y":3,"t":"d"},{"x":4,"y":4,"t":"c"}],"marks":[]},"ans":["a"],"why":{"a":"Correct. It puts a white stone in atari, so White must answer or lose it. Then you keep the turn.","b":"This threatens nothing. White can ignore it and play a bigger move: that is gote.","c":"This threatens nothing. White can ignore it and play a bigger move: that is gote.","d":"This threatens nothing. White can ignore it and play a bigger move: that is gote."},"id":73,"level":4},{"kind":"choice","opts":["a","b","c","d"],"q":"Which move is sente (the opponent must answer it or lose stones)?","title":"Sente in the corner","tip":"An atari is sente. A quiet move is not.","sec":"Sente and gote","stage":4,"dia":{"w":6,"h":5,"edges":"LT","stones":[{"x":0,"y":0,"c":2},{"x":1,"y":1,"c":1},{"x":0,"y":2,"c":1},{"x":1,"y":2,"c":2}],"dots":[],"letters":[{"x":5,"y":0,"t":"c"},{"x":0,"y":1,"t":"a"},{"x":4,"y":2,"t":"d"},{"x":3,"y":3,"t":"b"}],"marks":[]},"ans":["a"],"why":{"a":"Correct. It puts a white stone in atari, so White must answer or lose it. Then you keep the turn.","b":"This threatens nothing. White can ignore it and play a bigger move: that is gote.","c":"This threatens nothing. White can ignore it and play a bigger move: that is gote.","d":"This threatens nothing. White can ignore it and play a bigger move: that is gote."},"id":74,"level":4},{"kind":"choice","opts":["a","b","c","d"],"q":"Which move is sente (the opponent must answer it or lose stones)?","title":"Sente with two stones","tip":"An atari is sente. A quiet move is not.","sec":"Sente and gote","stage":4,"dia":{"w":7,"h":4,"edges":"T","stones":[{"x":1,"y":0,"c":1},{"x":2,"y":0,"c":1},{"x":3,"y":0,"c":2},{"x":1,"y":1,"c":1},{"x":2,"y":1,"c":2},{"x":2,"y":2,"c":1}],"dots":[],"letters":[{"x":6,"y":0,"t":"d"},{"x":3,"y":1,"t":"a"},{"x":5,"y":2,"t":"c"},{"x":0,"y":3,"t":"b"}],"marks":[]},"ans":["a"],"why":{"a":"Correct. It puts a white stone in atari, so White must answer or lose it. Then you keep the turn.","b":"This threatens nothing. White can ignore it and play a bigger move: that is gote.","c":"This threatens nothing. White can ignore it and play a bigger move: that is gote.","d":"This threatens nothing. White can ignore it and play a bigger move: that is gote."},"id":75,"level":4},{"kind":"choice","opts":["a","b","c"],"q":"The boundary is drawn but the middle is still open. Count the safe points (komi 7 for White). Who is ahead?","title":"Big lead","tip":"Compare the difference in safe points with the number of open points.","sec":"Estimating","stage":4,"dia":{"w":9,"h":9,"edges":"LRTB","stones":[{"x":5,"y":0,"c":1},{"x":7,"y":0,"c":2},{"x":5,"y":1,"c":1},{"x":7,"y":1,"c":2},{"x":5,"y":2,"c":1},{"x":7,"y":2,"c":2},{"x":5,"y":3,"c":1},{"x":7,"y":3,"c":2},{"x":5,"y":4,"c":1},{"x":7,"y":4,"c":2},{"x":5,"y":5,"c":1},{"x":7,"y":5,"c":2},{"x":5,"y":6,"c":1},{"x":7,"y":6,"c":2},{"x":5,"y":7,"c":1},{"x":7,"y":7,"c":2},{"x":5,"y":8,"c":1},{"x":7,"y":8,"c":2}],"dots":[],"letters":[],"marks":[]},"labels":{"a":"Black is clearly ahead","b":"White is clearly ahead","c":"Still open: the middle decides"},"ans":["a"],"why":{"a":"Correct. Safe points: Black 54, White 18 + 7 = 25. Black leads by 29, more than the 9 open points.","b":"Not so. Safe points: Black 54, White 25 with komi; there are 9 open points.","c":"Not so: the difference (29) is smaller than the 9 open points, so it is not decided."},"id":76,"level":4},{"kind":"choice","opts":["a","b","c"],"q":"The boundary is drawn but the middle is still open. Count the safe points (komi 7 for White). Who is ahead?","title":"Behind, but with little open","tip":"Compare the difference in safe points with the number of open points.","sec":"Estimating","stage":4,"dia":{"w":9,"h":9,"edges":"LRTB","stones":[{"x":4,"y":0,"c":2},{"x":6,"y":0,"c":1},{"x":4,"y":1,"c":2},{"x":6,"y":1,"c":1},{"x":4,"y":2,"c":2},{"x":6,"y":2,"c":1},{"x":4,"y":3,"c":2},{"x":6,"y":3,"c":1},{"x":4,"y":4,"c":2},{"x":6,"y":4,"c":1},{"x":4,"y":5,"c":2},{"x":6,"y":5,"c":1},{"x":4,"y":6,"c":2},{"x":6,"y":6,"c":1},{"x":4,"y":7,"c":2},{"x":6,"y":7,"c":1},{"x":4,"y":8,"c":2},{"x":6,"y":8,"c":1}],"dots":[],"letters":[],"marks":[]},"labels":{"a":"Black is clearly ahead","b":"White is clearly ahead","c":"Still open: the middle decides"},"ans":["b"],"why":{"a":"Not so. Safe points: Black 27, White 52 with komi; there are 9 open points.","b":"Correct. Safe points: Black 27, White 45 + 7 = 52. White leads by 25, more than the 9 open points.","c":"Not so: the difference (-25) is smaller than the 9 open points, so it is not decided."},"id":77,"level":4},{"kind":"choice","opts":["a","b","c"],"q":"The boundary is drawn but the middle is still open. Count the safe points (komi 7 for White). Who is ahead?","title":"Close, wide open","tip":"Compare the difference in safe points with the number of open points.","sec":"Estimating","stage":4,"dia":{"w":9,"h":9,"edges":"LRTB","stones":[{"x":3,"y":0,"c":1},{"x":6,"y":0,"c":2},{"x":3,"y":1,"c":1},{"x":6,"y":1,"c":2},{"x":3,"y":2,"c":1},{"x":6,"y":2,"c":2},{"x":3,"y":3,"c":1},{"x":6,"y":3,"c":2},{"x":3,"y":4,"c":1},{"x":6,"y":4,"c":2},{"x":3,"y":5,"c":1},{"x":6,"y":5,"c":2},{"x":3,"y":6,"c":1},{"x":6,"y":6,"c":2},{"x":3,"y":7,"c":1},{"x":6,"y":7,"c":2},{"x":3,"y":8,"c":1},{"x":6,"y":8,"c":2}],"dots":[],"letters":[],"marks":[]},"labels":{"a":"Black is clearly ahead","b":"White is clearly ahead","c":"Still open: the middle decides"},"ans":["c"],"why":{"a":"Not so. Safe points: Black 36, White 34 with komi; there are 18 open points.","b":"Not so. Safe points: Black 36, White 34 with komi; there are 18 open points.","c":"Correct. Black has 36, White 27 + 7 = 34 (difference 2). The 18 open points are more than that difference, so the middle decides."},"id":78,"level":4},{"kind":"choice","opts":["a","b","c"],"q":"The boundary is drawn but the middle is still open. Count the safe points (komi 7 for White). Who is ahead?","title":"Equal sides","tip":"Compare the difference in safe points with the number of open points.","sec":"Estimating","stage":4,"dia":{"w":9,"h":9,"edges":"LRTB","stones":[{"x":0,"y":2,"c":1},{"x":1,"y":2,"c":1},{"x":2,"y":2,"c":1},{"x":3,"y":2,"c":1},{"x":4,"y":2,"c":1},{"x":5,"y":2,"c":1},{"x":6,"y":2,"c":1},{"x":7,"y":2,"c":1},{"x":8,"y":2,"c":1},{"x":0,"y":6,"c":2},{"x":1,"y":6,"c":2},{"x":2,"y":6,"c":2},{"x":3,"y":6,"c":2},{"x":4,"y":6,"c":2},{"x":5,"y":6,"c":2},{"x":6,"y":6,"c":2},{"x":7,"y":6,"c":2},{"x":8,"y":6,"c":2}],"dots":[],"letters":[],"marks":[]},"labels":{"a":"Black is clearly ahead","b":"White is clearly ahead","c":"Still open: the middle decides"},"ans":["c"],"why":{"a":"Not so. Safe points: Black 27, White 34 with komi; there are 27 open points.","b":"Not so. Safe points: Black 27, White 34 with komi; there are 27 open points.","c":"Correct. Black has 27, White 27 + 7 = 34 (difference -7). The 27 open points are more than that difference, so the middle decides."},"id":79,"level":4},{"kind":"choice","opts":["a","b","c"],"q":"The boundary is drawn but the middle is still open. Count the safe points (komi 7 for White). Who is ahead?","title":"Far behind","tip":"Compare the difference in safe points with the number of open points.","sec":"Estimating","stage":4,"dia":{"w":9,"h":9,"edges":"LRTB","stones":[{"x":0,"y":4,"c":2},{"x":1,"y":4,"c":2},{"x":2,"y":4,"c":2},{"x":3,"y":4,"c":2},{"x":4,"y":4,"c":2},{"x":5,"y":4,"c":2},{"x":6,"y":4,"c":2},{"x":7,"y":4,"c":2},{"x":8,"y":4,"c":2},{"x":0,"y":7,"c":1},{"x":1,"y":7,"c":1},{"x":2,"y":7,"c":1},{"x":3,"y":7,"c":1},{"x":4,"y":7,"c":1},{"x":5,"y":7,"c":1},{"x":6,"y":7,"c":1},{"x":7,"y":7,"c":1},{"x":8,"y":7,"c":1}],"dots":[],"letters":[],"marks":[]},"labels":{"a":"Black is clearly ahead","b":"White is clearly ahead","c":"Still open: the middle decides"},"ans":["b"],"why":{"a":"Not so. Safe points: Black 18, White 52 with komi; there are 18 open points.","b":"Correct. Safe points: Black 18, White 45 + 7 = 52. White leads by 34, more than the 18 open points.","c":"Not so: the difference (-34) is smaller than the 18 open points, so it is not decided."},"id":80,"level":4},{"kind":"choice","opts":["a","b","c"],"q":"The boundary is drawn but the middle is still open. Count the safe points (komi 7 for White). Who is ahead?","title":"Almost settled","tip":"Compare the difference in safe points with the number of open points.","sec":"Estimating","stage":4,"dia":{"w":9,"h":9,"edges":"LRTB","stones":[{"x":1,"y":0,"c":2},{"x":2,"y":0,"c":1},{"x":1,"y":1,"c":2},{"x":2,"y":1,"c":1},{"x":1,"y":2,"c":2},{"x":2,"y":2,"c":1},{"x":1,"y":3,"c":2},{"x":2,"y":3,"c":1},{"x":1,"y":4,"c":2},{"x":2,"y":4,"c":1},{"x":1,"y":5,"c":2},{"x":2,"y":5,"c":1},{"x":1,"y":6,"c":2},{"x":2,"y":6,"c":1},{"x":1,"y":7,"c":2},{"x":2,"y":7,"c":1},{"x":1,"y":8,"c":2},{"x":2,"y":8,"c":1}],"dots":[],"letters":[],"marks":[]},"labels":{"a":"Black is clearly ahead","b":"White is clearly ahead","c":"Still open: the middle decides"},"ans":["a"],"why":{"a":"Correct. Safe points: Black 63, White 18 + 7 = 25. Black leads by 38, more than the 0 open points.","b":"Not so. Safe points: Black 63, White 25 with komi; there are 0 open points.","c":"Not so: the difference (38) is smaller than the 0 open points, so it is not decided."},"id":81,"level":4},{"kind":"choice","opts":["a","b"],"q":"Look at the whole board. Which move is bigger for Black?","title":"Boundary or dame (rotated)","tip":"Save big groups first. Then boundary moves. Dame last.","sec":"Big moves","stage":4,"dia":{"w":9,"h":9,"edges":"LRTB","stones":[{"x":3,"y":0,"c":1},{"x":5,"y":0,"c":2},{"x":4,"y":1,"c":1},{"x":5,"y":1,"c":2},{"x":4,"y":2,"c":1},{"x":5,"y":2,"c":2},{"x":4,"y":3,"c":1},{"x":5,"y":3,"c":2},{"x":4,"y":4,"c":1},{"x":6,"y":4,"c":2},{"x":4,"y":5,"c":1},{"x":5,"y":5,"c":2},{"x":4,"y":6,"c":1},{"x":5,"y":6,"c":2},{"x":4,"y":7,"c":1},{"x":5,"y":7,"c":2},{"x":4,"y":8,"c":1},{"x":5,"y":8,"c":2}],"dots":[],"letters":[{"x":4,"y":0,"t":"b"},{"x":5,"y":4,"t":"a"}],"marks":[]},"labels":{"a":"Push the boundary at a","b":"Fill the point at b"},"ans":["a"],"why":{"a":"Correct. Pushing the line moves a point from White to Black: a 2-point swing.","b":"A point like this is worth at most 1. The boundary push is bigger."},"id":82,"level":4},{"kind":"choice","opts":["a","b"],"q":"Look at the whole board. Which move is bigger for Black?","title":"Save the group first (rotated)","tip":"Save big groups first. Then boundary moves. Dame last.","sec":"Big moves","stage":4,"dia":{"w":9,"h":9,"edges":"LRTB","stones":[{"x":1,"y":0,"c":2},{"x":2,"y":0,"c":2},{"x":3,"y":0,"c":2},{"x":0,"y":1,"c":2},{"x":1,"y":1,"c":1},{"x":2,"y":1,"c":1},{"x":3,"y":1,"c":1},{"x":1,"y":2,"c":2},{"x":2,"y":2,"c":2},{"x":3,"y":2,"c":2},{"x":4,"y":4,"c":1},{"x":5,"y":4,"c":1},{"x":6,"y":4,"c":1},{"x":7,"y":4,"c":1},{"x":8,"y":4,"c":1},{"x":4,"y":5,"c":2},{"x":5,"y":5,"c":2},{"x":7,"y":5,"c":2},{"x":8,"y":5,"c":2},{"x":6,"y":6,"c":2}],"dots":[],"letters":[{"x":4,"y":1,"t":"a"},{"x":6,"y":5,"t":"b"}],"marks":[]},"labels":{"a":"Extend the group (a)","b":"Push the boundary (b)"},"ans":["a"],"why":{"a":"Correct. Three stones are in atari. Extending gives them three liberties, and losing them would cost more than a 2-point push.","b":"A boundary push is worth about 2 points. Three stones in atari are worth more, so save them first."},"id":83,"level":4}];
+var LESSONS = [{"stage":1,"id":"l1-liberties","title":"Liberties","blurb":"What keeps a stone alive.","steps":[{"text":"A liberty is an empty point right next to a stone: up, down, left or right (not diagonal). A stone in the open has 4 liberties.","d":{"w":5,"h":5,"edges":"","stones":[{"x":2,"y":2,"c":1}],"dots":[{"x":2,"y":1},{"x":1,"y":2},{"x":3,"y":2},{"x":2,"y":3}],"letters":[]}},{"text":"On the edge a stone has only 3 liberties.","d":{"w":5,"h":3,"edges":"T","stones":[{"x":2,"y":0,"c":1}],"dots":[{"x":1,"y":0},{"x":3,"y":0},{"x":2,"y":1}],"letters":[]}},{"text":"In the corner it has only 2. Edges and corners are weak places to be.","d":{"w":4,"h":4,"edges":"TL","stones":[{"x":0,"y":0,"c":1}],"dots":[{"x":1,"y":0},{"x":0,"y":1}],"letters":[]}},{"text":"Stones of one color that touch along the lines form a group. A group shares its liberties. These two stones have 6.","d":{"w":6,"h":4,"edges":"","stones":[{"x":1,"y":1,"c":1},{"x":2,"y":1,"c":1}],"dots":[{"x":1,"y":0},{"x":2,"y":0},{"x":0,"y":1},{"x":3,"y":1},{"x":1,"y":2},{"x":2,"y":2}],"letters":[]}},{"text":"A group lives or dies together, so always count liberties for the whole group.","d":null}],"practice":{"sec":"Capture","label":"Practice: Capture puzzles"}},{"stage":1,"id":"l2-capture","title":"Atari and capture","blurb":"How stones are taken.","steps":[{"text":"When a group has only one liberty left, it is in atari. This white stone has one liberty.","d":{"w":5,"h":5,"edges":"","stones":[{"x":2,"y":1,"c":1},{"x":1,"y":2,"c":1},{"x":2,"y":2,"c":2},{"x":3,"y":2,"c":1}],"dots":[{"x":2,"y":3}],"letters":[]}},{"text":"Fill the last liberty and the stone is captured and removed from the board.","d":{"w":5,"h":5,"edges":"","stones":[{"x":2,"y":1,"c":1},{"x":1,"y":2,"c":1},{"x":3,"y":2,"c":1},{"x":2,"y":3,"c":1,"n":1}],"dots":[],"letters":[]}},{"text":"Groups are captured together. Here the two white stones share one liberty.","d":{"w":5,"h":4,"edges":"","stones":[{"x":1,"y":0,"c":1},{"x":2,"y":0,"c":1},{"x":0,"y":1,"c":1},{"x":1,"y":1,"c":2},{"x":2,"y":1,"c":2},{"x":3,"y":1,"c":1},{"x":1,"y":2,"c":1}],"dots":[{"x":2,"y":2}],"letters":[]}},{"text":"Black fills it and both white stones come off.","d":{"w":5,"h":4,"edges":"","stones":[{"x":1,"y":0,"c":1},{"x":2,"y":0,"c":1},{"x":0,"y":1,"c":1},{"x":3,"y":1,"c":1},{"x":1,"y":2,"c":1},{"x":2,"y":2,"c":1,"n":1}],"dots":[],"letters":[]}}],"practice":{"sec":"Capture","label":"Practice: Capture puzzles"}},{"stage":1,"id":"l3-illegal","title":"Two things you cannot do","blurb":"Suicide and ko.","steps":[{"text":"Suicide: you may not play where your stone (and its group) would have no liberties. Black cannot play at a.","d":{"w":3,"h":3,"edges":"","stones":[{"x":1,"y":0,"c":2},{"x":0,"y":1,"c":2},{"x":2,"y":1,"c":2},{"x":1,"y":2,"c":2}],"dots":[],"letters":[{"x":1,"y":1,"t":"a"}]}},{"text":"The exception: a move that captures is legal. Here Black can play on the marked point and capture the white stone in atari.","d":{"w":4,"h":3,"edges":"","stones":[{"x":1,"y":0,"c":1},{"x":2,"y":0,"c":2},{"x":0,"y":1,"c":1},{"x":1,"y":1,"c":2},{"x":3,"y":1,"c":2},{"x":1,"y":2,"c":1},{"x":2,"y":2,"c":2}],"dots":[{"x":2,"y":1}],"letters":[]}},{"text":"After Black captures, the black stone has just one liberty (the point of the stone it took).","d":{"w":4,"h":3,"edges":"","stones":[{"x":1,"y":0,"c":1},{"x":2,"y":0,"c":2},{"x":0,"y":1,"c":1},{"x":2,"y":1,"c":1,"n":1},{"x":3,"y":1,"c":2},{"x":1,"y":2,"c":1},{"x":2,"y":2,"c":2}],"dots":[{"x":1,"y":1}],"letters":[]}},{"text":"Ko: White could retake at the dot and the board would repeat forever. The ko rule says White must play somewhere else first, then may retake later.","d":null}],"practice":{"sec":"Capture","label":"Practice: Capture puzzles"}},{"stage":1,"id":"l4-extend","title":"Running away","blurb":"Extend to gain liberties.","steps":[{"text":"Black's stone is in atari. If you do nothing it is captured.","d":{"w":5,"h":5,"edges":"","stones":[{"x":2,"y":1,"c":2},{"x":1,"y":2,"c":2},{"x":2,"y":2,"c":1},{"x":3,"y":2,"c":2}],"dots":[{"x":2,"y":3}],"letters":[]}},{"text":"Extend into the empty point. The two stones are one group and now have 3 liberties (dots). Always count after you extend: if the number does not grow, running is pointless.","d":{"w":5,"h":5,"edges":"","stones":[{"x":2,"y":1,"c":2},{"x":1,"y":2,"c":2},{"x":2,"y":2,"c":1},{"x":3,"y":2,"c":2},{"x":2,"y":3,"c":1,"n":1}],"dots":[{"x":1,"y":3},{"x":3,"y":3},{"x":2,"y":4}],"letters":[]}}],"practice":{"sec":"Atari tactics","label":"Practice: Atari tactics"}},{"stage":1,"id":"l5-double","title":"Double atari","blurb":"One move, two threats.","steps":[{"text":"White has two weak stones. Each has only a few liberties and they share the point between them.","d":{"w":7,"h":5,"edges":"LT","stones":[{"x":2,"y":1,"c":1},{"x":4,"y":1,"c":1},{"x":1,"y":2,"c":1},{"x":2,"y":2,"c":2},{"x":4,"y":2,"c":2},{"x":5,"y":2,"c":1}],"dots":[],"letters":[],"marks":[{"x":2,"y":2},{"x":4,"y":2}]}},{"text":"Black plays between them (1). Now both white stones are in atari.","d":{"w":7,"h":5,"edges":"LT","stones":[{"x":2,"y":1,"c":1},{"x":4,"y":1,"c":1},{"x":1,"y":2,"c":1},{"x":2,"y":2,"c":2},{"x":3,"y":2,"c":1,"n":1},{"x":4,"y":2,"c":2},{"x":5,"y":2,"c":1}],"dots":[],"letters":[],"marks":[{"x":2,"y":2},{"x":4,"y":2}]}},{"text":"White can only save one. Here it extends the left stone (2).","d":{"w":7,"h":5,"edges":"LT","stones":[{"x":2,"y":1,"c":1},{"x":4,"y":1,"c":1},{"x":1,"y":2,"c":1},{"x":2,"y":2,"c":2},{"x":3,"y":2,"c":1,"n":1},{"x":4,"y":2,"c":2},{"x":5,"y":2,"c":1},{"x":2,"y":3,"c":2,"n":2}],"dots":[],"letters":[],"marks":[{"x":2,"y":2},{"x":4,"y":2}]}},{"text":"Black captures the other stone (3). One move made two threats, and one of them always works.","d":{"w":7,"h":5,"edges":"LT","stones":[{"x":2,"y":1,"c":1},{"x":4,"y":1,"c":1},{"x":1,"y":2,"c":1},{"x":2,"y":2,"c":2},{"x":3,"y":2,"c":1,"n":1},{"x":5,"y":2,"c":1},{"x":2,"y":3,"c":2,"n":2},{"x":4,"y":3,"c":1,"n":3}],"dots":[],"letters":[],"marks":[{"x":2,"y":2}]}}],"practice":{"sec":"Atari tactics","label":"Practice: Atari tactics"}},{"stage":1,"id":"l6-snapback","title":"Snapback","blurb":"Sacrifice one, win more.","steps":[{"text":"The white group has only two liberties, both in the corner.","d":{"w":5,"h":4,"edges":"LT","stones":[{"x":2,"y":0,"c":2},{"x":3,"y":0,"c":1},{"x":0,"y":1,"c":2},{"x":1,"y":1,"c":2},{"x":2,"y":1,"c":2},{"x":3,"y":1,"c":1},{"x":0,"y":2,"c":1},{"x":1,"y":2,"c":1},{"x":2,"y":2,"c":1},{"x":3,"y":2,"c":1}],"dots":[],"letters":[],"marks":[{"x":0,"y":1}]}},{"text":"Black plays into the corner (1). This stone is in atari on purpose: it is a sacrifice.","d":{"w":5,"h":4,"edges":"LT","stones":[{"x":0,"y":0,"c":1,"n":1},{"x":2,"y":0,"c":2},{"x":3,"y":0,"c":1},{"x":0,"y":1,"c":2},{"x":1,"y":1,"c":2},{"x":2,"y":1,"c":2},{"x":3,"y":1,"c":1},{"x":0,"y":2,"c":1},{"x":1,"y":2,"c":1},{"x":2,"y":2,"c":1},{"x":3,"y":2,"c":1}],"dots":[],"letters":[],"marks":[{"x":0,"y":1}]}},{"text":"White captures it (2). But look: the white group now has just one liberty, the empty corner.","d":{"w":5,"h":4,"edges":"LT","stones":[{"x":1,"y":0,"c":2,"n":2},{"x":2,"y":0,"c":2},{"x":3,"y":0,"c":1},{"x":0,"y":1,"c":2},{"x":1,"y":1,"c":2},{"x":2,"y":1,"c":2},{"x":3,"y":1,"c":1},{"x":0,"y":2,"c":1},{"x":1,"y":2,"c":1},{"x":2,"y":2,"c":1},{"x":3,"y":2,"c":1}],"dots":[],"letters":[],"marks":[{"x":0,"y":1}]}},{"text":"Black plays the same point again (3) and captures the whole white group. This trick is called a snapback.","d":{"w":5,"h":4,"edges":"LT","stones":[{"x":0,"y":0,"c":1,"n":3},{"x":3,"y":0,"c":1},{"x":3,"y":1,"c":1},{"x":0,"y":2,"c":1},{"x":1,"y":2,"c":1},{"x":2,"y":2,"c":1},{"x":3,"y":2,"c":1}],"dots":[],"letters":[],"marks":[]}}],"practice":{"sec":"Atari tactics","label":"Practice: Atari tactics"}},{"stage":1,"id":"l7-net","title":"Nets: a quiet capture","blurb":"When atari lets the stones run.","steps":[{"text":"Not every capture starts with atari. This white group in the corner would run out if you pushed it. Black wants to close every way out.","d":{"w":6,"h":7,"edges":"LT","stones":[{"x":2,"y":0,"c":1},{"x":4,"y":0,"c":1},{"x":1,"y":1,"c":2},{"x":2,"y":1,"c":2},{"x":3,"y":1,"c":1},{"x":0,"y":2,"c":2},{"x":1,"y":2,"c":2},{"x":2,"y":2,"c":2},{"x":3,"y":2,"c":1},{"x":1,"y":3,"c":1},{"x":2,"y":3,"c":1},{"x":3,"y":3,"c":1},{"x":4,"y":5,"c":1}],"dots":[],"letters":[],"marks":[{"x":1,"y":2}]}},{"text":"Black plays a quiet move (1). It threatens nothing yet, but it closes the top edge.","d":{"w":6,"h":7,"edges":"LT","stones":[{"x":1,"y":0,"c":1,"n":1},{"x":2,"y":0,"c":1},{"x":4,"y":0,"c":1},{"x":1,"y":1,"c":2},{"x":2,"y":1,"c":2},{"x":3,"y":1,"c":1},{"x":0,"y":2,"c":2},{"x":1,"y":2,"c":2},{"x":2,"y":2,"c":2},{"x":3,"y":2,"c":1},{"x":1,"y":3,"c":1},{"x":2,"y":3,"c":1},{"x":3,"y":3,"c":1},{"x":4,"y":5,"c":1}],"dots":[],"letters":[],"marks":[{"x":1,"y":2}]}},{"text":"White (2) tries the corner point, hoping to gain an extra liberty.","d":{"w":6,"h":7,"edges":"LT","stones":[{"x":0,"y":0,"c":2,"n":2},{"x":1,"y":0,"c":1,"n":1},{"x":2,"y":0,"c":1},{"x":4,"y":0,"c":1},{"x":1,"y":1,"c":2},{"x":2,"y":1,"c":2},{"x":3,"y":1,"c":1},{"x":0,"y":2,"c":2},{"x":1,"y":2,"c":2},{"x":2,"y":2,"c":2},{"x":3,"y":2,"c":1},{"x":1,"y":3,"c":1},{"x":2,"y":3,"c":1},{"x":3,"y":3,"c":1},{"x":4,"y":5,"c":1}],"dots":[],"letters":[],"marks":[{"x":1,"y":2}]}},{"text":"Black captures that stone (3). The corner is empty again and White is still shut in.","d":{"w":6,"h":7,"edges":"LT","stones":[{"x":1,"y":0,"c":1,"n":1},{"x":2,"y":0,"c":1},{"x":4,"y":0,"c":1},{"x":0,"y":1,"c":1,"n":3},{"x":1,"y":1,"c":2},{"x":2,"y":1,"c":2},{"x":3,"y":1,"c":1},{"x":0,"y":2,"c":2},{"x":1,"y":2,"c":2},{"x":2,"y":2,"c":2},{"x":3,"y":2,"c":1},{"x":1,"y":3,"c":1},{"x":2,"y":3,"c":1},{"x":3,"y":3,"c":1},{"x":4,"y":5,"c":1}],"dots":[],"letters":[],"marks":[{"x":1,"y":2}]}},{"text":"White (4) tries to run down the side.","d":{"w":6,"h":7,"edges":"LT","stones":[{"x":1,"y":0,"c":1,"n":1},{"x":2,"y":0,"c":1},{"x":4,"y":0,"c":1},{"x":0,"y":1,"c":1,"n":3},{"x":1,"y":1,"c":2},{"x":2,"y":1,"c":2},{"x":3,"y":1,"c":1},{"x":0,"y":2,"c":2},{"x":1,"y":2,"c":2},{"x":2,"y":2,"c":2},{"x":3,"y":2,"c":1},{"x":0,"y":3,"c":2,"n":4},{"x":1,"y":3,"c":1},{"x":2,"y":3,"c":1},{"x":3,"y":3,"c":1},{"x":4,"y":5,"c":1}],"dots":[],"letters":[],"marks":[{"x":1,"y":2}]}},{"text":"Black (5) blocks the last way out. The white group has no liberties and the whole group is captured. That is a net.","d":{"w":6,"h":7,"edges":"LT","stones":[{"x":1,"y":0,"c":1,"n":1},{"x":2,"y":0,"c":1},{"x":4,"y":0,"c":1},{"x":0,"y":1,"c":1,"n":3},{"x":3,"y":1,"c":1},{"x":3,"y":2,"c":1},{"x":1,"y":3,"c":1},{"x":2,"y":3,"c":1},{"x":3,"y":3,"c":1},{"x":0,"y":4,"c":1,"n":5},{"x":4,"y":5,"c":1}],"dots":[],"letters":[],"marks":[]}}],"practice":{"sec":"Nets and chases","label":"Practice: Nets and chases"}},{"stage":1,"id":"l8-eyes","title":"Two eyes = alive","blurb":"The heart of life and death.","steps":[{"text":"A group with two separate eyes (empty points it surrounds) cannot be captured, because Black cannot fill both at once. With only one eye, it is dead.","d":null},{"text":"Straight three: three eye points in a row. Black wins by playing the middle (1); White cannot make two eyes.","d":{"w":6,"h":4,"edges":"LT","stones":[{"x":1,"y":0,"c":1,"n":1},{"x":3,"y":0,"c":2},{"x":4,"y":0,"c":1},{"x":0,"y":1,"c":2},{"x":1,"y":1,"c":2},{"x":2,"y":1,"c":2},{"x":3,"y":1,"c":2},{"x":4,"y":1,"c":1},{"x":0,"y":2,"c":1},{"x":1,"y":2,"c":1},{"x":2,"y":2,"c":1},{"x":3,"y":2,"c":1}],"dots":[],"letters":[],"marks":[{"x":0,"y":1}]}},{"text":"Bent three: the vital point is the bend.","d":{"w":5,"h":5,"edges":"LT","stones":[{"x":0,"y":0,"c":1,"n":1},{"x":2,"y":0,"c":2},{"x":3,"y":0,"c":1},{"x":1,"y":1,"c":2},{"x":2,"y":1,"c":2},{"x":3,"y":1,"c":1},{"x":0,"y":2,"c":2},{"x":1,"y":2,"c":2},{"x":2,"y":2,"c":1},{"x":0,"y":3,"c":1},{"x":1,"y":3,"c":1}],"dots":[],"letters":[],"marks":[{"x":1,"y":1}]}},{"text":"The vital point is the one move that splits the eye space so it cannot become two eyes. Finding it is the most important life-and-death skill.","d":null}],"practice":{"sec":"Eyes and vital points","label":"Practice: Eyes and vital points"}},{"stage":2,"id":"l9-bamboo","title":"Bamboo joint","blurb":"A connection that cannot be cut.","steps":[{"text":"Two pairs of Black stones with two empty points (a and b) between them. It looks like White can cut.","d":{"w":4,"h":5,"edges":"","stones":[{"x":1,"y":1,"c":1},{"x":2,"y":1,"c":1},{"x":1,"y":3,"c":1},{"x":2,"y":3,"c":1}],"dots":[],"letters":[{"x":1,"y":2,"t":"a"},{"x":2,"y":2,"t":"b"}]}},{"text":"White cuts at one of the two points (1). White now has two stones next to Black, but check its liberties: only two.","d":{"w":4,"h":5,"edges":"","stones":[{"x":1,"y":1,"c":1},{"x":2,"y":1,"c":1},{"x":1,"y":2,"c":2,"n":1},{"x":1,"y":3,"c":1},{"x":2,"y":3,"c":1}],"dots":[{"x":0,"y":2},{"x":2,"y":2}],"letters":[]}},{"text":"Black connects at the other point (2). The white stone is now in atari: it has just one liberty left.","d":{"w":4,"h":5,"edges":"","stones":[{"x":1,"y":1,"c":1},{"x":2,"y":1,"c":1},{"x":1,"y":2,"c":2,"n":1},{"x":2,"y":2,"c":1,"n":2},{"x":1,"y":3,"c":1},{"x":2,"y":3,"c":1}],"dots":[{"x":0,"y":2}],"letters":[]}},{"text":"Whichever point White cuts, Black takes the other and stays connected. That is why a bamboo joint is a safe, efficient connection.","d":null}],"practice":{"sec":"Shapes and openings","label":"Practice: Shape puzzles"}},{"stage":2,"id":"l10-tiger","title":"Tiger's mouth","blurb":"Three stones that punish an invader.","steps":[{"text":"Three Black stones in a V make a tiger's mouth. The point inside the mouth is a.","d":{"w":5,"h":3,"edges":"","stones":[{"x":1,"y":1,"c":1},{"x":3,"y":1,"c":1},{"x":2,"y":2,"c":1}],"dots":[],"letters":[{"x":2,"y":1,"t":"a"}]}},{"text":"If White steps into the mouth (1), that stone has only one liberty, above it. It is in atari at once.","d":{"w":5,"h":3,"edges":"","stones":[{"x":1,"y":1,"c":1},{"x":2,"y":1,"c":2,"n":1},{"x":3,"y":1,"c":1},{"x":2,"y":2,"c":1}],"dots":[{"x":2,"y":0}],"letters":[]}},{"text":"Black captures from above (2). Black never needed to fill the mouth, and the shape stays strong.","d":{"w":5,"h":3,"edges":"","stones":[{"x":2,"y":0,"c":1,"n":2},{"x":1,"y":1,"c":1},{"x":3,"y":1,"c":1},{"x":2,"y":2,"c":1}],"dots":[],"letters":[]}},{"text":"Use it as a good shape for defence: it keeps your stones together and makes the inside a dead end for White.","d":null}],"practice":{"sec":"Shapes and openings","label":"Practice: Shape puzzles"}},{"stage":2,"id":"l11-triangle","title":"Empty triangle","blurb":"The classic bad shape.","steps":[{"text":"Three stones in an L, with the fourth corner of the square empty. This is the empty triangle. The empty point is a.","d":{"w":5,"h":4,"edges":"","stones":[{"x":1,"y":1,"c":1},{"x":2,"y":1,"c":1},{"x":1,"y":2,"c":1}],"dots":[],"letters":[{"x":2,"y":2,"t":"a"}]}},{"text":"It wastes liberties. These 3 stones have only 7 liberties (the red dots).","d":{"w":5,"h":4,"edges":"","stones":[{"x":1,"y":1,"c":1},{"x":2,"y":1,"c":1},{"x":1,"y":2,"c":1}],"dots":[{"x":0,"y":1},{"x":1,"y":0},{"x":3,"y":1},{"x":2,"y":0},{"x":2,"y":2},{"x":0,"y":2},{"x":1,"y":3}],"letters":[]}},{"text":"Three stones in a line have 8 liberties: more freedom for the same number of stones.","d":{"w":6,"h":3,"edges":"","stones":[{"x":1,"y":1,"c":1},{"x":2,"y":1,"c":1},{"x":3,"y":1,"c":1}],"dots":[{"x":0,"y":1},{"x":1,"y":0},{"x":1,"y":2},{"x":2,"y":0},{"x":2,"y":2},{"x":4,"y":1},{"x":3,"y":0},{"x":3,"y":2}],"letters":[]}},{"text":"Rule of thumb: if your stones form an empty triangle, ask whether a straight, diagonal or bamboo shape does the job better.","d":null}],"practice":{"sec":"Shapes and openings","label":"Practice: Shape puzzles"}},{"stage":2,"id":"l12-jump","title":"The one-point jump","blurb":"Fast, with one weakness.","steps":[{"text":"A one-point jump skips a point. It moves quickly across the board. The skipped point (a) is the weakness.","d":{"w":5,"h":3,"edges":"","stones":[{"x":1,"y":1,"c":1},{"x":3,"y":1,"c":1}],"dots":[],"letters":[{"x":2,"y":1,"t":"a"}]}},{"text":"White can cut at a (1). The stone has two liberties, above and below.","d":{"w":5,"h":3,"edges":"","stones":[{"x":1,"y":1,"c":1},{"x":2,"y":1,"c":2,"n":1},{"x":3,"y":1,"c":1}],"dots":[{"x":2,"y":0},{"x":2,"y":2}],"letters":[]}},{"text":"Black ataris from above (2). White must run with the stone below.","d":{"w":5,"h":3,"edges":"","stones":[{"x":2,"y":0,"c":1,"n":2},{"x":1,"y":1,"c":1},{"x":2,"y":1,"c":2,"n":1},{"x":3,"y":1,"c":1}],"dots":[{"x":2,"y":2}],"letters":[]}},{"text":"The cut does not work by itself here, but with other white stones nearby it could. Jump when the area around the gap is yours.","d":null}],"practice":{"sec":"Shapes and openings","label":"Practice: Shape puzzles"}},{"stage":2,"id":"l13-selfatari","title":"Do not self-atari","blurb":"Never put your own group in atari.","steps":[{"text":"The Black group of two stones has two liberties: a and b. White stones surround it.","d":{"w":5,"h":4,"edges":"","stones":[{"x":1,"y":0,"c":2},{"x":2,"y":0,"c":2},{"x":0,"y":1,"c":2},{"x":1,"y":1,"c":1},{"x":2,"y":1,"c":1},{"x":3,"y":1,"c":2},{"x":0,"y":2,"c":2},{"x":1,"y":3,"c":2}],"dots":[],"letters":[{"x":1,"y":2,"t":"a"},{"x":2,"y":2,"t":"b"}]}},{"text":"Black plays a (1) to \"make more room\". But now the group has only one liberty. This is self-atari.","d":{"w":5,"h":4,"edges":"","stones":[{"x":1,"y":0,"c":2},{"x":2,"y":0,"c":2},{"x":0,"y":1,"c":2},{"x":1,"y":1,"c":1},{"x":2,"y":1,"c":1},{"x":3,"y":1,"c":2},{"x":0,"y":2,"c":2},{"x":1,"y":2,"c":1,"n":1},{"x":1,"y":3,"c":2}],"dots":[{"x":2,"y":2}],"letters":[]}},{"text":"White takes the last liberty (2) and captures all three Black stones.","d":{"w":5,"h":4,"edges":"","stones":[{"x":1,"y":0,"c":2},{"x":2,"y":0,"c":2},{"x":0,"y":1,"c":2},{"x":3,"y":1,"c":2},{"x":0,"y":2,"c":2},{"x":2,"y":2,"c":2,"n":2},{"x":1,"y":3,"c":2}],"dots":[],"letters":[]}},{"text":"Before every move, count the liberties of your group after the move. If the result is 1, stop and look for another move.","d":null}],"practice":{"sec":"Shapes and openings","label":"Practice: Shape puzzles"}},{"stage":2,"id":"l14-corners","title":"Corner points","blurb":"3-3, 3-4 and 4-4.","steps":[{"text":"Corner points are named by their distance from the two edges. a is 3-3, b is 3-4 and c is 4-4. Your biggest board is 13x13, so you will use these a lot.","d":{"w":8,"h":8,"edges":"LT","stones":[],"dots":[],"letters":[{"x":2,"y":2,"t":"a"},{"x":2,"y":3,"t":"b"},{"x":3,"y":3,"t":"c"}]}},{"text":"3-3 is low and safe. It secures a small corner at once, but pushes little toward the center.","d":{"w":8,"h":8,"edges":"LT","stones":[{"x":2,"y":2,"c":1}],"dots":[],"letters":[]}},{"text":"4-4 is higher. It has more influence toward the center, but the corner needs a little more care to secure.","d":{"w":8,"h":8,"edges":"LT","stones":[{"x":3,"y":3,"c":1}],"dots":[],"letters":[]}},{"text":"3-4 sits between the two. If unsure, start with 4-4: it is the standard star point on 13x13.","d":{"w":8,"h":8,"edges":"LT","stones":[{"x":2,"y":3,"c":1}],"dots":[],"letters":[]}}],"practice":{"sec":"Shapes and openings","label":"Practice: Shape puzzles"}},{"stage":2,"id":"l15-order","title":"Corners, sides, center","blurb":"The usual opening order.","steps":[{"text":"Corners first. A corner stone uses two edges as walls, so it makes territory with the fewest stones. Black 1 and White 2 take corners.","d":{"w":13,"h":13,"edges":"LRTB","stones":[{"x":9,"y":3,"c":1,"n":1},{"x":3,"y":9,"c":2,"n":2}],"dots":[],"letters":[]}},{"text":"Black 3 and White 4 take the other two corners. Now every corner has a stone.","d":{"w":13,"h":13,"edges":"LRTB","stones":[{"x":3,"y":3,"c":1,"n":3},{"x":9,"y":3,"c":1,"n":1},{"x":3,"y":9,"c":2,"n":2},{"x":9,"y":9,"c":2,"n":4}],"dots":[],"letters":[]}},{"text":"Next, the sides. Black 5 builds along the top, between its two corners. White 6 does the same along the bottom.","d":{"w":13,"h":13,"edges":"LRTB","stones":[{"x":3,"y":3,"c":1,"n":3},{"x":6,"y":3,"c":1,"n":5},{"x":9,"y":3,"c":1,"n":1},{"x":3,"y":9,"c":2,"n":2},{"x":6,"y":9,"c":2,"n":6},{"x":9,"y":9,"c":2,"n":4}],"dots":[],"letters":[]}},{"text":"The center comes last. Black 7 takes the center point (tengen) when the sides are settled. Corners are worth more than sides, and sides more than the center, because edges help you make territory.","d":{"w":13,"h":13,"edges":"LRTB","stones":[{"x":3,"y":3,"c":1,"n":3},{"x":6,"y":3,"c":1,"n":5},{"x":9,"y":3,"c":1,"n":1},{"x":6,"y":6,"c":1,"n":7},{"x":3,"y":9,"c":2,"n":2},{"x":6,"y":9,"c":2,"n":6},{"x":9,"y":9,"c":2,"n":4}],"dots":[],"letters":[]}}],"practice":{"sec":"Shapes and openings","label":"Practice: Shape puzzles"}},{"stage":3,"id":"l16-ladder","title":"The ladder","blurb":"A chase that ends at the edge.","steps":[{"text":"A ladder is a chase. The white stone has two liberties and Black stones nearby. Watch what happens when Black keeps playing atari.","d":{"w":8,"h":7,"edges":"RB","stones":[{"x":2,"y":1,"c":1},{"x":1,"y":2,"c":1},{"x":2,"y":2,"c":2},{"x":1,"y":3,"c":1}],"dots":[],"letters":[]}},{"text":"Black plays atari (1). White runs (2). Now the two white stones have two liberties again.","d":{"w":8,"h":7,"edges":"RB","stones":[{"x":2,"y":1,"c":1},{"x":1,"y":2,"c":1},{"x":2,"y":2,"c":2},{"x":3,"y":2,"c":1,"n":1},{"x":1,"y":3,"c":1},{"x":2,"y":3,"c":2,"n":2}],"dots":[],"letters":[]}},{"text":"Black ataris again (3), White runs again (4). The stones move in a staircase toward the corner. White never gets a third liberty.","d":{"w":8,"h":7,"edges":"RB","stones":[{"x":2,"y":1,"c":1},{"x":1,"y":2,"c":1},{"x":2,"y":2,"c":2},{"x":3,"y":2,"c":1,"n":1},{"x":1,"y":3,"c":1},{"x":2,"y":3,"c":2,"n":2},{"x":3,"y":3,"c":2,"n":4},{"x":2,"y":4,"c":1,"n":3}],"dots":[],"letters":[]}},{"text":"After 15 moves White is at the edge and runs out of room. Black captures the whole chain (15).","d":{"w":8,"h":7,"edges":"RB","stones":[{"x":2,"y":1,"c":1},{"x":1,"y":2,"c":1},{"x":3,"y":2,"c":1,"n":1},{"x":1,"y":3,"c":1},{"x":4,"y":3,"c":1,"n":5},{"x":2,"y":4,"c":1,"n":3},{"x":5,"y":4,"c":1,"n":9},{"x":3,"y":5,"c":1,"n":7},{"x":6,"y":5,"c":1,"n":13},{"x":4,"y":6,"c":1,"n":11},{"x":6,"y":6,"c":1,"n":15}],"dots":[],"letters":[]}},{"text":"The danger is a ladder breaker: a stone of the other color on the path. Here White already has a stone at the marked place. The ladder now fails: White connects to it and escapes.","d":{"w":8,"h":7,"edges":"RB","stones":[{"x":2,"y":1,"c":1},{"x":1,"y":2,"c":1},{"x":2,"y":2,"c":2},{"x":1,"y":3,"c":1},{"x":5,"y":4,"c":2}],"dots":[],"letters":[]}},{"text":"Rule: before you start a ladder, read to the end of the staircase. Is there a stone of the runner on the way? If not, the chase works. If yes, do not start it.","d":null}],"practice":{"sec":"Ladders and reading","label":"Practice: Ladders and reading"}},{"stage":3,"id":"l17-direction","title":"Attack toward your strength","blurb":"Make them run into your wall.","steps":[{"text":"Black is strong along the top (three stones). White has one weak stone in the middle of the board.","d":{"w":13,"h":13,"edges":"LRTB","stones":[{"x":3,"y":3,"c":1},{"x":6,"y":3,"c":1},{"x":9,"y":3,"c":1},{"x":6,"y":6,"c":2}],"dots":[],"letters":[]}},{"text":"When you attack a weak stone, play so that it runs toward your strength, not away from it. Black attacks from below (1), so White's way out is up, toward the strong top, where Black waits.","d":{"w":13,"h":13,"edges":"LRTB","stones":[{"x":3,"y":3,"c":1},{"x":6,"y":3,"c":1},{"x":9,"y":3,"c":1},{"x":6,"y":6,"c":2},{"x":6,"y":8,"c":1,"n":1}],"dots":[],"letters":[]}},{"text":"The wrong attack comes from above (1). White simply runs down into the open bottom, away from Black's strength.","d":{"w":13,"h":13,"edges":"LRTB","stones":[{"x":3,"y":3,"c":1},{"x":6,"y":3,"c":1},{"x":9,"y":3,"c":1},{"x":6,"y":4,"c":1,"n":1},{"x":6,"y":6,"c":2}],"dots":[],"letters":[]}},{"text":"Use the reverse when you are the weak one: run toward your own strong stones and away from the enemy's.","d":null}],"practice":{"sec":"Direction","label":"Practice: Direction"}},{"stage":3,"id":"l18-reduce","title":"Reduce or invade","blurb":"How to deal with a big enemy area.","steps":[{"text":"White owns the bottom (three stones). It is a big area. Black can reduce it by playing from the outside, or invade it by playing inside.","d":{"w":13,"h":13,"edges":"LRTB","stones":[{"x":3,"y":3,"c":1},{"x":6,"y":3,"c":1},{"x":9,"y":3,"c":1},{"x":3,"y":9,"c":2},{"x":6,"y":9,"c":2},{"x":9,"y":9,"c":2}],"dots":[],"letters":[]}},{"text":"A reduction (1) stays at the edge of the area and makes it smaller without risking much.","d":{"w":13,"h":13,"edges":"LRTB","stones":[{"x":3,"y":3,"c":1},{"x":6,"y":3,"c":1},{"x":9,"y":3,"c":1},{"x":6,"y":7,"c":1,"n":1},{"x":3,"y":9,"c":2},{"x":6,"y":9,"c":2},{"x":9,"y":9,"c":2}],"dots":[],"letters":[]}},{"text":"An invasion (1) goes deep inside. It can win a lot, but the stone is alone among enemy stones and is often captured.","d":{"w":13,"h":13,"edges":"LRTB","stones":[{"x":3,"y":3,"c":1},{"x":6,"y":3,"c":1},{"x":9,"y":3,"c":1},{"x":3,"y":9,"c":2},{"x":6,"y":9,"c":2},{"x":9,"y":9,"c":2},{"x":6,"y":11,"c":1,"n":1}],"dots":[],"letters":[]}},{"text":"Rule of thumb: invade only when the area is very big and you can see a way to live (two eyes) or run away. Otherwise reduce.","d":null}],"practice":{"sec":"Direction","label":"Practice: Direction"}},{"stage":3,"id":"l22-cut","title":"Cut and connect","blurb":"Weak points: yours and theirs.","steps":[{"text":"A cut is a move that separates two enemy stones or groups so they cannot join up. A connection joins your own stones. Diagonal stones and the gap in a one-point jump are the usual weak points.","d":null},{"text":"Before each move ask two questions: where can he cut me? and where can I cut him? A cut works best when the cutting stone cannot be captured at once and the stones on both sides are weak.","d":null},{"text":"You already know safe connections from Stage 2: the bamboo joint, the tiger's mouth and the straight line. Use them where a cut would hurt.","d":null},{"text":"For a longer, clear explanation, watch this video (it is on YouTube and needs internet).","d":null}],"practice":null,"video":{"label":"Video: Cutting and Connecting","url":"https://www.youtube.com/watch?v=bpxo0l_aaGM"}},{"stage":3,"id":"l23-race","title":"Capturing race","blurb":"Two groups, no eyes: count liberties.","steps":[{"text":"A capturing race happens when two groups next to each other cannot make two eyes. Whoever captures the other first wins, so each side tries to take liberties away from the other.","d":null},{"text":"Count the liberties of both groups. In the simple case, the side with more liberties wins the race. If both have the same number, whoever moves first wins.","d":null},{"text":"Count only liberties each side can actually fill. Liberties that both groups share are special, so watch them carefully; the video below explains this.","d":null},{"text":"For a longer explanation with examples, watch this video (YouTube, needs internet).","d":null}],"practice":{"sec":"Reading ahead","label":"Practice: Reading ahead"},"video":{"label":"Video: capturing races","url":"https://www.youtube.com/watch?v=boCyKKOlHMc"}},{"stage":3,"id":"l24-sacrifice","title":"Sacrifice a stone","blurb":"Give a little, win a lot.","steps":[{"text":"Sometimes the best move gives up a stone on purpose. You saw this with snapback in Stage 1: the sacrificed stone makes the capture possible.","d":null},{"text":"Before you rescue a weak stone, ask: is it worth the effort? Stones that cost you more moves than they are worth are better given up, so you can play a bigger move elsewhere.","d":null},{"text":"A good sacrifice always gets something back: a capture, a safe group, or the turn. If you get nothing, it was just a loss.","d":null},{"text":"For a lesson with examples, watch this video (YouTube, needs internet).","d":null}],"practice":null,"video":{"label":"Video: Stone Sacrifice","url":"https://www.youtube.com/watch?v=0NWO1u4ZBg4"}},{"stage":3,"id":"l25-ko","title":"Ko","blurb":"A capture that repeats.","steps":[{"text":"This shape is a ko. Black can capture the white stone by playing at the marked point.","d":{"w":5,"h":3,"edges":"","stones":[{"x":1,"y":0,"c":1},{"x":2,"y":0,"c":2},{"x":0,"y":1,"c":1},{"x":1,"y":1,"c":2},{"x":3,"y":1,"c":2},{"x":1,"y":2,"c":1},{"x":2,"y":2,"c":2}],"dots":[{"x":2,"y":1}],"letters":[]}},{"text":"Black captures (1). Now the black stone has only one liberty, the dot. White would like to capture it right back.","d":{"w":5,"h":3,"edges":"","stones":[{"x":1,"y":0,"c":1},{"x":2,"y":0,"c":2},{"x":0,"y":1,"c":1},{"x":2,"y":1,"c":1,"n":1},{"x":3,"y":1,"c":2},{"x":1,"y":2,"c":1},{"x":2,"y":2,"c":2}],"dots":[{"x":1,"y":1}],"letters":[]}},{"text":"But the ko rule forbids White from retaking at once: the board would repeat forever. White must play somewhere else first (a ko threat).","d":{"w":5,"h":3,"edges":"","stones":[{"x":1,"y":0,"c":1},{"x":2,"y":0,"c":2},{"x":0,"y":1,"c":1},{"x":2,"y":1,"c":1,"n":1},{"x":3,"y":1,"c":2},{"x":1,"y":2,"c":1},{"x":2,"y":2,"c":2}],"dots":[{"x":1,"y":1}],"letters":[]}},{"text":"If Black answers the threat, White may retake the ko. If Black ignores it, Black connects at the dot and wins the ko. So a ko is a fight about who has more useful threats.","d":null},{"text":"Rule of thumb: before you start a ko, ask how big it is for each side and how many threats each of you has. If you have none, do not start it.","d":null}],"practice":null},{"stage":4,"id":"l19-count","title":"Count the score","blurb":"Who is ahead?","steps":[{"text":"This board is settled. Black has the left side, White the right. In Chinese counting, your score is your stones plus the empty points you surround.","d":{"w":9,"h":9,"edges":"LRTB","stones":[{"x":4,"y":0,"c":1},{"x":5,"y":0,"c":2},{"x":4,"y":1,"c":1},{"x":5,"y":1,"c":2},{"x":4,"y":2,"c":1},{"x":5,"y":2,"c":2},{"x":4,"y":3,"c":1},{"x":5,"y":3,"c":2},{"x":4,"y":4,"c":1},{"x":5,"y":4,"c":2},{"x":4,"y":5,"c":1},{"x":5,"y":5,"c":2},{"x":4,"y":6,"c":1},{"x":5,"y":6,"c":2},{"x":4,"y":7,"c":1},{"x":5,"y":7,"c":2},{"x":4,"y":8,"c":1},{"x":5,"y":8,"c":2}],"dots":[],"letters":[]}},{"text":"Count Black: 5 columns of 9 points = 45. Count White: 4 columns of 9 = 36. Check: 45 + 36 = 81, the whole board.","d":{"w":9,"h":9,"edges":"LRTB","stones":[{"x":4,"y":0,"c":1},{"x":5,"y":0,"c":2},{"x":4,"y":1,"c":1},{"x":5,"y":1,"c":2},{"x":4,"y":2,"c":1},{"x":5,"y":2,"c":2},{"x":4,"y":3,"c":1},{"x":5,"y":3,"c":2},{"x":4,"y":4,"c":1},{"x":5,"y":4,"c":2},{"x":4,"y":5,"c":1},{"x":5,"y":5,"c":2},{"x":4,"y":6,"c":1},{"x":5,"y":6,"c":2},{"x":4,"y":7,"c":1},{"x":5,"y":7,"c":2},{"x":4,"y":8,"c":1},{"x":5,"y":8,"c":2}],"dots":[],"letters":[]}},{"text":"White gets komi, extra points for moving second. We use 7. White total = 36 + 7 = 43. Black has 45. Black wins by 2. Close games are decided by small things.","d":{"w":9,"h":9,"edges":"LRTB","stones":[{"x":4,"y":0,"c":1},{"x":5,"y":0,"c":2},{"x":4,"y":1,"c":1},{"x":5,"y":1,"c":2},{"x":4,"y":2,"c":1},{"x":5,"y":2,"c":2},{"x":4,"y":3,"c":1},{"x":5,"y":3,"c":2},{"x":4,"y":4,"c":1},{"x":5,"y":4,"c":2},{"x":4,"y":5,"c":1},{"x":5,"y":5,"c":2},{"x":4,"y":6,"c":1},{"x":5,"y":6,"c":2},{"x":4,"y":7,"c":1},{"x":5,"y":7,"c":2},{"x":4,"y":8,"c":1},{"x":5,"y":8,"c":2}],"dots":[],"letters":[]}},{"text":"Shortcut: count only one side, then subtract from 81 (9x9) to get the other side. You do not need to count both.","d":null}],"practice":{"sec":"Counting","label":"Practice: Counting"}},{"stage":4,"id":"l20-boundary","title":"Moving the boundary","blurb":"Why endgame moves matter.","steps":[{"text":"The line between Black and White is the boundary. Here it is straight: Black 45, White 36.","d":{"w":9,"h":9,"edges":"LRTB","stones":[{"x":4,"y":0,"c":1},{"x":5,"y":0,"c":2},{"x":4,"y":1,"c":1},{"x":5,"y":1,"c":2},{"x":4,"y":2,"c":1},{"x":5,"y":2,"c":2},{"x":4,"y":3,"c":1},{"x":5,"y":3,"c":2},{"x":4,"y":4,"c":1},{"x":5,"y":4,"c":2},{"x":4,"y":5,"c":1},{"x":5,"y":5,"c":2},{"x":4,"y":6,"c":1},{"x":5,"y":6,"c":2},{"x":4,"y":7,"c":1},{"x":5,"y":7,"c":2},{"x":4,"y":8,"c":1},{"x":5,"y":8,"c":2}],"dots":[],"letters":[]}},{"text":"Black pushes the boundary one point on one row (the marked stone). Black now has 46, White 35. One push moved one point from White to Black.","d":{"w":9,"h":9,"edges":"LRTB","stones":[{"x":4,"y":0,"c":1},{"x":5,"y":0,"c":2},{"x":4,"y":1,"c":1},{"x":5,"y":1,"c":2},{"x":4,"y":2,"c":1},{"x":5,"y":2,"c":2},{"x":4,"y":3,"c":1},{"x":5,"y":3,"c":2},{"x":4,"y":4,"c":1},{"x":5,"y":4,"c":1},{"x":6,"y":4,"c":2},{"x":4,"y":5,"c":1},{"x":5,"y":5,"c":2},{"x":4,"y":6,"c":1},{"x":5,"y":6,"c":2},{"x":4,"y":7,"c":1},{"x":5,"y":7,"c":2},{"x":4,"y":8,"c":1},{"x":5,"y":8,"c":2}],"dots":[],"letters":[]}},{"text":"That is a swing of 2 points in the difference (+1 for you, -1 for the opponent). If the opponent pushes first instead, the swing goes the other way. So whoever moves first on an open boundary gains.","d":null},{"text":"This is why you should look for the boundaries that are still open and not yet settled. They are worth more than a dame point, which is worth only 1 point to whoever fills it.","d":null}],"practice":{"sec":"Big moves","label":"Practice: Big moves"}},{"stage":4,"id":"l21-priority","title":"Biggest move first","blurb":"A simple order to think in.","steps":[{"text":"1. Moves that kill or save a group are biggest: a group is worth far more than a boundary point. Always check life and death first.","d":null},{"text":"2. Next, moves that make a big area safe or break into a big weak area (the opening principles: corners, sides, center).","d":null},{"text":"3. Then boundary moves between two territories (the 2-point swing from the last lesson). When both sides still have such moves, choose the one that gains more.","d":null},{"text":"4. Last, dame and sealing moves. Sente moves (the opponent must answer) are worth more than the same move in gote, because you keep the turn.","d":null},{"text":"Before every move ask: what is the biggest thing on the board right now, for me and for my opponent? That one question is the whole of whole-board thinking.","d":null}],"practice":{"sec":"Big moves","label":"Practice: Big moves"}},{"stage":4,"id":"l26-sente","title":"Sente and gote","blurb":"Who keeps the turn?","steps":[{"text":"A move is sente if your opponent has to answer it. After the answer you keep the turn and can play elsewhere. A move is gote if the opponent can ignore it, so you lose the turn.","d":null},{"text":"An atari is the simplest sente. Black plays at a: the white stone has one liberty left and will be captured next move.","d":{"w":5,"h":4,"edges":"","stones":[{"x":1,"y":1,"c":1},{"x":2,"y":1,"c":2},{"x":3,"y":1,"c":1}],"dots":[],"letters":[{"x":2,"y":2,"t":"a"}]}},{"text":"White must answer (extend or defend) or lose the stone. Black has used one move, White has used one move, and it is Black's turn again. That is sente.","d":{"w":5,"h":4,"edges":"","stones":[{"x":1,"y":1,"c":1},{"x":2,"y":1,"c":2},{"x":3,"y":1,"c":1}],"dots":[],"letters":[{"x":2,"y":2,"t":"a"}]}},{"text":"Quiet moves that threaten nothing are gote: the opponent is free to play a bigger move elsewhere.","d":null},{"text":"Rule of thumb: when two moves are about the same size, play the one in sente. And before you answer a threat, check that it is real. If the opponent's move is not sente, you may ignore it.","d":null}],"practice":{"sec":"Sente and gote","label":"Practice: Sente and gote"}},{"stage":4,"id":"l27-estimate","title":"Who is ahead?","blurb":"Estimate a game that is not finished.","steps":[{"text":"In a real game the board is never fully settled. To judge who is ahead, count only the points that are already safe, and treat the rest as open.","d":{"w":9,"h":9,"edges":"LRTB","stones":[{"x":2,"y":0,"c":1},{"x":6,"y":0,"c":2},{"x":2,"y":1,"c":1},{"x":6,"y":1,"c":2},{"x":2,"y":2,"c":1},{"x":6,"y":2,"c":2},{"x":2,"y":3,"c":1},{"x":6,"y":3,"c":2},{"x":2,"y":4,"c":1},{"x":6,"y":4,"c":2},{"x":2,"y":5,"c":1},{"x":6,"y":5,"c":2},{"x":2,"y":6,"c":1},{"x":6,"y":6,"c":2},{"x":2,"y":7,"c":1},{"x":6,"y":7,"c":2},{"x":2,"y":8,"c":1},{"x":6,"y":8,"c":2}],"dots":[],"letters":[]}},{"text":"Here Black has 27 safe points on the left and White 27 on the right. The middle 27 points are still open. White also gets 7 komi.","d":{"w":9,"h":9,"edges":"LRTB","stones":[{"x":2,"y":0,"c":1},{"x":6,"y":0,"c":2},{"x":2,"y":1,"c":1},{"x":6,"y":1,"c":2},{"x":2,"y":2,"c":1},{"x":6,"y":2,"c":2},{"x":2,"y":3,"c":1},{"x":6,"y":3,"c":2},{"x":2,"y":4,"c":1},{"x":6,"y":4,"c":2},{"x":2,"y":5,"c":1},{"x":6,"y":5,"c":2},{"x":2,"y":6,"c":1},{"x":6,"y":6,"c":2},{"x":2,"y":7,"c":1},{"x":6,"y":7,"c":2},{"x":2,"y":8,"c":1},{"x":6,"y":8,"c":2}],"dots":[],"letters":[]}},{"text":"Safe count: Black 27, White 27 + 7 = 34. White is ahead by 7 before the middle is decided.","d":null},{"text":"To win, Black must get 18 of the 27 open points, two out of every three. That is hard, so White is ahead. Always ask: how many of the open points does the one who is behind need?","d":null},{"text":"If the difference in safe points is larger than the whole open area, the game is already decided. If it is smaller, the open area decides it, and the next big move is there.","d":null}],"practice":{"sec":"Estimating","label":"Practice: Estimating"}}];
+</script>
+<script>
+(function(){
+var E = window.GoEngine, N = 9, B = 1, W = 2;
+var $ = function(id){return document.getElementById(id);};
+var KEY = 'go9p.v1';
+var save = {solved:{}, missed:[], streak:0, best:0, lastDaily:'', lessons:{}};
+try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); for (var k in o) save[k] = o[k]; } } catch (e) {}
+if (!save.lessons) save.lessons = {};
+save.missed = (save.missed || []).filter(function(x){ return !save.solved[x]; });
+function persist(){ try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} if (!syncMerging) scheduleSync(); }
+function dayStr(d){ d = d || new Date(); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); }
+function yesterdayStr(){ var d = new Date(); d.setDate(d.getDate() - 1); return dayStr(d); }
+function coord(i){ var x = i % N; return String.fromCharCode(65 + x + (x >= 8 ? 1 : 0)) + (N - ((i / N) | 0)); }
+function show(id){ ['home','stage','lesson','play','game','choice'].forEach(function(v){ $(v).classList.toggle('hide', v !== id); }); document.body.classList.toggle('ingame', id === 'game'); if (id !== 'game') { var gd = $('guide'); if (gd) gd.classList.remove('open'); } window.scrollTo(0, 0); }
+
+/* ---------- Stages ---------- */
+var STAGES = [
+ {id:1, rank:'20k to 15k', name:'Rules and local survival', open:true,
+  plan:['Rules, liberties, atari','Captures: nets, snapbacks, chases','Two eyes, alive vs dead']},
+ {id:2, rank:'14k to 10k', name:'Basic shapes and opening', open:true,
+  plan:['Good and bad shapes','Corner, side, center order','3-3 and 4-4 corners, approaches','Avoiding obvious overplays']},
+ {id:3, rank:'9k to 5k', name:'Direction, attack and defense', open:false,
+  plan:['Direction of play','Weak vs strong groups, bases','Light shape (sabaki)','Attack for profit, reading 3-5 moves']},
+ {id:4, rank:'4k to 1 dan', name:'Whole-board balance and yose', open:false,
+  plan:['Territory vs influence','Sente vs gote','Endgame (yose) values','Basic ko, simplifying when ahead']}
+];
+function stageLessons(s){ return LESSONS.filter(function(l){return l.stage === s;}); }
+function stagePuzzles(s){ return PUZZLES.filter(function(p){return (p.stage || 1) === s;}); }
+
+/* ---------- Home ---------- */
+function nextPuzzle(){ for (var i = 0; i < PUZZLES.length; i++) if (!save.solved[PUZZLES[i].id]) return PUZZLES[i]; return null; }
+function followingPuzzle(id, back, review){
+  if (review) { var rest = save.missed.filter(function(x){ return x !== id; }); if (rest.length) return PUZZLES.filter(function(q){ return q.id === rest[0]; })[0] || null; }
+  var list = back === 'stage' ? stagePuzzles(curStage) : PUZZLES;
+  for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i + 1] || null;
+  return null;
+}
+function nextLabel(np, back){ return np ? 'Next: puzzle ' + np.id + ' ›' : (back === 'stage' ? 'Back to puzzles' : 'Done · home'); }
+function renderHome(){
+  var np = nextPuzzle(), today = dayStr();
+  if (np) { $('contTitle').textContent = 'Puzzle #' + np.id + ' · ' + np.sec; $('contBtn').textContent = 'Continue'; $('contBtn').disabled = false; }
+  else { $('contTitle').textContent = 'All puzzles solved'; $('contBtn').textContent = 'Review a lesson'; $('contBtn').disabled = false; }
+  var streakVal = (save.lastDaily === today || save.lastDaily === yesterdayStr()) ? save.streak : 0;
+  $('streak').textContent = streakVal ? ('🔥 ' + streakVal) : '';
+  refreshResume();
+  var h = '';
+  STAGES.forEach(function(s){
+    var ps = stagePuzzles(s.id), ls = stageLessons(s.id);
+    var pd = ps.filter(function(p){return save.solved[p.id];}).length, ld = ls.filter(function(l){return save.lessons[l.id];}).length;
+    var tot = ps.length + ls.length, done = pd + ld, pct = tot ? Math.round(100 * done / tot) : 0;
+    h += '<button class="stage' + (tot ? '' : ' soon') + '" data-s="' + s.id + '"><div class="k">Stage ' + s.id + ' · ' + s.rank + '</div><div class="big">' + s.name + '</div>' +
+      '<div class="mute">' + (tot ? (ls.length + ' lessons · ' + ps.length + ' puzzles') : 'Planned') + '</div>' +
+      '<div class="bar"><i style="width:' + pct + '%"></i></div></button>';
+  });
+  $('stages').innerHTML = h;
+  Array.prototype.forEach.call($('stages').querySelectorAll('.stage'), function(b){ b.onclick = function(){ openStage(+b.getAttribute('data-s')); }; });
+}
+$('contBtn').onclick = function(){ var np = nextPuzzle(); if (np) openPuzzle(np.id, 'home'); else openStage(1, 'lessons'); };
+
+/* ---------- Stage page ---------- */
+var curStage = 1, curTab = 'lessons';
+function openStage(id, tab){
+  curStage = id; var s = STAGES[id - 1];
+  $('stTitle').textContent = 'Stage ' + id + ' · ' + s.rank;
+  var hasL = stageLessons(id).length, hasP = stagePuzzles(id).length;
+  curTab = tab || (hasP ? (stagePuzzles(id).some(function(p){return !save.solved[p.id];}) ? 'puzzles' : 'lessons') : 'lessons');
+  if (!tab && hasL && !save.lessons[stageLessons(id)[0].id] && Object.keys(save.solved).length === 0) curTab = 'lessons';
+  renderTab(); show('stage');
+}
+$('stBack').onclick = function(){ renderHome(); show('home'); };
+Array.prototype.forEach.call($('tabs').querySelectorAll('button'), function(b){ b.onclick = function(){ curTab = b.getAttribute('data-t'); renderTab(); }; });
+function renderTab(){
+  Array.prototype.forEach.call($('tabs').querySelectorAll('button'), function(b){ b.classList.toggle('on', b.getAttribute('data-t') === curTab); });
+  var s = STAGES[curStage - 1], h = '';
+  var ls = stageLessons(curStage), ps = stagePuzzles(curStage);
+  if (curTab === 'lessons') {
+    if (!ls.length) h += planned(s);
+    ls.forEach(function(l){ h += '<button class="lesson' + (save.lessons[l.id] ? ' done' : '') + '" data-l="' + l.id + '"><span class="ck">' + (save.lessons[l.id] ? '✓' : '') + '</span><span><b>' + l.title + '</b><br><span class="mute">' + l.blurb + '</span></span></button>'; });
+  } else if (curTab === 'puzzles') {
+    if (!ps.length) h += planned(s);
+    else {
+      if (save.missed.length) h += '<div class="row" style="margin-bottom:6px"><button id="missBtn" class="sp">Review missed (' + save.missed.length + ')</button></div>';
+      var secs = []; ps.forEach(function(p){ if (secs.indexOf(p.sec) < 0) secs.push(p.sec); });
+      secs.forEach(function(sec){
+        var inSec = ps.filter(function(p){return p.sec === sec;});
+        var d = inSec.filter(function(p){return save.solved[p.id];}).length;
+        h += '<div class="sec" data-sec="' + sec + '">' + sec + ' <span class="mute">' + d + '/' + inSec.length + '</span></div><div class="chips">';
+        inSec.forEach(function(p){ h += '<button class="chip' + (save.solved[p.id] ? ' done' : '') + (save.missed.indexOf(p.id) >= 0 ? ' miss' : '') + '" data-id="' + p.id + '">' + p.id + '</button>'; });
+        h += '</div>';
+      });
+    }
+  } else {
+    if (curStage <= 4) h += playTab(); else h += '<div class="card"><div class="big">Play on 9×9</div><p class="mute">Bots for this stage come later.</p></div>' + planned(s);
+  }
+  $('tabBody').innerHTML = h;
+  Array.prototype.forEach.call($('tabBody').querySelectorAll('.lesson'), function(b){ b.onclick = function(){ openLesson(b.getAttribute('data-l')); }; });
+  Array.prototype.forEach.call($('tabBody').querySelectorAll('.chip'), function(b){ b.onclick = function(){ openPuzzle(+b.getAttribute('data-id'), 'stage'); }; });
+  bindPlayTab();
+  var mb = $('missBtn'); if (mb) mb.onclick = function(){ openPuzzle(save.missed[0], 'stage', true); };
+}
+function planned(s){ var h = '<div class="card"><div class="big">Planned for this stage</div><ul class="plan">'; s.plan.forEach(function(t){ h += '<li>' + t + '</li>'; }); return h + '</ul></div>'; }
+
+/* ---------- Diagram renderer ---------- */
+var svgNS = 'http://www.w3.org/2000/svg';
+function el(n, a, p){ var e = document.createElementNS(svgNS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+function drawDiagram(svg, d){
+  svg.innerHTML = '';
+  var C = 36, M = 24, w = d.w, h = d.h, edges = d.edges || '';
+  var W_ = M * 2 + (w - 1) * C, H_ = M * 2 + (h - 1) * C;
+  svg.setAttribute('viewBox', '0 0 ' + W_ + ' ' + H_);
+  var u = (drawDiagram.n = (drawDiagram.n || 0) + 1), df = el('defs', {}, svg);
+  var gb = el('radialGradient', {id:'dgb' + u, cx:'35%', cy:'30%', r:'75%'}, df); el('stop', {offset:'0', 'stop-color':'#666'}, gb); el('stop', {offset:'1', 'stop-color':'#050505'}, gb);
+  var gw = el('radialGradient', {id:'dgw' + u, cx:'35%', cy:'30%', r:'75%'}, df); el('stop', {offset:'0', 'stop-color':'#fff'}, gw); el('stop', {offset:'1', 'stop-color':'#cfc8b8'}, gw);
+  el('rect', {x:0, y:0, width:W_, height:H_, fill:'#d9a85b'}, svg);
+  var x0 = edges.indexOf('L') >= 0 ? M : 0, x1 = edges.indexOf('R') >= 0 ? M + (w-1)*C : W_;
+  var y0 = edges.indexOf('T') >= 0 ? M : 0, y1 = edges.indexOf('B') >= 0 ? M + (h-1)*C : H_;
+  for (var i = 0; i < h; i++) el('line', {x1:x0, y1:M + i*C, x2:x1, y2:M + i*C, stroke:'#5a4220', 'stroke-width': ((i === 0 && edges.indexOf('T') >= 0) || (i === h-1 && edges.indexOf('B') >= 0)) ? 2.5 : 1}, svg);
+  for (var j = 0; j < w; j++) el('line', {x1:M + j*C, y1:y0, x2:M + j*C, y2:y1, stroke:'#5a4220', 'stroke-width': ((j === 0 && edges.indexOf('L') >= 0) || (j === w-1 && edges.indexOf('R') >= 0)) ? 2.5 : 1}, svg);
+  d.stones.forEach(function(s){
+    var cx = M + s.x*C, cy = M + s.y*C;
+    el('circle', {cx:cx, cy:cy, r:16, fill: s.c === 1 ? 'url(#dgb' + u + ')' : 'url(#dgw' + u + ')', stroke: s.c === 1 ? '#000' : '#8c8570', 'stroke-width':1}, svg);
+    if (s.n) { var t = el('text', {x:cx, y:cy + 5, 'text-anchor':'middle', 'font-size':15, 'font-weight':700, fill: s.c === 1 ? '#fff' : '#111'}, svg); t.textContent = s.n; }
+  });
+  (d.marks || []).forEach(function(m){ el('circle', {cx:M + m.x*C, cy:M + m.y*C, r:7, fill:'none', stroke:'#e0392b', 'stroke-width':3}, svg); });
+  (d.dots || []).forEach(function(m){ el('circle', {cx:M + m.x*C, cy:M + m.y*C, r:5, fill:'#d63a2c'}, svg); });
+  (d.letters || []).forEach(function(m){ var cx = M + m.x*C, cy = M + m.y*C; el('circle', {cx:cx, cy:cy, r:12, fill:'#d9a85b', stroke:'#5a4220', 'stroke-width':1}, svg); var t = el('text', {x:cx, y:cy + 5, 'text-anchor':'middle', 'font-size':15, 'font-weight':700, fill:'#3a2a10'}, svg); t.textContent = m.t; });
+}
+
+/* ---------- Lessons ---------- */
+var curLesson = null, lsStep = 0, lsBackTo = 'stage';
+function openLesson(id){
+  curLesson = LESSONS.filter(function(l){return l.id === id;})[0]; if (!curLesson) return;
+  lsStep = 0; $('lsTitle').textContent = curLesson.title; renderLesson(); show('lesson');
+}
+function renderLesson(){
+  var st = curLesson.steps[lsStep], n = curLesson.steps.length;
+  if (st.d) { $('dia').classList.remove('hide'); drawDiagram($('dia'), st.d); } else $('dia').classList.add('hide');
+  $('lsText').textContent = st.text;
+  var dots = ''; for (var i = 0; i < n; i++) dots += '<i class="' + (i === lsStep ? 'on' : '') + '"></i>'; $('lsDots').innerHTML = dots;
+  $('lsPrev').disabled = lsStep === 0;
+  var last = lsStep === n - 1;
+  $('lsNext').textContent = last ? 'Done ✓' : 'Next ›';
+  var pr = $('lsPractice');
+  if (last && curLesson.practice) { pr.classList.remove('hide'); pr.textContent = curLesson.practice.label; } else pr.classList.add('hide');
+  var vd = $('lsVideo'); if (curLesson.video) { vd.classList.remove('hide'); vd.href = curLesson.video.url; vd.textContent = '▶ ' + curLesson.video.label; } else vd.classList.add('hide');
+  if (last && !save.lessons[curLesson.id]) { save.lessons[curLesson.id] = Date.now(); persist(); }
+}
+$('lsPrev').onclick = function(){ if (lsStep > 0) { lsStep--; renderLesson(); } };
+$('lsNext').onclick = function(){ if (lsStep < curLesson.steps.length - 1) { lsStep++; renderLesson(); } else { openStage(curLesson.stage, 'lessons'); } };
+$('lsBack').onclick = function(){ openStage(curLesson.stage, 'lessons'); };
+$('lsPractice').onclick = function(){
+  var sec = curLesson.practice.sec;
+  var ps = stagePuzzles(curLesson.stage).filter(function(p){return p.sec === sec;});
+  var pick = ps.filter(function(p){return !save.solved[p.id];})[0] || ps[0];
+  if (pick) openPuzzle(pick.id, 'stage');
+};
+
+/* ---------- Puzzle board ---------- */
+var CELL = 40, M = 34, VB = 388;
+function px(i){ return M + i * CELL; }
+function drawBoard(svgId, pre){
+  pre = pre || ''; var svg = $(svgId || 'board'); svg.innerHTML = '';
+  var d = el('defs', {}, svg);
+  var gb = el('radialGradient', {id:pre + 'gb', cx:'35%', cy:'30%', r:'75%'}, d); el('stop', {offset:'0', 'stop-color':'#666'}, gb); el('stop', {offset:'1', 'stop-color':'#050505'}, gb);
+  var gw = el('radialGradient', {id:pre + 'gw', cx:'35%', cy:'30%', r:'75%'}, d); el('stop', {offset:'0', 'stop-color':'#fff'}, gw); el('stop', {offset:'1', 'stop-color':'#cfc8b8'}, gw);
+  el('rect', {x:0, y:0, width:VB, height:VB, fill:'#d9a85b'}, svg);
+  var LET = 'ABCDEFGHJ';
+  for (var q = 0; q < N; q++) {
+    var a = {'font-size':11, 'font-weight':600, fill:'#5a4220', 'text-anchor':'middle', 'dominant-baseline':'central'};
+    var t1 = el('text', Object.assign({x:px(q), y:9}, a), svg); t1.textContent = LET[q];
+    var t2 = el('text', Object.assign({x:px(q), y:VB-9}, a), svg); t2.textContent = LET[q];
+    var t3 = el('text', Object.assign({x:9, y:px(q)}, a), svg); t3.textContent = N - q;
+    var t4 = el('text', Object.assign({x:VB-9, y:px(q)}, a), svg); t4.textContent = N - q;
+  }
+  for (var i = 0; i < N; i++) {
+    el('line', {x1:px(0), y1:px(i), x2:px(N-1), y2:px(i), stroke:'#5a4220', 'stroke-width': (i === 0 || i === N-1) ? 2 : 1}, svg);
+    el('line', {x1:px(i), y1:px(0), x2:px(i), y2:px(N-1), stroke:'#5a4220', 'stroke-width': (i === 0 || i === N-1) ? 2 : 1}, svg);
+  }
+  [[2,2],[6,2],[2,6],[6,6],[4,4]].forEach(function(p){ el('circle', {cx:px(p[0]), cy:px(p[1]), r:3.5, fill:'#5a4220'}, svg); });
+  el('g', {id:pre + 'stones'}, svg); el('g', {id:pre + 'ghosts'}, svg); el('g', {id:pre + 'marks'}, svg);
+}
+var cur = null, S = null, solver = null, dLeft = 0, busy = false, locked = false, lastMove = -1, hinted = 0, usedHelp = false, wrongTry = false, isReview = false, finished = false, failedLine = false, pBack = 'home';
+var prevB = null;
+function render(){
+  var gh = $('ghosts');
+  if (prevB) for (var k = 0; k < 81; k++) if (prevB[k] && !S.b[k]) { var gc = el('circle', {cx:px(k % N), cy:px((k / N) | 0), r:18, fill:prevB[k] === B ? 'url(#gb)' : 'url(#gw)', stroke:prevB[k] === B ? '#000' : '#8c8570', 'stroke-width':1, 'class':'ghost'}, gh); (function(n){ setTimeout(function(){ if (n.parentNode) n.parentNode.removeChild(n); }, 900); })(gc); }
+  prevB = Array.prototype.slice.call(S.b);
+  var g = $('stones'); g.innerHTML = '';
+  for (var i = 0; i < 81; i++) { var c = S.b[i]; if (!c) continue;
+    el('circle', {cx:px(i % N), cy:px((i / N) | 0), r:18, fill:c === B ? 'url(#gb)' : 'url(#gw)', stroke:c === B ? '#000' : '#8c8570', 'stroke-width':1}, g); }
+  var m = $('marks'); m.innerHTML = '';
+  if (!finished) solver.targets.forEach(function(t){ if (S.b[t] === W) el('circle', {cx:px(t % N), cy:px((t / N) | 0), r:7, fill:'none', stroke:'#e0392b', 'stroke-width':3}, m); });
+  if (lastMove >= 0) { var c2 = S.b[lastMove]; if (c2) el('circle', {cx:px(lastMove % N), cy:px((lastMove / N) | 0), r:5, fill:c2 === B ? '#fff' : '#000'}, m); }
+}
+function setMsg(kind, title, body){ var m = $('msg'); m.className = 'msg ' + (kind || ''); m.innerHTML = (title ? '<b>' + title + '</b><br>' : '') + (body || ''); }
+function openPuzzle(id, from, review){
+  var pp = PUZZLES.filter(function(p){return p.id === id;})[0]; if (!pp) return;
+  if (pp.kind === 'choice') { openChoice(pp, from, review); return; }
+  cur = pp;
+  pBack = from || 'home'; isReview = !!review;
+  show('play'); $('pTitle').textContent = 'Puzzle ' + cur.id + ' · ' + cur.sec;
+  drawBoard('board', ''); prevB = null; resetPuzzle(true);
+}
+function resetPuzzle(fresh){
+  solver = E.makeSolver({rows:cur.rows, cells:cur.cells, target:cur.target});
+  S = solver.start; prevB = null; dLeft = cur.d; lastMove = -1; busy = false; locked = false; finished = false; failedLine = false;
+  if (fresh) { hinted = 0; usedHelp = false; wrongTry = false; }
+  $('nextBtn').classList.add('hide'); $('hintBtn').disabled = false; $('ansBtn').disabled = false;
+  var many = cur.target.length > 1;
+  setMsg('', 'Black to play', (many ? 'Capture one of the marked groups.' : 'Capture the marked stones.') + ' White will fight back. <span class="mute">(within ' + cur.d + (cur.d === 1 ? ' move' : ' moves') + ')</span>');
+  render();
+}
+$('retryBtn').onclick = function(){ if (busy) return; resetPuzzle(false); };
+function markMissed(){ if (save.missed.indexOf(cur.id) < 0) { save.missed.push(cur.id); persist(); } }
+function finish(){
+  finished = true; busy = false; render();
+  var clean = !usedHelp && !wrongTry;
+  save.missed = save.missed.filter(function(x){return x !== cur.id;});
+  save.solved[cur.id] = Date.now();
+  var today = dayStr();
+  if (save.lastDaily !== today) { save.streak = (save.lastDaily === yesterdayStr()) ? save.streak + 1 : 1; if (save.streak > save.best) save.best = save.streak; save.lastDaily = today; }
+  persist();
+  setMsg('ok', usedHelp ? 'Solved (with help)' : (wrongTry ? 'Solved!' : 'Correct!'), '<b>' + cur.title + '.</b> ' + cur.tip + '<br><span class="mute">Daily streak: ' + save.streak + '</span>');
+  $('nextBtn').textContent = nextLabel(followingPuzzle(cur.id, pBack, isReview), pBack); $('nextBtn').classList.remove('hide'); $('hintBtn').disabled = true; $('ansBtn').disabled = true;
+}
+$('nextBtn').onclick = function(){
+  var np = followingPuzzle(cur.id, pBack, isReview);
+  if (np) openPuzzle(np.id, pBack, isReview && save.missed.indexOf(np.id) >= 0);
+  else if (pBack === 'stage') openStage(curStage, 'puzzles'); else { renderHome(); show('home'); }
+};
+$('backBtn').onclick = function(){ busy = false; if (pBack === 'stage') { openStage(curStage, 'puzzles'); } else { renderHome(); show('home'); } };
+
+function applyWhite(r){ if (r.move >= 0) { S = r.state; lastMove = r.move; } else { S = {b:S.b, ko:-1}; lastMove = -1; } }
+$('board').addEventListener('pointerdown', function(ev){
+  if (busy || finished || !cur) return;
+  var rect = this.getBoundingClientRect(), sc = VB / rect.width;
+  var x = Math.round(((ev.clientX - rect.left) * sc - M) / CELL), y = Math.round(((ev.clientY - rect.top) * sc - M) / CELL);
+  if (x < 0 || y < 0 || x >= N || y >= N) return;
+  tryMove(y * N + x);
+});
+function quickWhite(s){
+  var best = null, bl = -1, bd = 99, tg = solver.targets;
+  function tl(b){ var m = 0; tg.forEach(function(t){ if (b[t] === W) { var l = E.group(b, t).libs; if (l > m) m = l; } }); return m; }
+  solver.cells.forEach(function(c){
+    var s2 = E.play(s, c, W); if (!s2) return;
+    var l = tl(s2.b), dd = 99;
+    tg.forEach(function(t){ var d = Math.max(Math.abs(t % N - c % N), Math.abs(((t / N) | 0) - ((c / N) | 0))); if (d < dd) dd = d; });
+    if (l > bl || (l === bl && dd < bd)) { bl = l; bd = dd; best = {move:c, state:s2}; }
+  });
+  return best || {move:-1, state:{b:s.b, ko:-1}};
+}
+function tryMove(i){
+  if (S.b[i]) { setMsg('', '', 'That point is taken.'); return; }
+  if (solver.cells.indexOf(i) < 0) { setMsg('', 'Too far away', 'Play near the marked stones.'); return; }
+  var s2 = E.play(S, i, B);
+  if (!s2) { setMsg('bad', 'Illegal move', 'That move is not allowed (suicide or ko).'); return; }
+  busy = true; S = s2; lastMove = i; render();
+  if (solver.captured(S.b)) {
+    if (failedLine) { busy = false; setMsg('bad', 'Captured, but not clean', 'White is captured, but only because your first move was wrong. Press Retry to solve it cleanly.'); return; }
+    finish(); return;
+  }
+  setMsg('', 'White is thinking...', '');
+  setTimeout(function(){
+    if (failedLine) {
+      var r2 = quickWhite(s2);
+      if (r2) { applyWhite(r2); render(); }
+      setMsg('bad', 'Still not working', 'White answers' + (r2 && r2.move >= 0 ? ' at ' + coord(r2.move) : ' by passing') + '. Keep playing to see why, or press Retry.');
+      busy = false; return;
+    }
+    var good = dLeft > 1 && !solver.whiteSurvives(s2, dLeft - 1);
+    if (good) {
+      var r = solver.bestWhiteReply(s2, dLeft - 1); dLeft -= 1;
+      applyWhite(r); render();
+      setMsg('', 'Good move', 'White answers' + (r.move >= 0 ? ' at ' + coord(r.move) : ' by passing') + '. Keep going.');
+      busy = false;
+    } else {
+      wrongTry = true; failedLine = true; markMissed(); dLeft -= 1;
+      var why;
+      if (dLeft > 0) { var rf = solver.refutation(s2, dLeft); if (rf) { applyWhite(rf); render(); why = 'White ' + (rf.move >= 0 ? 'plays ' + coord(rf.move) : 'passes') + ' and the group survives.'; } else why = 'That is too slow.'; }
+      else why = 'The marked stones still have a liberty.';
+      setMsg('bad', 'Not quite', why + ' You can keep placing stones to see why, or press Retry.');
+      busy = false;
+    }
+  }, 1000);
+}
+$('hintBtn').onclick = function(){
+  if (busy || finished) return;
+  if (failedLine) { setMsg('', 'Hint', 'Press Retry first, then ask for a hint.'); return; }
+  hinted++;
+  if (hinted === 1) { setMsg('', 'Hint', cur.tip); return; }
+  usedHelp = true; markMissed();
+  setTimeout(function(){
+    var w = solver.winningMoves(S, dLeft); if (!w.length) return;
+    var i = w[0]; el('circle', {cx:px(i % N), cy:px((i / N) | 0), r:9, fill:'none', stroke:'#2f7be0', 'stroke-width':4, 'class':'pulse'}, $('marks'));
+    setMsg('', 'Hint', 'The blue ring marks the key point.');
+  }, 20);
+};
+$('ansBtn').onclick = function(){
+  if (busy || finished) return;
+  if (failedLine) resetPuzzle(false);
+  usedHelp = true; markMissed(); busy = true;
+  function step(){
+    var w = solver.winningMoves(S, dLeft); if (!w.length) { busy = false; return; }
+    var s2 = E.play(S, w[0], B); S = s2; lastMove = w[0]; render();
+    if (solver.captured(S.b)) { setTimeout(finish, 600); return; }
+    setTimeout(function(){ var r = solver.bestWhiteReply(s2, dLeft - 1); dLeft -= 1; applyWhite(r); render(); setTimeout(step, 700); }, 700);
+  }
+  setMsg('', 'Answer', 'Watch the correct line.'); setTimeout(step, 300);
+};
+
+
+/* ---------- Game vs bot ---------- */
+var GKEY = 'go9p.game', KOMI = 7, game = null, gs = null, gBusy = false, gPrev = null, gConfirm = '';
+var STAGE_BOT = {1:{level:1, name:'Beginner bot', note:'Makes simple mistakes. A good first opponent.'}, 2:{level:3, name:'Normal bot', note:'Saves stones, avoids self-atari, looks one move ahead.'}, 3:{level:4, name:'Fighting bot', note:'Tries thousands of random games to choose a move. Takes a few seconds.'}, 4:{level:5, name:'Whole-board bot', note:'Thinks longer and responds to ataris. Takes several seconds.'}};
+function botStage(lv){ return lv === 1 ? 1 : lv === 3 ? 2 : lv === 4 ? 3 : 4; }
+try { var rg = localStorage.getItem(GKEY); if (rg) game = JSON.parse(rg); } catch (e) {}
+function saveGame(){ try { if (game) localStorage.setItem(GKEY, JSON.stringify(game)); else localStorage.removeItem(GKEY); } catch (e) {} }
+function replay(g){
+  var s = {b:new Int8Array(81), ko:-1}, last = -1, passes = 0;
+  for (var k = 0; k < g.moves.length; k++) { var m = g.moves[k];
+    if (m.i < 0) { s = {b:s.b, ko:-1}; passes++; } else { var s2 = E.play(s, m.i, m.c); if (!s2) break; s = s2; passes = 0; last = m.i; } }
+  return {s:s, last:last, passes:passes};
+}
+function gameOver(){ return game.resigned || (gs.passes >= 2) || game.moves.length >= 200; }
+function lastCount(){ return game ? game.moves.length : 0; }
+function refreshResume(){
+  var c = $('resumeCard'); if (!c) return;
+  if (game && !game.done) { c.classList.remove('hide'); $('resumeTitle').textContent = 'Stage ' + botStage(game.level) + ' bot · move ' + lastCount(); } else c.classList.add('hide');
+}
+$('resumeBtn').onclick = function(){ openGame(); };
+function playTab(){
+  var h = '';
+  if (game) {
+    var g2 = replay(game), done = game.done;
+    h += '<div class="card"><div class="mute">' + (done ? 'Last game' : 'Game in progress') + '</div><div class="big">Stage ' + botStage(game.level) + ' bot · ' + lastCount() + ' moves' + (done ? ' · finished' : '') + '</div><div class="row" style="margin-top:12px"><button class="pri sp" id="resumeBtn2">' + (done ? 'View game' : 'Resume game') + '</button></div></div>';
+  }
+  var B2 = STAGE_BOT[curStage] || STAGE_BOT[2];
+  h += '<div class="card"><div class="big">Play the Stage ' + curStage + ' bot</div><p class="mute">9×9. You play Black and move first. White gets 7 points komi. Keep playing until every dead stone is captured, then pass.</p>';
+  h += '<button class="lesson" data-lv="' + B2.level + '" style="margin-top:8px"><span class="ck">▶</span><span><b>' + B2.name + '</b><br><span class="mute">' + B2.note + '</span></span></button>';
+  return h + '</div>';
+}
+var newConfirm = 0;
+function bindPlayTab(){
+  var r2 = $('resumeBtn2'); if (r2) r2.onclick = function(){ openGame(); };
+  Array.prototype.forEach.call($('tabBody').querySelectorAll('[data-lv]'), function(b){ b.onclick = function(){
+    var lv = +b.getAttribute('data-lv');
+    if (game && !game.done && lastCount() > 0 && newConfirm !== lv) { newConfirm = lv; b.querySelector('.mute').textContent = 'Tap again to replace your current game'; return; }
+    newConfirm = 0; game = {level:lv, moves:[], done:false, resigned:false}; saveGame(); openGame();
+  }; });
+}
+function openGame(){
+  if (!game) return; gs = replay(game); gBusy = false; gPrev = null; gConfirm = '';
+  $('gTitle').textContent = 'Stage ' + botStage(game.level) + ' bot';
+  drawBoard('gboard', 'g'); gRender(); guideLoad(); renderGuide(); show('game');
+  if (!game.done && !gameOver() && game.moves.length % 2 === 1) botTurn();
+  else gStatus();
+}
+function gRender(){
+  var gh = $('gghosts');
+  if (gPrev) for (var k = 0; k < 81; k++) if (gPrev[k] && !gs.s.b[k]) { var gc = el('circle', {cx:px(k % N), cy:px((k / N) | 0), r:18, fill:gPrev[k] === B ? 'url(#ggb)' : 'url(#ggw)', stroke:gPrev[k] === B ? '#000' : '#8c8570', 'stroke-width':1, 'class':'ghost'}, gh); (function(n){ setTimeout(function(){ if (n.parentNode) n.parentNode.removeChild(n); }, 900); })(gc); }
+  gPrev = Array.prototype.slice.call(gs.s.b);
+  var g = $('gstones'); g.innerHTML = '';
+  for (var i = 0; i < 81; i++) { var c = gs.s.b[i]; if (!c) continue; el('circle', {cx:px(i % N), cy:px((i / N) | 0), r:18, fill:c === B ? 'url(#ggb)' : 'url(#ggw)', stroke:c === B ? '#000' : '#8c8570', 'stroke-width':1}, g); }
+  var m = $('gmarks'); m.innerHTML = '';
+  if (gs.last >= 0) { var c2 = gs.s.b[gs.last]; if (c2) el('circle', {cx:px(gs.last % N), cy:px((gs.last / N) | 0), r:5, fill:c2 === B ? '#fff' : '#000'}, m); }
+}
+function gStatus(extra){
+  var sc = GoBot.score(gs.s.b, KOMI), line = 'Black ' + sc.black + ' · White ' + sc.white + ' + ' + KOMI + ' komi';
+  var m = $('gmsg');
+  if (game.done) {
+    var res = game.resigned ? 'You resigned. White wins.' : (sc.diff > 0 ? 'You win by ' + sc.diff + ' points!' : 'White wins by ' + (-sc.diff) + ' points.');
+    m.className = 'msg ' + (sc.diff > 0 && !game.resigned ? 'ok' : 'bad'); m.innerHTML = '<b>Game over</b><br>' + res + '<br><span class="mute">' + line + '</span>';
+  } else {
+    m.className = 'msg'; m.innerHTML = '<b>' + (extra || 'Your move (Black)') + '</b><br><span class="mute">' + line + '</span>';
+  }
+  $('gPass').disabled = !!game.done || gBusy; $('gUndo').disabled = gBusy || game.moves.length === 0;
+  $('gResign').disabled = !!game.done || gBusy;
+  $('gRestart').textContent = gConfirm === 'restart' ? 'Tap again to restart' : 'Restart';
+  $('gResign').textContent = gConfirm === 'resign' ? 'Tap again to resign' : 'Resign';
+}
+function checkEnd(){
+  gs = replay(game);
+  if (game.resigned || gs.passes >= 2 || game.moves.length >= 200) { game.done = true; }
+  saveGame(); gRender();
+  if (game.done) { gStatus(); return true; } return false;
+}
+function botTurn(){
+  gBusy = true; gStatus('White is thinking...');
+  setTimeout(function(){
+    var oppPassed = game.moves.length && game.moves[game.moves.length - 1].i < 0;
+    var mv = game.level >= 4 ? GoMC.pick(gs.s, W, game.level, gs.last, game.moves.length, oppPassed, KOMI, window.__fastMC ? {iters:60, ms:200} : null) : GoBot.pick(gs.s, W, game.level, gs.last, game.moves.length, oppPassed, KOMI);
+    var info = 'White passes';
+    if (mv >= 0) { game.moves.push({c:W, i:mv}); info = 'White plays ' + coord(mv); } else game.moves.push({c:W, i:-1});
+    gBusy = false;
+    if (!checkEnd()) gStatus(info + '. Your move');
+  }, window.__fast ? 0 : (game.level >= 4 ? 60 : 900));
+}
+$('gboard').addEventListener('pointerdown', function(ev){
+  if (!game || game.done || gBusy || game.moves.length % 2 === 1) return;
+  var rect = this.getBoundingClientRect(), sc = VB / rect.width;
+  var x = Math.round(((ev.clientX - rect.left) * sc - M) / CELL), y = Math.round(((ev.clientY - rect.top) * sc - M) / CELL);
+  if (x < 0 || y < 0 || x >= N || y >= N) return;
+  var i = y * N + x;
+  if (gs.s.b[i]) return;
+  var s2 = E.play(gs.s, i, B);
+  if (!s2) { gStatus('Illegal move (suicide or ko)'); return; }
+  gConfirm = ''; game.moves.push({c:B, i:i});
+  if (!checkEnd()) botTurn();
+});
+$('gPass').onclick = function(){
+  if (!game || game.done || gBusy || game.moves.length % 2 === 1) return;
+  gConfirm = ''; game.moves.push({c:B, i:-1}); if (!checkEnd()) botTurn();
+};
+$('gUndo').onclick = function(){
+  if (!game || gBusy || !game.moves.length) return;
+  gConfirm = ''; game.resigned = false; game.done = false;
+  do { game.moves.pop(); } while (game.moves.length % 2 === 1);
+  saveGame(); gs = replay(game); gPrev = null; gRender(); gStatus();
+};
+$('gRestart').onclick = function(){
+  if (!game || gBusy) return;
+  if (gConfirm !== 'restart') { gConfirm = 'restart'; gStatus(); return; }
+  gConfirm = ''; game = {level:game.level, moves:[], done:false, resigned:false}; saveGame(); gs = replay(game); gPrev = null; gRender(); gStatus();
+};
+$('gResign').onclick = function(){
+  if (!game || game.done || gBusy) return;
+  if (gConfirm !== 'resign') { gConfirm = 'resign'; gStatus(); return; }
+  gConfirm = ''; game.resigned = true; game.done = true; saveGame(); gStatus();
+};
+
+/* ---------- Guide (shape and thinking list) ---------- */
+var GST = [{n:1, t:'Rules'}, {n:2, t:'Shapes'}, {n:3, t:'Attack'}, {n:4, t:'Whole board'}];
+var TWO_EYES = {w:6, h:3, edges:'LT', stones:[{x:1,y:0,c:1},{x:2,y:0,c:1},{x:4,y:0,c:1},{x:0,y:1,c:1},{x:1,y:1,c:1},{x:2,y:1,c:1},{x:3,y:1,c:1},{x:4,y:1,c:1}], marks:[{x:0,y:0},{x:3,y:0}], dots:[]};
+var TRI_STRAIGHT = {w:6, h:5, edges:'', stones:[{x:1,y:2,c:1},{x:2,y:2,c:1},{x:3,y:2,c:1}], dots:[{x:0,y:2},{x:4,y:2},{x:1,y:1},{x:2,y:1},{x:3,y:1},{x:1,y:3},{x:2,y:3},{x:3,y:3}]};
+var TRI_DIAG = {w:6, h:5, edges:'', stones:[{x:1,y:1,c:1},{x:2,y:2,c:1},{x:3,y:3,c:1}], dots:[{x:1,y:0},{x:0,y:1},{x:2,y:1},{x:1,y:2},{x:3,y:2},{x:2,y:3},{x:4,y:3},{x:3,y:4}]};
+var CORNER_ZOOM = {w:5, h:5, edges:'LT', stones:[], dots:[], letters:[{x:2,y:2,t:'a'},{x:2,y:3,t:'b'},{x:3,y:3,t:'c'}]};
+var GUIDE = [
+ {st:1, cat:'do', name:'Extend out of atari', ref:['l4-extend',1], text:'One liberty left? Extend to join a friend and gain liberties. Count them first.'},
+ {st:1, cat:'do', name:'Double atari', ref:['l5-double',1], text:'One move that puts two enemy groups in atari. They save one, you capture the other.'},
+ {st:1, cat:'do', name:'Two separate eyes', d:TWO_EYES, text:'A group with two real eyes (red circles) cannot be captured. Make them for yourself, stop them for the enemy.'},
+ {st:1, cat:'avoid', name:'Filling your own eye', text:'Never play inside your own eye. With only one eye left, the group dies.'},
+ {st:1, cat:'think', name:'Count liberties', text:'Before every move: how many liberties does my weakest group have, and the enemy\'s weakest? Check for atari on both sides.'},
+ {st:1, cat:'think', name:'Stop their two eyes', text:'To kill, play the vital point in the middle of their eye space so it cannot split into two eyes.'},
+ {st:2, cat:'do', name:'Bamboo joint', ref:['l9-bamboo',0], text:'A connection that cannot be cut. Join stones without wasting moves.'},
+ {st:2, cat:'do', name:'Tiger\'s mouth', ref:['l10-tiger',0], text:'Three stones in a V. Strong, and the inside is a dead end for the enemy.'},
+ {st:2, cat:'do', name:'One-point jump', ref:['l12-jump',0], text:'A fast way to move out or across. The gap is a weakness, so jump when the area around it is yours.'},
+ {st:2, cat:'avoid', name:'Empty triangle', ref:['l11-triangle',0], text:'Three stones in an L waste liberties (7). A straight or diagonal shape keeps 8, so it does the job better.', extra:[{label:'Straight · 8', d:TRI_STRAIGHT}, {label:'Diagonal · 8', d:TRI_DIAG}]},
+ {st:2, cat:'avoid', name:'Self-atari', ref:['l13-selfatari',1], text:'A move that leaves your own group with one liberty. Count liberties after the move. If it is 1, find another move.'},
+ {st:2, cat:'think', name:'Corner points', d:CORNER_ZOOM, text:'Start in the corners. a = 3-3 is safe but small, c = 4-4 reaches toward the center, b = 3-4 is in between. If unsure, choose 4-4.'},
+ {st:2, cat:'think', name:'Corners, sides, center', ref:['l15-order',3], text:'Take the corners first, then the sides, then the center.'},
+ {st:3, cat:'do', name:'Attack toward your strength', ref:['l17-direction',1], text:'Attack so the weak stone runs toward your strong stones, not into open space.'},
+ {st:3, cat:'do', name:'Reduce from the edge', ref:['l18-reduce',1], text:'Cut down a big enemy area from its edge. You risk little.'},
+ {st:3, cat:'avoid', name:'Attacking the wrong way', ref:['l17-direction',2], text:'Attacking from your strong side just pushes the stone out into the open.'},
+ {st:3, cat:'avoid', name:'Deep invasion', ref:['l18-reduce',2], text:'A lone stone deep inside a big area usually dies. Invade only if you see two eyes or an escape.'},
+ {st:3, cat:'avoid', name:'Unread ladder', ref:['l16-ladder',4], text:'A runner\'s stone on the path breaks the ladder. Read to the end before you start.'},
+ {st:3, cat:'think', name:'Chase or race?', text:'Before a chase or a capturing race, count liberties for both sides and read to the end. Who runs out first?'},
+ {st:3, cat:'think', name:'Ko', ref:['l25-ko',1], text:'You cannot retake at once. Is the ko worth more than your threats elsewhere?'},
+ {st:4, cat:'do', name:'Push the open boundary', ref:['l20-boundary',1], text:'Each push on an open boundary is worth about a 2-point swing. Take it before the opponent does.'},
+ {st:4, cat:'avoid', name:'Dame too early', text:'Filling a neutral point while a boundary is still open wastes a bigger move.'},
+ {st:4, cat:'think', name:'Biggest move first', text:'Order: save or kill a group, then big areas, then boundaries, then dame. Ask what is biggest for me and for my opponent.'},
+ {st:4, cat:'think', name:'Sente first', ref:['l26-sente',1], text:'When two moves are about the same size, play the one the opponent must answer.'},
+ {st:4, cat:'think', name:'Who is ahead?', ref:['l27-estimate',1], text:'Count only safe points, add 7 komi for White. If the lead is bigger than the open area, play safe. If not, fight for the open area.'}
+];
+var GCAT = [['do', 'Do (good shapes)'], ['avoid', 'Avoid (bad shapes)'], ['think', 'Think (ask before you move)']];
+var guideSel = {1:true, 2:true, 3:false, 4:false}, guideOpen = {};
+function guideLoad(){
+  var def = {}; var bs = game ? botStage(game.level) : 2;
+  for (var i = 1; i <= 4; i++) def[i] = i <= bs;
+  try { var r = localStorage.getItem('go9p.guide'); if (r) { var o = JSON.parse(r); if (o && o.sel) { for (var k in o.sel) def[k] = !!o.sel[k]; } if (o && o.open) guideOpen = o.open; } } catch (e) {}
+  guideSel = def;
+}
+function guideSave(){ try { localStorage.setItem('go9p.guide', JSON.stringify({sel:guideSel, open:guideOpen, t:Date.now()})); } catch (e) {} scheduleSync(); }
+function guideDia(g){
+  if (g.d) return g.d;
+  if (!g.ref) return null;
+  var l = LESSONS.filter(function(x){ return x.id === g.ref[0]; })[0];
+  return l && l.steps[g.ref[1]] ? l.steps[g.ref[1]].d : null;
+}
+function renderGuide(){
+  var st = $('gStages'); st.innerHTML = '';
+  GST.forEach(function(s){
+    var lb = document.createElement('label'); lb.className = guideSel[s.n] ? 'on' : '';
+    var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!guideSel[s.n];
+    cb.onchange = function(){ guideSel[s.n] = cb.checked; guideSave(); renderGuide(); };
+    var sp = document.createElement('span'); sp.textContent = s.n + ' · ' + s.t;
+    lb.appendChild(cb); lb.appendChild(sp); st.appendChild(lb);
+  });
+  var list = $('gList'); list.innerHTML = '';
+  var any = false;
+  GCAT.forEach(function(c){
+    var items = GUIDE.filter(function(g){ return g.cat === c[0] && guideSel[g.st]; });
+    if (!items.length) return; any = true;
+    var box = document.createElement('div'); box.className = 'gbox ' + c[0]; list.appendChild(box);
+    var h = document.createElement('div'); h.className = 'gsec'; h.textContent = c[1]; box.appendChild(h);
+    items.forEach(function(g){
+      var d = document.createElement('div'); d.className = 'gi' + (guideOpen[g.name] ? ' open' : '');
+      var hd = document.createElement('button'); hd.className = 'gh'; hd.setAttribute('aria-expanded', guideOpen[g.name] ? 'true' : 'false');
+      var nm = document.createElement('b'); nm.textContent = g.name;
+      var t1 = document.createElement('span'); t1.className = 'tg st'; t1.textContent = 'S' + g.st;
+      var chv = document.createElement('span'); chv.className = 'ch'; chv.textContent = '▼';
+      hd.appendChild(nm); hd.appendChild(t1); hd.appendChild(chv); d.appendChild(hd);
+      hd.onclick = function(){ var o = !d.classList.contains('open'); d.classList.toggle('open', o); hd.setAttribute('aria-expanded', o ? 'true' : 'false'); guideOpen[g.name] = o; guideSave(); };
+      var body = document.createElement('div'); body.className = 'gb';
+      var dia = guideDia(g);
+      if (dia) { var sv = document.createElementNS(svgNS, 'svg'); sv.setAttribute('role', 'img'); sv.setAttribute('aria-label', g.name + ' diagram'); drawDiagram(sv, dia); body.appendChild(sv); }
+      var tx = document.createElement('div'); tx.className = 'gt';
+      var p = document.createElement('p'); p.textContent = g.text; tx.appendChild(p);
+      body.appendChild(tx);
+      if (g.extra) {
+        var gx = document.createElement('div'); gx.className = 'gx';
+        g.extra.forEach(function(x){
+          var w = document.createElement('div'); w.className = 'gxi';
+          var sv2 = document.createElementNS(svgNS, 'svg'); sv2.setAttribute('role', 'img'); sv2.setAttribute('aria-label', x.label); drawDiagram(sv2, x.d); w.appendChild(sv2);
+          var cp = document.createElement('div'); cp.textContent = x.label; w.appendChild(cp); gx.appendChild(w);
+        });
+        body.appendChild(gx);
+      }
+      d.appendChild(body); box.appendChild(d);
+    });
+  });
+  if (!any) { var e = document.createElement('p'); e.className = 'mute'; e.textContent = 'Tick at least one stage to see its shapes and tips.'; list.appendChild(e); }
+}
+$('gGuideBtn').onclick = function(){ $('guide').classList.add('open'); };
+$('guideClose').onclick = function(){ $('guide').classList.remove('open'); };
+$('gBack').onclick = function(){ gBusy = false; if (document.getElementById('stage') && curStage) { renderHome(); } openStage(curStage || 1, 'play'); };
+
+/* ---------- Choice puzzles (pick the move) ---------- */
+var chCur = null, chBack = 'home', chReview = false, chSolved = false, chWrong = false;
+function openChoice(p, from, review){
+  chCur = p; chBack = from || 'home'; chReview = !!review; chSolved = false; chWrong = false; curStage = p.stage || curStage;
+  $('cTitle').textContent = 'Puzzle ' + p.id + ' · ' + p.sec;
+  drawDiagram($('cdia'), p.dia); $('cQ').textContent = p.q;
+  var h = ''; p.opts.forEach(function(o){ h += '<button data-o="' + o + '" class="chip" style="width:auto;flex:1;min-width:' + (p.labels ? '100%' : '20%') + ';font-size:' + (p.labels ? '16px' : '20px') + ';' + (p.labels ? '' : 'text-transform:uppercase') + '">' + (p.labels ? p.labels[o] : o) + '</button>'; });
+  $('cOpts').innerHTML = h;
+  Array.prototype.forEach.call($('cOpts').querySelectorAll('button'), function(b){ b.onclick = function(){ chPick(b.getAttribute('data-o'), b); }; });
+  $('cMsg').className = 'msg'; $('cMsg').innerHTML = '<span class="mute">Tap an answer.</span>';
+  $('cNext').classList.add('hide'); $('cRetry').classList.add('hide'); show('choice');
+}
+function chPick(o, btn){
+  if (chSolved) return;
+  var ok = chCur.ans.indexOf(o) >= 0, why = (chCur.why || {})[o] || '';
+  if (ok) {
+    chSolved = true; btn.style.background = 'var(--ok)'; btn.style.color = '#10260f';
+    if (!chWrong) { /* clean */ } 
+    save.missed = save.missed.filter(function(x){ return x !== chCur.id; });
+    save.solved[chCur.id] = Date.now();
+    var today = dayStr();
+    if (save.lastDaily !== today) { save.streak = (save.lastDaily === yesterdayStr()) ? save.streak + 1 : 1; if (save.streak > save.best) save.best = save.streak; save.lastDaily = today; }
+    persist();
+    $('cMsg').className = 'msg ok'; $('cMsg').innerHTML = '<b>' + (chWrong ? 'Solved!' : 'Correct!') + '</b><br>' + why + '<br><span class="mute">' + chCur.tip + '</span>';
+    $('cNext').textContent = nextLabel(followingPuzzle(chCur.id, chBack, chReview), chBack); $('cNext').classList.remove('hide'); $('cRetry').classList.add('hide');
+  } else {
+    chWrong = true; btn.style.background = 'var(--bad)'; btn.disabled = true;
+    if (save.missed.indexOf(chCur.id) < 0) { save.missed.push(chCur.id); persist(); }
+    $('cMsg').className = 'msg bad'; $('cMsg').innerHTML = '<b>Not quite</b><br>' + why + '<br><span class="mute">Pick another answer.</span>';
+  }
+}
+$('cRetry').onclick = function(){ openChoice(chCur, chBack, chReview); };
+$('cNext').onclick = function(){
+  var np = followingPuzzle(chCur.id, chBack, chReview);
+  if (np) openPuzzle(np.id, chBack, chReview && save.missed.indexOf(np.id) >= 0);
+  else if (chBack === 'stage') openStage(curStage, 'puzzles'); else { renderHome(); show('home'); }
+};
+$('cBack').onclick = function(){ if (chBack === 'stage') openStage(curStage, 'puzzles'); else { renderHome(); show('home'); } };
+
+
+/* ---------- Cross-device sync (artifact db, private per person; off elsewhere) ---------- */
+var syncDoc = null, syncTimer = null, syncBusy = false, syncAgain = false, syncMerging = false, syncState = 'off';
+function dnum(s){ var a = String(s || '').split('-'); return a.length === 3 ? (+a[0]) * 10000 + (+a[1]) * 100 + (+a[2]) : 0; }
+function readGuide(){ try { return JSON.parse(localStorage.getItem('go9p.guide') || 'null'); } catch (e) { return null; } }
+function syncSig(o){ return JSON.stringify({save:o.save, guide:o.guide}); }
+function mergeRemote(rem){
+  if (!rem || !rem.save) return false;
+  var ch = false, r = rem.save, k;
+  for (k in (r.solved || {})) if (!save.solved[k]) { save.solved[k] = r.solved[k]; ch = true; }
+  for (k in (r.lessons || {})) if (!save.lessons[k]) { save.lessons[k] = r.lessons[k]; ch = true; }
+  (r.missed || []).forEach(function(x){ if (!save.solved[x] && save.missed.indexOf(x) < 0) { save.missed.push(x); ch = true; } });
+  var n0 = save.missed.length; save.missed = save.missed.filter(function(x){ return !save.solved[x]; }); if (save.missed.length !== n0) ch = true;
+  if (dnum(r.lastDaily) > dnum(save.lastDaily)) { save.lastDaily = r.lastDaily; save.streak = r.streak || 0; ch = true; }
+  if ((r.best || 0) > (save.best || 0)) { save.best = r.best; ch = true; }
+  var lg = readGuide();
+  if (rem.guide && rem.guide.t && (!lg || !lg.t || rem.guide.t > lg.t)) { try { localStorage.setItem('go9p.guide', JSON.stringify(rem.guide)); } catch (e) {} guideLoad(); ch = true; }
+  return ch;
+}
+function showSync(){
+  var n = $('syncNote'); if (!n) return;
+  n.textContent = syncState === 'on' ? 'Progress syncs across your devices (this Claude account).' : syncState === 'err' ? 'Sync paused (offline?). Progress is still saved on this device.' : 'Progress is saved on this device only.';
+}
+function syncNow(){
+  if (!syncDoc) return Promise.resolve();
+  if (syncBusy) { syncAgain = true; return Promise.resolve(); }
+  syncBusy = true;
+  return syncDoc.get().then(function(snap){
+    var rem = snap.exists ? snap.data() : null, ch = false;
+    syncMerging = true; try { ch = mergeRemote(rem); if (ch) persist(); } finally { syncMerging = false; }
+    if (ch) { renderHome(); if (!$('game').classList.contains('hide')) renderGuide(); }
+    var mine = {v:1, u:Date.now(), save:save, guide:readGuide()};
+    if (rem && syncSig(rem) === syncSig(mine)) return;
+    return syncDoc.set(mine);
+  }).then(function(){ syncState = 'on'; showSync(); }, function(){ syncState = 'err'; showSync(); }).then(function(){ syncBusy = false; if (syncAgain) { syncAgain = false; scheduleSync(); } });
+}
+function scheduleSync(){ if (!syncDoc) return; clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, 1500); }
+(function initSync(){
+  var cl = window.claude; if (!cl || !cl.use) return;
+  Promise.all([cl.use('db'), cl.use('user')]).then(function(a){
+    if (!a[0] || !a[1]) return null;
+    return a[1].id().then(function(id){ if (!id) return null; syncDoc = a[0].doc('data/users/' + id + '/progress'); return syncNow(); });
+  }).catch(function(){});
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden && syncDoc) syncNow(); });
+})();
+window.__go = {winning: function(){ return solver.winningMoves(S, dLeft); }, cells: function(){ return solver.cells.slice(); }, state: function(){ return {b: Array.prototype.slice.call(S.b), dLeft: dLeft, finished: finished}; }, openStage: openStage, openPuzzle: openPuzzle, game: function(){ return game; }, choice: function(){ return chCur; }};
+renderHome();
+})();
+try { if ('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('sw.js'); } catch (e) {}
+</script>
+</body>
+</html>
