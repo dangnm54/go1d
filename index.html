@@ -56,6 +56,17 @@ button:disabled{opacity:.4}
 .top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .top .t{flex:1;text-align:center;font-weight:650}
 .hide{display:none!important}
+.sect{border:1.5px solid #4a463c;border-radius:18px;padding:10px 12px 12px;margin-bottom:12px;background:rgba(255,255,255,.025)}
+.sect>.card{padding:10px 12px;margin-bottom:8px}
+.stitle{color:var(--acc);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin:0 0 8px 2px}
+button.wide{display:block;width:100%;min-height:46px;padding:10px 14px;text-align:center;font-weight:650;font-size:17px;border-radius:12px}
+button.sm{min-height:42px;min-width:116px;padding:8px 16px;text-align:center;white-space:nowrap}
+.cont{gap:12px}.cont .big{font-size:17px;line-height:1.25}
+.stage{padding:10px 12px;margin-bottom:8px}
+.stage .top2{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.stage .nm{font-size:18px;font-weight:650;line-height:1.25;margin-top:1px}
+.stage .bar{height:6px;margin-top:7px}
+.botbtn{margin-bottom:10px}
 .gcols{display:block}
 #guide{position:fixed;top:0;right:0;bottom:0;width:min(90vw,360px);background:#201e1b;box-shadow:-10px 0 28px #000a;transform:translateX(105%);visibility:hidden;transition:transform .2s,visibility 0s .2s;overflow:auto;padding:calc(12px + env(safe-area-inset-top)) 12px 28px;z-index:20}
 #guide.open{transform:none;visibility:visible;transition:transform .2s}
@@ -97,7 +108,8 @@ ul.plan{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:14px}
 .ltext{font-size:17px;margin:14px 2px}
 .dots{display:flex;justify-content:center;gap:6px;margin:6px 0}
 .dots i{width:8px;height:8px;border-radius:50%;background:#3a372f}.dots i.on{background:var(--acc)}
-.acctchip{padding:6px 12px;font-size:14px;border-radius:999px}
+.acctchip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;font-size:14px;border-radius:999px;background:transparent;border:1.5px solid #5a5548;min-height:38px}
+.acctchip .ico{flex:none}
 .acctrow{padding:6px 0;border-top:1px solid rgba(128,128,128,.25);margin-top:6px;align-items:center}
 .acctdel{padding:6px 10px;margin-left:6px}
 #acctPanel input{min-width:0;font-size:16px;padding:9px 10px;border-radius:10px;border:1px solid rgba(128,128,128,.5);background:transparent;color:inherit}
@@ -111,19 +123,33 @@ ul.plan{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:14px}
   <div class="row" style="align-items:center"><h1 class="sp" style="margin:0">go1d</h1><button id="acctBtn" class="acctchip"></button></div>
   <div class="card hide" id="acctPanel"></div>
   <p class="sub">A small offline Go (weiqi) trainer for 9x9 boards. Lessons, puzzles and a bot for each of 4 stages, from 20 kyu to 1 dan.</p>
-  <div class="card">
-    <div class="row"><div><div class="mute">Continue where you left off</div><div class="big" id="contTitle"></div></div><div class="sp"></div><div id="streak" class="big"></div></div>
-    <div class="row" style="margin-top:12px"><button class="pri sp" id="contBtn">Continue</button></div>
+  <div class="sect">
+    <div class="stitle">Play</div>
+    <div class="card hide" id="resumeCard"><div class="row"><div class="sp"><div class="mute">Game in progress</div><div class="big" id="resumeTitle"></div></div><button class="pri sm" id="resumeBtn">Resume</button></div></div>
+    <div class="row cont"><div class="big sp">Play with bots</div><button class="pri sm" id="playBtn">Play</button></div>
   </div>
-  <div class="card hide" id="resumeCard"><div class="mute">Game in progress</div><div class="big" id="resumeTitle"></div><div class="row" style="margin-top:12px"><button class="pri sp" id="resumeBtn">Resume game</button></div></div>
-  <div id="stages"></div>
+  <div class="sect">
+    <div class="stitle">Continue</div>
+    <div class="row cont"><div class="big sp" id="contTitle"></div><button class="pri sm" id="contBtn">Continue</button></div>
+    <div id="streak" class="hide"></div>
+  </div>
+  <div class="sect">
+    <div class="stitle">Stages</div>
+    <div id="stages"></div>
+  </div>
   <p class="mute" id="syncNote" style="text-align:center;margin-top:14px">Progress is saved on this device only.</p>
+</div>
+
+<!-- BOTS -->
+<div id="bots" class="hide">
+  <div class="top"><button id="botsBack">&lsaquo; Home</button><div class="t">Play with bots</div><div style="width:64px"></div></div>
+  <div id="botsBody"></div>
 </div>
 
 <!-- STAGE -->
 <div id="stage" class="hide">
   <div class="top"><button id="stBack">‹ Home</button><div class="t" id="stTitle"></div><div style="width:64px"></div></div>
-  <div class="tabs" id="tabs"><button data-t="lessons">Lessons</button><button data-t="puzzles">Puzzles</button><button data-t="play">Play</button></div>
+  <div class="tabs" id="tabs"><button data-t="lessons">Lessons</button><button data-t="puzzles">Puzzles</button></div>
   <div id="tabBody"></div>
 </div>
 
@@ -538,7 +564,7 @@ function persist(){ try { localStorage.setItem(KEY, JSON.stringify(save)); } cat
 function dayStr(d){ d = d || new Date(); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); }
 function yesterdayStr(){ var d = new Date(); d.setDate(d.getDate() - 1); return dayStr(d); }
 function coord(i){ var x = i % N; return String.fromCharCode(65 + x + (x >= 8 ? 1 : 0)) + (N - ((i / N) | 0)); }
-function show(id){ ['home','stage','lesson','play','game','choice'].forEach(function(v){ $(v).classList.toggle('hide', v !== id); }); document.body.classList.toggle('ingame', id === 'game'); if (id !== 'game') { var gd = $('guide'); if (gd) gd.classList.remove('open'); } window.scrollTo(0, 0); }
+function show(id){ ['home','bots','stage','lesson','play','game','choice'].forEach(function(v){ $(v).classList.toggle('hide', v !== id); }); document.body.classList.toggle('ingame', id === 'game'); if (id !== 'game') { var gd = $('guide'); if (gd) gd.classList.remove('open'); } window.scrollTo(0, 0); }
 
 /* ---------- Stages ---------- */
 var STAGES = [
@@ -585,8 +611,7 @@ function renderHome(){
     var ps = stagePuzzles(s.id), ls = stageLessons(s.id);
     var pd = ps.filter(function(p){return save.solved[p.id];}).length, ld = ls.filter(function(l){return save.lessons[l.id];}).length;
     var tot = ps.length + ls.length, done = pd + ld, pct = tot ? Math.round(100 * done / tot) : 0;
-    h += '<button class="stage' + (tot ? '' : ' soon') + '" data-s="' + s.id + '"><div class="k">Stage ' + s.id + ' · ' + s.rank + '</div><div class="big">' + s.name + '</div>' +
-      '<div class="mute">' + (tot ? (ls.length + ' lessons · ' + ps.length + ' puzzles') : 'Planned') + '</div>' +
+    h += '<button class="stage' + (tot ? '' : ' soon') + '" data-s="' + s.id + '"><div class="top2"><span class="k">Stage ' + s.id + ' · ' + s.rank + '</span><span class="mute" style="font-size:13px">' + (tot ? (ls.length + ' lessons · ' + ps.length + ' puzzles') : 'Planned') + '</span></div><div class="nm">' + s.name + '</div>' +
       '<div class="bar"><i style="width:' + pct + '%"></i></div></button>';
   });
   $('stages').innerHTML = h;
@@ -632,7 +657,6 @@ function renderTab(){
   $('tabBody').innerHTML = h;
   Array.prototype.forEach.call($('tabBody').querySelectorAll('.lesson'), function(b){ b.onclick = function(){ openLesson(b.getAttribute('data-l')); }; });
   Array.prototype.forEach.call($('tabBody').querySelectorAll('.chip'), function(b){ b.onclick = function(){ openPuzzle(+b.getAttribute('data-id'), 'stage'); }; });
-  bindPlayTab();
   var mb = $('missBtn'); if (mb) mb.onclick = function(){ openPuzzle(save.missed[0], 'stage', true); };
 }
 function planned(s){ var h = '<div class="card"><div class="big">Planned for this stage</div><ul class="plan">'; s.plan.forEach(function(t){ h += '<li>' + t + '</li>'; }); return h + '</ul></div>'; }
@@ -788,7 +812,6 @@ function quickWhite(s){
 }
 function tryMove(i){
   if (S.b[i]) { setMsg('', '', 'That point is taken.'); return; }
-  if (solver.cells.indexOf(i) < 0) { setMsg('', 'Too far away', 'Play near the marked stones.'); return; }
   var s2 = E.play(S, i, B);
   if (!s2) { setMsg('bad', 'Illegal move', 'That move is not allowed (suicide or ko).'); return; }
   busy = true; S = s2; lastMove = i; render();
@@ -868,18 +891,20 @@ $('resumeBtn').onclick = function(){ openGame(); };
 function playTab(){
   var h = '';
   if (game) {
-    var g2 = replay(game), done = game.done;
-    h += '<div class="card"><div class="mute">' + (done ? 'Last game' : 'Game in progress') + '</div><div class="big">Stage ' + botStage(game.level) + ' bot · ' + lastCount() + ' moves' + (done ? ' · finished' : '') + '</div><div class="row" style="margin-top:12px"><button class="pri sp" id="resumeBtn2">' + (done ? 'View game' : 'Resume game') + '</button></div></div>';
+    var done = game.done;
+    h += '<div class="card"><div class="mute">' + (done ? 'Last game' : 'Game in progress') + '</div><div class="big">Stage ' + botStage(game.level) + ' bot &middot; ' + lastCount() + ' moves' + (done ? ' &middot; finished' : '') + '</div><div class="row" style="margin-top:12px"><button class="pri sp" id="resumeBtn2">' + (done ? 'View game' : 'Resume game') + '</button></div></div>';
   }
-  var B2 = STAGE_BOT[curStage] || STAGE_BOT[2];
-  h += '<div class="card"><div class="big">Play the Stage ' + curStage + ' bot</div><p class="mute">9×9. You play Black and move first. White gets 7 points komi. Keep playing until every dead stone is captured, then pass.</p>';
-  h += '<button class="lesson" data-lv="' + B2.level + '" style="margin-top:8px"><span class="ck">▶</span><span><b>' + B2.name + '</b><br><span class="mute">' + B2.note + '</span></span></button>';
-  return h + '</div>';
+  h += '<p class="mute" style="margin:4px 2px 12px">9&times;9. You play Black and move first. White gets 7 points komi. Keep playing until every dead stone is captured, then pass.</p>';
+  for (var k = 1; k <= 4; k++) { var B2 = STAGE_BOT[k]; h += '<button class="lesson botbtn" data-lv="' + B2.level + '"><span class="ck">&#9654;</span><span><b>Stage ' + k + ' &middot; ' + B2.name + '</b><br><span class="mute">' + B2.note + '</span></span></button>'; }
+  return h;
 }
+function openBots(){ newConfirm = 0; $('botsBody').innerHTML = playTab(); bindPlayTab(); show('bots'); }
+$('playBtn').onclick = openBots;
+$('botsBack').onclick = function(){ renderHome(); show('home'); };
 var newConfirm = 0;
 function bindPlayTab(){
   var r2 = $('resumeBtn2'); if (r2) r2.onclick = function(){ openGame(); };
-  Array.prototype.forEach.call($('tabBody').querySelectorAll('[data-lv]'), function(b){ b.onclick = function(){
+  Array.prototype.forEach.call($('botsBody').querySelectorAll('[data-lv]'), function(b){ b.onclick = function(){
     var lv = +b.getAttribute('data-lv');
     if (game && !game.done && lastCount() > 0 && newConfirm !== lv) { newConfirm = lv; b.querySelector('.mute').textContent = 'Tap again to replace your current game'; return; }
     newConfirm = 0; game = {level:lv, moves:[], done:false, resigned:false}; saveGame(); openGame();
@@ -1059,7 +1084,7 @@ function renderGuide(){
 }
 $('gGuideBtn').onclick = function(){ $('guide').classList.add('open'); };
 $('guideClose').onclick = function(){ $('guide').classList.remove('open'); };
-$('gBack').onclick = function(){ gBusy = false; if (document.getElementById('stage') && curStage) { renderHome(); } openStage(curStage || 1, 'play'); };
+$('gBack').onclick = function(){ gBusy = false; renderHome(); openBots(); };
 
 /* ---------- Choice puzzles (pick the move) ---------- */
 var chCur = null, chBack = 'home', chReview = false, chSolved = false, chWrong = false;
@@ -1167,13 +1192,14 @@ function sbDelete(name){ try { fetch(SB_URL + '/rest/v1/progress?name=eq.' + enc
   document.addEventListener('visibilitychange', function(){ if (!document.hidden && syncDoc) syncNow(); });
 })();
 
+var USER_ICON = '<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>';
 function renderAcct(){
-  var b = $('acctBtn'); if (b) b.textContent = '\uD83D\uDC64 ' + acct + ' \u25BE';
+  var b = $('acctBtn'); if (b) b.innerHTML = USER_ICON + '<span>' + esc(acct) + '</span><svg class="ico" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
   var p = $('acctPanel'); if (!p) return;
   var h = '<div class="mute">Accounts on this device (name only, no password)</div>';
   accts.forEach(function(n, i){
     var on = n === acct;
-    h += '<div class="row acctrow"><div class="sp big">' + esc(n) + (on ? ' <span class="mute">\u00B7 current</span>' : '') + '</div>' + (on ? '' : '<button data-sw="' + i + '">Switch</button>') + (accts.length > 1 ? '<button data-del="' + i + '" class="acctdel" aria-label="Delete ' + esc(n) + '">\u2715</button>' : '') + '</div>';
+    h += '<div class="row acctrow"><div class="sp big">' + esc(n) + (on ? ' <span class="mute">\u00B7 current</span>' : '') + '</div>' + (on ? '' : '<button data-sw="' + i + '">Switch</button>') + '<button data-del="' + i + '" class="acctdel" aria-label="Delete ' + esc(n) + '">\u2715</button>' + '</div>';
   });
   h += '<div class="row" style="margin-top:10px"><input id="acctNew" maxlength="20" placeholder="New account name" autocomplete="off" class="sp"><button class="pri" id="acctAdd">Add</button></div><div class="mute" id="acctMsg" style="margin-top:6px"></div>';
   p.innerHTML = h;
@@ -1193,12 +1219,13 @@ function addAcct(){
 }
 var delArm = '';
 function delAcct(n){
-  if (accts.length < 2) return;
-  if (delArm !== n) { delArm = n; acctMsg('Tap \u2715 again to delete "' + n + '" and its progress.'); return; }
+  if (delArm !== n) { delArm = n; acctMsg(accts.length < 2 ? 'Tap \u2715 again to erase "' + n + '" and start a new empty "leo".' : 'Tap \u2715 again to delete "' + n + '" and its progress.'); return; }
   var suf = acctSuffix(n);
   try { localStorage.removeItem('go9p.v1' + suf); localStorage.removeItem('go9p.game' + suf); localStorage.removeItem('go9p.guide' + suf); } catch (e) {}
   sbDelete(n.toLowerCase());
+  try { localStorage.setItem('go1d.seeded', '1'); } catch (e) {}
   accts = accts.filter(function(x){ return x !== n; });
+  if (!accts.length) { accts = ['leo']; acct = 'leo'; saveAccts(); location.reload(); return; }
   if (n === acct) { acct = accts.filter(function(x){ return x.toLowerCase() === 'leo'; })[0] || accts[0]; saveAccts(); location.reload(); return; }
   saveAccts(); delArm = ''; renderAcct();
 }

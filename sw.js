@@ -1,5 +1,5 @@
 // Offline cache for go1d. Bump VERSION when you upload a new index.html.
-var VERSION = 'go1d-v13';
+var VERSION = 'go1d-v14';
 var FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
