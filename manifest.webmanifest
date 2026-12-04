@@ -1,6 +1,6 @@
 {
- "name": "Go Path to 1 Dan",
- "short_name": "Go 1 Dan",
+ "name": "go1d",
+ "short_name": "go1d",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
