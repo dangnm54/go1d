@@ -22,6 +22,7 @@ body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 h1{font-size:22px;margin:6px 0 2px}
 h2{font-size:18px;margin:0}
 .sub{color:var(--mute);font-size:14px;margin:0 0 14px}
+#home>p.sub{margin-top:14px}
 .card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px}
 .row{display:flex;align-items:center;gap:10px}
 .sp{flex:1}
@@ -67,16 +68,38 @@ button.sm{min-height:42px;min-width:116px;padding:8px 16px;text-align:center;whi
 .stage .nm{font-size:18px;font-weight:650;line-height:1.25;margin-top:1px}
 .stage .bar{height:6px;margin-top:7px}
 .botbtn{margin-bottom:10px}
+.card.resume{border:1.5px solid var(--ok);background:#1f2a20}
+.rlab{color:var(--ok);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.rtitle{color:#cfe8c8;font-size:14px;font-weight:500;margin-top:2px}
+button.ok{background:var(--ok);color:#0f2a12;font-weight:650}
+#botSel{-webkit-appearance:none;appearance:none;display:block;margin:0;min-height:30px;max-width:100%;font-size:14px;padding:4px 20px 4px 0;border:0;border-radius:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23a79f90' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 4px center;color:var(--mute)}
+#botSel option{background:#2a2824;color:var(--ink)}
+.sect>.card.resume{padding:6px 10px;margin:10px 0 0}
+.card.resume .rlab{font-size:10px}
+.card.resume .rtitle{font-size:12px;margin-top:1px}
+#resumeBtn{min-height:34px;min-width:88px;padding:4px 14px;font-size:14px}
 .gcols{display:block}
 #guide{position:fixed;top:0;right:0;bottom:0;width:min(90vw,360px);background:#201e1b;box-shadow:-10px 0 28px #000a;transform:translateX(105%);visibility:hidden;transition:transform .2s,visibility 0s .2s;overflow:auto;padding:calc(12px + env(safe-area-inset-top)) 12px 28px;z-index:20}
 #guide.open{transform:none;visibility:visible;transition:transform .2s}
 .ghead{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:8px}
+.gview{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.gview button{min-height:42px;border-radius:10px;background:#3a372f;font-weight:650}
+.gview button.on{background:var(--acc);color:#2a2000}
+.gi .ghr{display:flex;align-items:center}
+.gi .ghr .gh{flex:1;min-width:0}
+.gi .pin{flex:none;width:44px;height:44px;min-height:44px;padding:0;background:none;border-radius:0;color:var(--mute);display:flex;align-items:center;justify-content:center}
+.gi .pin.on{color:var(--acc)}
+.gi .pin.on svg{fill:var(--acc)}
+.gi .gns{flex-basis:100%;display:grid;gap:6px}
+.gi .gn{font-size:12px;line-height:1.35;color:#d8d2c4;border:1.5px solid var(--gc);border-radius:9px;padding:6px 8px}
+.gi .gn.bad{--gc:var(--bad)}.gi .gn.good{--gc:var(--ok)}
+.gi p+p{margin-top:3px}
 .gst{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
 .gst label{display:flex;align-items:center;gap:8px;background:#3a372f;border-radius:10px;padding:9px 10px;font-size:14px;min-height:44px}
 .gst input{width:20px;height:20px;accent-color:var(--acc);flex:none}
 .gst label.on{box-shadow:inset 0 0 0 2px var(--acc)}
 .gbox{border:2px solid var(--gc);border-radius:16px;padding:8px;margin:12px 0 0}
-.gbox.do{--gc:var(--ok)}.gbox.avoid{--gc:var(--bad)}.gbox.think{--gc:var(--acc)}
+.gbox.start{--gc:#6aa5e0}.gbox.do{--gc:var(--ok)}.gbox.avoid{--gc:var(--bad)}.gbox.think{--gc:var(--acc)}
 .gsec{font-weight:700;margin:2px 4px 8px;font-size:15px;color:var(--gc)}
 .gi{background:var(--card);border-radius:12px;margin-bottom:6px;overflow:hidden}
 .gi:last-child{margin-bottom:0}
@@ -125,13 +148,8 @@ ul.plan{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:14px}
   <p class="sub">A small offline Go (weiqi) trainer for 9x9 boards. Lessons, puzzles and a bot for each of 4 stages, from 20 kyu to 1 dan.</p>
   <div class="sect">
     <div class="stitle">Play</div>
-    <div class="card hide" id="resumeCard"><div class="row"><div class="sp"><div class="mute">Game in progress</div><div class="big" id="resumeTitle"></div></div><button class="pri sm" id="resumeBtn">Resume</button></div></div>
-    <div class="row cont"><div class="big sp">Play with bots</div><button class="pri sm" id="playBtn">Play</button></div>
-  </div>
-  <div class="sect">
-    <div class="stitle">Continue</div>
-    <div class="row cont"><div class="big sp" id="contTitle"></div><button class="pri sm" id="contBtn">Continue</button></div>
-    <div id="streak" class="hide"></div>
+    <div class="row cont"><div class="sp"><div class="big">Play with bots</div><select id="botSel" aria-label="Bot level"></select></div><button class="pri sm" id="playBtn">Play</button></div>
+    <div class="card resume hide" id="resumeCard"><div class="row"><div class="sp"><div class="rlab">Game in progress</div><div class="rtitle" id="resumeTitle"></div></div><button class="ok sm" id="resumeBtn">Resume</button></div></div>
   </div>
   <div class="sect">
     <div class="stitle">Stages</div>
@@ -175,6 +193,7 @@ ul.plan{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:14px}
   </div>
   <aside id="guide" aria-label="Shape and thinking guide">
     <div class="ghead"><b>Shapes and thinking</b><button id="guideClose">Close</button></div>
+    <div class="gview" id="gView"></div>
     <div class="gst" id="gStages"></div>
     <div id="gList"></div>
   </aside>
@@ -600,12 +619,7 @@ function followingPuzzle(id, back, review){
 }
 function nextLabel(np, back){ return np ? 'Next: puzzle ' + np.id + ' ›' : (back === 'stage' ? 'Back to puzzles' : 'Done · home'); }
 function renderHome(){
-  var np = nextPuzzle(), today = dayStr();
-  if (np) { $('contTitle').textContent = 'Puzzle #' + np.id + ' · ' + np.sec; $('contBtn').textContent = 'Continue'; $('contBtn').disabled = false; }
-  else { $('contTitle').textContent = 'All puzzles solved'; $('contBtn').textContent = 'Review a lesson'; $('contBtn').disabled = false; }
-  var streakVal = (save.lastDaily === today || save.lastDaily === yesterdayStr()) ? save.streak : 0;
-  $('streak').textContent = streakVal ? ('🔥 ' + streakVal) : '';
-  refreshResume();
+    refreshResume();
   var h = '';
   STAGES.forEach(function(s){
     var ps = stagePuzzles(s.id), ls = stageLessons(s.id);
@@ -617,7 +631,6 @@ function renderHome(){
   $('stages').innerHTML = h;
   Array.prototype.forEach.call($('stages').querySelectorAll('.stage'), function(b){ b.onclick = function(){ openStage(+b.getAttribute('data-s')); }; });
 }
-$('contBtn').onclick = function(){ var np = nextPuzzle(); if (np) openPuzzle(np.id, 'home'); else openStage(1, 'lessons'); };
 
 /* ---------- Stage page ---------- */
 var curStage = 1, curTab = 'lessons';
@@ -885,7 +898,7 @@ function gameOver(){ return game.resigned || (gs.passes >= 2) || game.moves.leng
 function lastCount(){ return game ? game.moves.length : 0; }
 function refreshResume(){
   var c = $('resumeCard'); if (!c) return;
-  if (game && !game.done) { c.classList.remove('hide'); $('resumeTitle').textContent = 'Stage ' + botStage(game.level) + ' bot · move ' + lastCount(); } else c.classList.add('hide');
+  if (game && !game.done) { c.classList.remove('hide'); $('resumeTitle').textContent = STAGE_BOT[botStage(game.level)].name + ' \u00B7 move ' + lastCount(); } else c.classList.add('hide');
 }
 $('resumeBtn').onclick = function(){ openGame(); };
 function playTab(){
@@ -899,7 +912,24 @@ function playTab(){
   return h;
 }
 function openBots(){ newConfirm = 0; $('botsBody').innerHTML = playTab(); bindPlayTab(); show('bots'); }
-$('playBtn').onclick = openBots;
+var BOT_KEY = 'go1d.bot' + SUF, botPick = 3;
+try { var bp = +localStorage.getItem(BOT_KEY); if ([1, 3, 4, 5].indexOf(bp) >= 0) botPick = bp; } catch (e) {}
+(function(){
+  var sel = $('botSel'), h = '';
+  for (var k = 1; k <= 4; k++) h += '<option value="' + STAGE_BOT[k].level + '">Stage ' + k + ' \u00B7 ' + STAGE_BOT[k].name + '</option>';
+  sel.innerHTML = h; sel.value = String(botPick);
+  sel.onchange = function(){ botPick = +sel.value; try { localStorage.setItem(BOT_KEY, String(botPick)); } catch (e) {} };
+})();
+var playArm = 0, playArmT = null;
+$('playBtn').onclick = function(){
+  var b = $('playBtn');
+  if (game && !game.done && lastCount() > 0 && !playArm) {
+    playArm = 1; b.textContent = 'Replace?'; clearTimeout(playArmT);
+    playArmT = setTimeout(function(){ playArm = 0; b.textContent = 'Play'; }, 3500); return;
+  }
+  playArm = 0; clearTimeout(playArmT); b.textContent = 'Play';
+  game = {level:botPick, moves:[], done:false, resigned:false}; saveGame(); openGame();
+};
 $('botsBack').onclick = function(){ renderHome(); show('home'); };
 var newConfirm = 0;
 function bindPlayTab(){
@@ -999,47 +1029,86 @@ var CORNER_ZOOM = {w:5, h:5, edges:'LT', stones:[], dots:[], letters:[{x:2,y:2,t
 var GUIDE = [
  {st:1, cat:'do', name:'Extend out of atari', ref:['l4-extend',1], text:'One liberty left? Extend to join a friend and gain liberties. Count them first.'},
  {st:1, cat:'do', name:'Double atari', ref:['l5-double',1], text:'One move that puts two enemy groups in atari. They save one, you capture the other.'},
- {st:1, cat:'do', name:'Two separate eyes', d:TWO_EYES, text:'A group with two real eyes (red circles) cannot be captured. Make them for yourself, stop them for the enemy.'},
- {st:1, cat:'avoid', name:'Filling your own eye', text:'Never play inside your own eye. With only one eye left, the group dies.'},
  {st:1, cat:'think', name:'Count liberties', text:'Before every move: how many liberties does my weakest group have, and the enemy\'s weakest? Check for atari on both sides.'},
- {st:1, cat:'think', name:'Stop their two eyes', text:'To kill, play the vital point in the middle of their eye space so it cannot split into two eyes.'},
+ {st:1, cat:'think', name:'Two eyes', d:TWO_EYES, text:'A group with two real eyes (red circles) cannot be captured. Make two eyes for yourself and stop the enemy from making them.', notes:[{k:'bad', t:'Never fill your own eye. With one eye left, the group dies.'}, {k:'good', t:'To kill, play the vital point in the middle of their eye space so it cannot split into two eyes.'}]},
  {st:2, cat:'do', name:'Bamboo joint', ref:['l9-bamboo',0], text:'A connection that cannot be cut. Join stones without wasting moves.'},
  {st:2, cat:'do', name:'Tiger\'s mouth', ref:['l10-tiger',0], text:'Three stones in a V. Strong, and the inside is a dead end for the enemy.'},
  {st:2, cat:'do', name:'One-point jump', ref:['l12-jump',0], text:'A fast way to move out or across. The gap is a weakness, so jump when the area around it is yours.'},
  {st:2, cat:'avoid', name:'Empty triangle', ref:['l11-triangle',0], text:'Three stones in an L waste liberties (7). A straight or diagonal shape keeps 8, so it does the job better.', extra:[{label:'Straight · 8', d:TRI_STRAIGHT}, {label:'Diagonal · 8', d:TRI_DIAG}]},
  {st:2, cat:'avoid', name:'Self-atari', ref:['l13-selfatari',1], text:'A move that leaves your own group with one liberty. Count liberties after the move. If it is 1, find another move.'},
- {st:2, cat:'think', name:'Corner points', d:CORNER_ZOOM, text:'Start in the corners. a = 3-3 is safe but small, c = 4-4 reaches toward the center, b = 3-4 is in between. If unsure, choose 4-4.'},
- {st:2, cat:'think', name:'Corners, sides, center', ref:['l15-order',3], text:'Take the corners first, then the sides, then the center.'},
- {st:3, cat:'do', name:'Attack toward your strength', ref:['l17-direction',1], text:'Attack so the weak stone runs toward your strong stones, not into open space.'},
- {st:3, cat:'do', name:'Reduce from the edge', ref:['l18-reduce',1], text:'Cut down a big enemy area from its edge. You risk little.'},
- {st:3, cat:'avoid', name:'Attacking the wrong way', ref:['l17-direction',2], text:'Attacking from your strong side just pushes the stone out into the open.'},
- {st:3, cat:'avoid', name:'Deep invasion', ref:['l18-reduce',2], text:'A lone stone deep inside a big area usually dies. Invade only if you see two eyes or an escape.'},
+ {st:2, cat:'start', name:'Corner points', d:CORNER_ZOOM, text:'Start in the corners. a = 3-3 is safe but small, c = 4-4 reaches toward the center, b = 3-4 is in between. If unsure, choose 4-4.'},
+ {st:2, cat:'start', name:'Corners, sides, center', ref:['l15-order',3], text:'Take the corners first, then the sides, then the center.'},
+ {st:3, cat:'do', name:'Attack toward your strength', ref:['l17-direction',1], text:'Attack so the weak stone runs toward your strong stones, not into open space.', notes:[{k:'bad', t:'Wrong way: attacking from your strong side just pushes the stone out into the open.'}]},
+ {st:3, cat:'do', name:'Reduce from the edge', ref:['l18-reduce',1], text:'Cut down a big enemy area from its edge. You risk little.', notes:[{k:'bad', t:'Deep invasion: a lone stone deep inside a big area usually dies. Invade only if you see two eyes or an escape.'}]},
  {st:3, cat:'avoid', name:'Unread ladder', ref:['l16-ladder',4], text:'A runner\'s stone on the path breaks the ladder. Read to the end before you start.'},
  {st:3, cat:'think', name:'Chase or race?', text:'Before a chase or a capturing race, count liberties for both sides and read to the end. Who runs out first?'},
  {st:3, cat:'think', name:'Ko', ref:['l25-ko',1], text:'You cannot retake at once. Is the ko worth more than your threats elsewhere?'},
- {st:4, cat:'do', name:'Push the open boundary', ref:['l20-boundary',1], text:'Each push on an open boundary is worth about a 2-point swing. Take it before the opponent does.'},
- {st:4, cat:'avoid', name:'Dame too early', text:'Filling a neutral point while a boundary is still open wastes a bigger move.'},
- {st:4, cat:'think', name:'Biggest move first', text:'Order: save or kill a group, then big areas, then boundaries, then dame. Ask what is biggest for me and for my opponent.'},
- {st:4, cat:'think', name:'Sente first', ref:['l26-sente',1], text:'When two moves are about the same size, play the one the opponent must answer.'},
+ {st:4, cat:'do', name:'Push the open boundary', ref:['l20-boundary',1], text:'Each push on an open boundary is worth about a 2-point swing. Take it before the opponent does.', notes:[{k:'bad', t:'Dame too early: filling a neutral point while a boundary is still open wastes a bigger move.'}]},
+ {st:4, cat:'think', name:'Biggest move first', ref:['l21-priority',0], text:'Ask: what is the biggest thing on the board, for me and for my opponent?\n1. Kill or save a group.\n2. Make a big area safe, or break into a big weak area.\n3. Boundary moves between two areas (2-point swing).\n4. Last, dame and sealing moves.'},
+ {st:4, cat:'think', name:'Sente and gote', ref:['l26-sente',1], text:'Sente: the opponent must answer, so you keep the turn (an atari is the simplest). Gote: the opponent can ignore it, so you lose the turn. When two moves are about the same size, play the sente one.', notes:[{k:'good', t:'Before you answer a threat, check it is real. If it is not sente, you may ignore it.'}, {k:'bad', t:'A quiet move that threatens nothing is gote. Do not play it while a sente move is left.'}]},
  {st:4, cat:'think', name:'Who is ahead?', ref:['l27-estimate',1], text:'Count only safe points, add 7 komi for White. If the lead is bigger than the open area, play safe. If not, fight for the open area.'}
 ];
-var GCAT = [['do', 'Do (good shapes)'], ['avoid', 'Avoid (bad shapes)'], ['think', 'Think (ask before you move)']];
-var guideSel = {1:true, 2:true, 3:false, 4:false}, guideOpen = {};
+var GCAT = [['start', 'Start of the game'], ['do', 'Do (good shapes)'], ['avoid', 'Avoid (bad shapes)'], ['think', 'Think (ask before you move)']];
+var guideSel = {1:true, 2:true, 3:false, 4:false}, guideOpen = {}, guidePins = {}, guidePt = 0, guideView = 'lessons';
 function guideLoad(){
   var def = {}; var bs = game ? botStage(game.level) : 2;
   for (var i = 1; i <= 4; i++) def[i] = i <= bs;
-  try { var r = localStorage.getItem(GUIDE_KEY); if (r) { var o = JSON.parse(r); if (o && o.sel) { for (var k in o.sel) def[k] = !!o.sel[k]; } if (o && o.open) guideOpen = o.open; } } catch (e) {}
+  guidePins = {}; guidePt = 0; guideView = null; guideOpen = {};
+  try { var r = localStorage.getItem(GUIDE_KEY); if (r) { var o = JSON.parse(r); if (o && o.sel) { for (var k in o.sel) def[k] = !!o.sel[k]; } if (o && o.open) guideOpen = o.open; if (o && o.pins) guidePins = o.pins; if (o && o.pt) guidePt = o.pt; if (o && (o.view === 'focus' || o.view === 'lessons')) guideView = o.view; } } catch (e) {}
+  if (!guideView) guideView = Object.keys(guidePins).length ? 'focus' : 'lessons';
   guideSel = def;
 }
-function guideSave(){ try { localStorage.setItem(GUIDE_KEY, JSON.stringify({sel:guideSel, open:guideOpen, t:Date.now()})); } catch (e) {} scheduleSync(); }
+function guideSave(pinsChanged){ if (pinsChanged) guidePt = Date.now(); try { localStorage.setItem(GUIDE_KEY, JSON.stringify({sel:guideSel, open:guideOpen, pins:guidePins, pt:guidePt, view:guideView, t:Date.now()})); } catch (e) {} scheduleSync(); }
+var PIN_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3z"/><path d="M12 14v7"/></svg>';
 function guideDia(g){
   if (g.d) return g.d;
   if (!g.ref) return null;
   var l = LESSONS.filter(function(x){ return x.id === g.ref[0]; })[0];
   return l && l.steps[g.ref[1]] ? l.steps[g.ref[1]].d : null;
 }
+function guideCard(g){
+  var d = document.createElement('div'); d.className = 'gi' + (guideOpen[g.name] ? ' open' : '');
+  var row = document.createElement('div'); row.className = 'ghr';
+  var hd = document.createElement('button'); hd.className = 'gh'; hd.setAttribute('aria-expanded', guideOpen[g.name] ? 'true' : 'false');
+  var nm = document.createElement('b'); nm.textContent = g.name;
+  var t1 = document.createElement('span'); t1.className = 'tg st'; t1.textContent = 'S' + g.st;
+  var chv = document.createElement('span'); chv.className = 'ch'; chv.textContent = '▼';
+  hd.appendChild(nm); hd.appendChild(t1); hd.appendChild(chv); row.appendChild(hd);
+  var pb = document.createElement('button'); var on = !!guidePins[g.name];
+  pb.className = 'pin' + (on ? ' on' : ''); pb.innerHTML = PIN_SVG; pb.setAttribute('aria-pressed', on ? 'true' : 'false'); pb.setAttribute('aria-label', (on ? 'Unpin ' : 'Pin ') + g.name);
+  pb.onclick = function(){ if (guidePins[g.name]) delete guidePins[g.name]; else guidePins[g.name] = 1; guideSave(true); renderGuide(); };
+  row.appendChild(pb); d.appendChild(row);
+  hd.onclick = function(){ var o = !d.classList.contains('open'); d.classList.toggle('open', o); hd.setAttribute('aria-expanded', o ? 'true' : 'false'); guideOpen[g.name] = o; guideSave(); };
+  var body = document.createElement('div'); body.className = 'gb';
+  var dia = guideDia(g);
+  if (dia) { var sv = document.createElementNS(svgNS, 'svg'); sv.setAttribute('role', 'img'); sv.setAttribute('aria-label', g.name + ' diagram'); drawDiagram(sv, dia); body.appendChild(sv); }
+  var tx = document.createElement('div'); tx.className = 'gt';
+  g.text.split('\n').forEach(function(ln){ var p = document.createElement('p'); p.textContent = ln; tx.appendChild(p); });
+  body.appendChild(tx);
+  if (g.extra) {
+    var gx = document.createElement('div'); gx.className = 'gx';
+    g.extra.forEach(function(x){
+      var w = document.createElement('div'); w.className = 'gxi';
+      var sv2 = document.createElementNS(svgNS, 'svg'); sv2.setAttribute('role', 'img'); sv2.setAttribute('aria-label', x.label); drawDiagram(sv2, x.d); w.appendChild(sv2);
+      var cp = document.createElement('div'); cp.textContent = x.label; w.appendChild(cp); gx.appendChild(w);
+    });
+    body.appendChild(gx);
+  }
+  if (g.notes) {
+    var ns = document.createElement('div'); ns.className = 'gns';
+    g.notes.forEach(function(n){ var e = document.createElement('div'); e.className = 'gn ' + n.k; e.textContent = n.t; ns.appendChild(e); });
+    body.appendChild(ns);
+  }
+  d.appendChild(body); return d;
+}
 function renderGuide(){
-  var st = $('gStages'); st.innerHTML = '';
+  var nPins = GUIDE.filter(function(g){ return guidePins[g.name]; }).length;
+  var vw = $('gView'); vw.innerHTML = '';
+  [['focus', 'Focus' + (nPins ? ' (' + nPins + ')' : '')], ['lessons', 'Lessons']].forEach(function(v){
+    var b = document.createElement('button'); b.textContent = v[1]; b.className = guideView === v[0] ? 'on' : '';
+    b.onclick = function(){ guideView = v[0]; guideSave(); renderGuide(); }; vw.appendChild(b);
+  });
+  var st = $('gStages'); st.innerHTML = ''; st.classList.toggle('hide', guideView !== 'lessons');
   GST.forEach(function(s){
     var lb = document.createElement('label'); lb.className = guideSel[s.n] ? 'on' : '';
     var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!guideSel[s.n];
@@ -1048,43 +1117,19 @@ function renderGuide(){
     lb.appendChild(cb); lb.appendChild(sp); st.appendChild(lb);
   });
   var list = $('gList'); list.innerHTML = '';
-  var any = false;
+  var any = false, focus = guideView === 'focus';
   GCAT.forEach(function(c){
-    var items = GUIDE.filter(function(g){ return g.cat === c[0] && guideSel[g.st]; });
+    var items = GUIDE.filter(function(g){ return g.cat === c[0] && (focus ? guidePins[g.name] : guideSel[g.st]); });
     if (!items.length) return; any = true;
     var box = document.createElement('div'); box.className = 'gbox ' + c[0]; list.appendChild(box);
     var h = document.createElement('div'); h.className = 'gsec'; h.textContent = c[1]; box.appendChild(h);
-    items.forEach(function(g){
-      var d = document.createElement('div'); d.className = 'gi' + (guideOpen[g.name] ? ' open' : '');
-      var hd = document.createElement('button'); hd.className = 'gh'; hd.setAttribute('aria-expanded', guideOpen[g.name] ? 'true' : 'false');
-      var nm = document.createElement('b'); nm.textContent = g.name;
-      var t1 = document.createElement('span'); t1.className = 'tg st'; t1.textContent = 'S' + g.st;
-      var chv = document.createElement('span'); chv.className = 'ch'; chv.textContent = '▼';
-      hd.appendChild(nm); hd.appendChild(t1); hd.appendChild(chv); d.appendChild(hd);
-      hd.onclick = function(){ var o = !d.classList.contains('open'); d.classList.toggle('open', o); hd.setAttribute('aria-expanded', o ? 'true' : 'false'); guideOpen[g.name] = o; guideSave(); };
-      var body = document.createElement('div'); body.className = 'gb';
-      var dia = guideDia(g);
-      if (dia) { var sv = document.createElementNS(svgNS, 'svg'); sv.setAttribute('role', 'img'); sv.setAttribute('aria-label', g.name + ' diagram'); drawDiagram(sv, dia); body.appendChild(sv); }
-      var tx = document.createElement('div'); tx.className = 'gt';
-      var p = document.createElement('p'); p.textContent = g.text; tx.appendChild(p);
-      body.appendChild(tx);
-      if (g.extra) {
-        var gx = document.createElement('div'); gx.className = 'gx';
-        g.extra.forEach(function(x){
-          var w = document.createElement('div'); w.className = 'gxi';
-          var sv2 = document.createElementNS(svgNS, 'svg'); sv2.setAttribute('role', 'img'); sv2.setAttribute('aria-label', x.label); drawDiagram(sv2, x.d); w.appendChild(sv2);
-          var cp = document.createElement('div'); cp.textContent = x.label; w.appendChild(cp); gx.appendChild(w);
-        });
-        body.appendChild(gx);
-      }
-      d.appendChild(body); box.appendChild(d);
-    });
+    items.forEach(function(g){ box.appendChild(guideCard(g)); });
   });
-  if (!any) { var e = document.createElement('p'); e.className = 'mute'; e.textContent = 'Tick at least one stage to see its shapes and tips.'; list.appendChild(e); }
+  if (!any) { var e = document.createElement('p'); e.className = 'mute'; e.style.margin = '12px 4px'; e.textContent = focus ? 'Nothing pinned yet. Open Lessons and tap the pin on a card to keep it here.' : 'Tick at least one stage to see its shapes and tips.'; list.appendChild(e); }
 }
 $('gGuideBtn').onclick = function(){ $('guide').classList.add('open'); };
 $('guideClose').onclick = function(){ $('guide').classList.remove('open'); };
-$('gBack').onclick = function(){ gBusy = false; renderHome(); openBots(); };
+$('gBack').onclick = function(){ gBusy = false; renderHome(); show('home'); };
 
 /* ---------- Choice puzzles (pick the move) ---------- */
 var chCur = null, chBack = 'home', chReview = false, chSolved = false, chWrong = false;
@@ -1140,8 +1185,13 @@ function mergeRemote(rem){
   var n0 = save.missed.length; save.missed = save.missed.filter(function(x){ return !save.solved[x]; }); if (save.missed.length !== n0) ch = true;
   if (dnum(r.lastDaily) > dnum(save.lastDaily)) { save.lastDaily = r.lastDaily; save.streak = r.streak || 0; ch = true; }
   if ((r.best || 0) > (save.best || 0)) { save.best = r.best; ch = true; }
-  var lg = readGuide();
-  if (rem.guide && rem.guide.t && (!lg || !lg.t || rem.guide.t > lg.t)) { try { localStorage.setItem(GUIDE_KEY, JSON.stringify(rem.guide)); } catch (e) {} guideLoad(); ch = true; }
+  var lg = readGuide(), rg = rem.guide;
+  if (rg) {
+    var out = lg ? JSON.parse(JSON.stringify(lg)) : {}, gch = false;
+    if (rg.t && (!lg || !lg.t || rg.t > lg.t)) { out.sel = rg.sel; out.open = rg.open; out.view = rg.view; out.t = rg.t; gch = true; }
+    if ((rg.pt || 0) > ((lg && lg.pt) || 0)) { out.pins = rg.pins || {}; out.pt = rg.pt; gch = true; }
+    if (gch) { try { localStorage.setItem(GUIDE_KEY, JSON.stringify(out)); } catch (e) {} guideLoad(); ch = true; }
+  }
   return ch;
 }
 function showSync(){
