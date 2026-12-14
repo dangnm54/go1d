@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#1b1a17">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>go1d</title>
-<meta name="description" content="A small offline Go (weiqi) trainer for 9x9 boards. Lessons, puzzles and a bot for each of 4 stages, from 20 kyu to 1 dan.">
+<meta name="description" content="A small offline Go (weiqi) trainer for 9x9 and 13x13 boards. Lessons, puzzles and a bot for each of 4 stages, from 20 kyu to 1 dan.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -62,7 +62,7 @@ button:disabled{opacity:.4}
 .stitle{color:var(--acc);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin:0 0 8px 2px}
 button.wide{display:block;width:100%;min-height:46px;padding:10px 14px;text-align:center;font-weight:650;font-size:17px;border-radius:12px}
 button.sm{min-height:42px;min-width:116px;padding:8px 16px;text-align:center;white-space:nowrap}
-.cont{gap:12px}.cont .big{font-size:17px;line-height:1.25}
+.cont{gap:12px}.selrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.coach{margin:0 0 10px;font-size:14px;line-height:1.45}.coach b{display:block;margin-bottom:2px}.coach .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.coach .chip{border:1px solid #5a554a;border-radius:999px;padding:4px 11px;min-height:0;min-width:0;font-size:12px;background:transparent;color:var(--mute);cursor:pointer;white-space:nowrap}.coach .why{margin:3px 0}.cont .big{font-size:17px;line-height:1.25}
 .stage{padding:10px 12px;margin-bottom:8px}
 .stage .top2{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .stage .nm{font-size:18px;font-weight:650;line-height:1.25;margin-top:1px}
@@ -72,8 +72,8 @@ button.sm{min-height:42px;min-width:116px;padding:8px 16px;text-align:center;whi
 .rlab{color:var(--ok);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
 .rtitle{color:#cfe8c8;font-size:14px;font-weight:500;margin-top:2px}
 button.ok{background:var(--ok);color:#0f2a12;font-weight:650}
-#botSel{-webkit-appearance:none;appearance:none;display:block;margin:0;min-height:30px;max-width:100%;font-size:14px;padding:4px 20px 4px 0;border:0;border-radius:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23a79f90' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 4px center;color:var(--mute)}
-#botSel option{background:#2a2824;color:var(--ink)}
+#botSel,#sizeSel{-webkit-appearance:none;appearance:none;display:block;margin:0;min-height:30px;max-width:100%;font-size:14px;padding:4px 20px 4px 0;border:0;border-radius:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23a79f90' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 4px center;color:var(--mute)}
+#botSel option,#sizeSel option{background:#2a2824;color:var(--ink)}
 .sect>.card.resume{padding:6px 10px;margin:10px 0 0}
 .card.resume .rlab{font-size:10px}
 .card.resume .rtitle{font-size:12px;margin-top:1px}
@@ -145,10 +145,10 @@ ul.plan{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:14px}
 <div id="home">
   <div class="row" style="align-items:center"><h1 class="sp" style="margin:0">go1d</h1><button id="acctBtn" class="acctchip"></button></div>
   <div class="card hide" id="acctPanel"></div>
-  <p class="sub">A small offline Go (weiqi) trainer for 9x9 boards. Lessons, puzzles and a bot for each of 4 stages, from 20 kyu to 1 dan.</p>
+  <p class="sub">A small offline Go (weiqi) trainer for 9x9 and 13x13 boards. Lessons, puzzles and a bot for each of 4 stages, from 20 kyu to 1 dan.</p>
   <div class="sect">
     <div class="stitle">Play</div>
-    <div class="row cont"><div class="sp"><div class="big">Play with bots</div><select id="botSel" aria-label="Bot level"></select></div><button class="pri sm" id="playBtn">Play</button></div>
+    <div class="row cont"><div class="sp"><div class="big">Play with bots</div><div class="selrow"><select id="botSel" aria-label="Bot level"></select><select id="sizeSel" aria-label="Board size"></select></div></div><button class="pri sm" id="playBtn">Play</button></div>
     <div class="card resume hide" id="resumeCard"><div class="row"><div class="sp"><div class="rlab">Game in progress</div><div class="rtitle" id="resumeTitle"></div></div><button class="ok sm" id="resumeBtn">Resume</button></div></div>
   </div>
   <div class="sect">
@@ -188,8 +188,10 @@ ul.plan{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:14px}
   <div class="gcols"><div class="gleft">
   <svg id="gboard" viewBox="0 0 388 388" style="width:100%;display:block;border-radius:12px;background:#d9a85b;touch-action:manipulation" role="img" aria-label="Go board"></svg>
   <div class="msg" id="gmsg"></div>
+  <div class="msg coach hide" id="gcoach"></div>
   <div class="btns"><button id="gPass">Pass</button><button id="gUndo">Undo</button></div>
   <div class="btns" style="margin-top:8px"><button id="gRestart">Restart</button><button id="gResign">Resign</button></div>
+  <div class="btns" style="margin-top:8px"><button id="gCoach">Coach: what next?</button><button id="gCoachAuto">Auto coach: off</button></div>
   </div>
   <aside id="guide" aria-label="Shape and thinking guide">
     <div class="ghead"><b>Shapes and thinking</b><button id="guideClose">Close</button></div>
@@ -239,6 +241,7 @@ ul.plan{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:14px}
     return r;
   }
   var NB = []; for (var i = 0; i < N * N; i++) NB.push(nbrs(i));
+  function setN(n) { N = n; NB = []; for (var q = 0; q < N * N; q++) NB.push(nbrs(q)); api.N = n; }
 
   function parse(rows) {
     var b = new Int8Array(N * N);
@@ -373,7 +376,7 @@ ul.plan{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:14px}
     };
   }
 
-  var api = { N: N, EMPTY: EMPTY, B: B, W: W, idx: idx, parse: parse, group: group, play: play, makeSolver: makeSolver };
+  var api = { setN: setN, N: N, EMPTY: EMPTY, B: B, W: W, idx: idx, parse: parse, group: group, play: play, makeSolver: makeSolver };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.GoEngine = api;
 })(typeof window !== 'undefined' ? window : this);
 
@@ -407,6 +410,11 @@ ul.plan{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:14px}
     return { black: black, white: white, komi: komi, diff: black - white - komi };
   }
   var STAR = { 20: 1, 24: 1, 56: 1, 60: 1, 40: 1 }; // C7,G7,C3,G3,E5
+  function setN(n) {
+    N = n; STAR = {};
+    var p = n === 13 ? [[3,3],[9,3],[3,9],[9,9],[6,6]] : [[2,2],[6,2],[2,6],[6,6],[4,4]];
+    p.forEach(function (q) { STAR[q[1] * n + q[0]] = 1; });
+  }
   function pick(s, color, level, last, moveCount, oppPassed, komi) {
     var b = s.b, opp = color === B ? W : B, cands = [];
     if (oppPassed) { var sc = score(b, komi || 0); var myLead = color === W ? -sc.diff : sc.diff; if (myLead > 0 && level >= 2) return -1; }
@@ -438,19 +446,25 @@ ul.plan{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:14px}
     if (level >= 2 && cands[0].base < -4 && moveCount > 16) return -1;
     return cands[0].i;
   }
-  var api = { pick: pick, score: score, isEye: isEye };
+  var api = { setN: setN, pick: pick, score: score, isEye: isEye };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.GoBot = api;
 })(typeof window !== 'undefined' ? window : this);
 
-// Monte-Carlo tree search bot for 9x9 Go (levels 4-5). UMD: window.GoMC / module.exports
+// Monte-Carlo tree search bot for 9x9 and 13x13 Go (levels 3-5 and the coach). UMD: window.GoMC / module.exports
 (function (root) {
   var N = 9, NN = 81, EMPTY = 0, B = 1, W = 2;
-  var NB = [], DG = [];
-  (function () { for (var i = 0; i < NN; i++) { var x = i % N, y = (i / N) | 0, a = [], d = [];
-    if (x > 0) a.push(i - 1); if (x < N - 1) a.push(i + 1); if (y > 0) a.push(i - N); if (y < N - 1) a.push(i + N);
-    if (x > 0 && y > 0) d.push(i - N - 1); if (x < N - 1 && y > 0) d.push(i - N + 1); if (x > 0 && y < N - 1) d.push(i + N - 1); if (x < N - 1 && y < N - 1) d.push(i + N + 1);
-    NB.push(a); DG.push(d); } })();
-  var mark = new Int32Array(NN), lmark = new Int32Array(NN), stamp = 1, grp = new Int16Array(NN), gl = 0, KO = -1;
+  var NB = [], DG = [], EDGE = [], mark, lmark, grp, tmp, stamp = 1, gl = 0, KO = -1;
+  function setN(n) {
+    N = n; NN = n * n; NB = []; DG = []; EDGE = [];
+    for (var i = 0; i < NN; i++) {
+      var x = i % N, y = (i / N) | 0, a = [], d = [];
+      if (x > 0) a.push(i - 1); if (x < N - 1) a.push(i + 1); if (y > 0) a.push(i - N); if (y < N - 1) a.push(i + N);
+      if (x > 0 && y > 0) d.push(i - N - 1); if (x < N - 1 && y > 0) d.push(i - N + 1); if (x > 0 && y < N - 1) d.push(i + N - 1); if (x < N - 1 && y < N - 1) d.push(i + N + 1);
+      NB.push(a); DG.push(d); EDGE.push(Math.min(x, y, N - 1 - x, N - 1 - y));
+    }
+    mark = new Int32Array(NN); lmark = new Int32Array(NN); grp = new Int16Array(NN); tmp = new Int8Array(NN); stamp = 1;
+  }
+  setN(9);
   function group(b, i) { // fills grp[0..gl), returns liberties
     var c = b[i], libs = 0; stamp++; gl = 0; grp[gl++] = i; mark[i] = stamp;
     for (var k = 0; k < gl; k++) { var o = NB[grp[k]]; for (var j = 0; j < o.length; j++) { var n = o[j], v = b[n];
@@ -484,28 +498,59 @@ ul.plan{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:14px}
     }
     return bl - wh;
   }
-  var tmp = new Int8Array(NN);
-  // random playout; returns area score (black - white) after playout. heavy=true uses atari heuristics
-  function playout(b, ko, color, heavy, maxMoves) {
-    var passes = 0, last = -1, moves = 0;
+  function cheb(a, b) { return Math.max(Math.abs(a % N - b % N), Math.abs(((a / N) | 0) - ((b / N) | 0))); }
+  // does playing i leave my own group with a single liberty (and capture nothing)? board must be a scratch copy
+  function selfAtari(b, i, c, ko) { tmp.set(b); var cp = play(b, i, c, ko); var bad = cp === 0 && group(b, i) === 1; b.set(tmp); return bad; }
+
+  // ---- prior: cheap shape knowledge used to order and limit the moves the tree tries
+  function prior(b, i, c, moveCount, near) {
+    var e = EDGE[i], h = 0, opp = 3 - c;
+    if (e === 0) h -= 3.2; else if (e === 1) h -= moveCount < 24 ? 1.6 : 0.5; else if (e === 2 || e === 3) h += moveCount < 12 ? 1.2 : 0.4;
+    if (moveCount < 6 && (e === 2 || e === 3)) { var x = i % N, y = (i / N) | 0; if (Math.abs(x - (N - 1) / 2) >= 2 && Math.abs(y - (N - 1) / 2) >= 2) h += 0.8; }
+    if (near) { if (near[i]) h += 0.7; else if (moveCount > 8) h -= 1.4; }
+    var o = NB[i];
+    for (var j = 0; j < o.length; j++) { var n = o[j], v = b[n];
+      if (v === opp) { var l = group(b, n); if (l === 1) h += 3.4 + Math.min(gl, 6) * 0.2; else if (l === 2) h += 1.2; }
+      else if (v === c) { var l2 = group(b, n); if (l2 === 1) h += 2.6; else if (l2 === 2) h += 0.4; } }
+    return h;
+  }
+  var nearMask = null;
+  function buildNear(b) { // 1 for every point within 2 of a stone; null when the board is empty
+    var any = false; if (!nearMask || nearMask.length !== NN) nearMask = new Uint8Array(NN); else nearMask.fill(0);
+    for (var k = 0; k < NN; k++) if (b[k]) { any = true; var x = k % N, y = (k / N) | 0;
+      for (var dy = -2; dy <= 2; dy++) { var yy = y + dy; if (yy < 0 || yy >= N) continue; for (var dx = -2; dx <= 2; dx++) { var xx = x + dx; if (xx >= 0 && xx < N) nearMask[yy * N + xx] = 1; } } }
+    return any ? nearMask : null;
+  }
+
+  // random playout; returns area score (black - white) after playout. heavy=true uses atari + local-response heuristics
+  function playout(b, ko, color, heavy, maxMoves, lastMove) {
+    var passes = 0, last = lastMove == null ? -1 : lastMove, moves = 0;
     while (passes < 2 && moves < maxMoves) {
       var mv = -1, opp = 3 - color;
-      if (heavy && last >= 0) { // respond to atari around the last move
+      if (heavy && last >= 0) {
         var o = NB[last];
         for (var j = 0; j < o.length && mv < 0; j++) { var n = o[j];
           if (b[n] === color && group(b, n) === 1) { // my group in atari: extend
-            for (var k = 0; k < gl; k++) { var q = grp[k], oq = NB[q]; for (var t = 0; t < oq.length; t++) if (b[oq[t]] === EMPTY) { mv = oq[t]; break; } if (mv >= 0) break; }
+            for (var k = 0; k < gl && mv < 0; k++) { var q = grp[k], oq = NB[q]; for (var t = 0; t < oq.length; t++) if (b[oq[t]] === EMPTY) { mv = oq[t]; break; } }
           } else if (b[n] === opp && group(b, n) === 1) { // opponent group in atari: capture
             for (var k2 = 0; k2 < gl && mv < 0; k2++) { var q2 = grp[k2], oq2 = NB[q2]; for (var t2 = 0; t2 < oq2.length; t2++) if (b[oq2[t2]] === EMPTY) { mv = oq2[t2]; break; } }
           } }
         if (mv >= 0) { tmp.set(b); var cp = play(b, mv, color, ko); if (cp < 0) { mv = -1; } else { if (cp === 0 && group(b, mv) === 1 && Math.random() < 0.9) { b.set(tmp); mv = -1; } } }
         if (mv >= 0) { ko = KO; last = mv; color = opp; moves++; passes = 0; continue; }
+        if (Math.random() < 0.3) { // local reply next to the last move
+          var cand = NB[last].concat(DG[last]), st = (Math.random() * cand.length) | 0;
+          for (var u = 0; u < cand.length; u++) { var ci = cand[(st + u) % cand.length]; if (b[ci] !== EMPTY || ci === ko || isEye(b, ci, color)) continue;
+            tmp.set(b); var cl = play(b, ci, color, ko); if (cl < 0) continue;
+            if (cl === 0 && group(b, ci) === 1) { b.set(tmp); continue; }
+            mv = ci; break; }
+          if (mv >= 0) { ko = KO; last = mv; color = opp; moves++; passes = 0; continue; }
+        }
       }
       var start = (Math.random() * NN) | 0, found = false;
       for (var s = 0; s < NN && !found; s++) { var i = (start + s) % NN; if (b[i] !== EMPTY || i === ko) continue; if (isEye(b, i, color)) continue;
         if (heavy) tmp.set(b);
         var c2 = play(b, i, color, ko); if (c2 < 0) continue;
-        if (heavy && c2 === 0 && group(b, i) === 1 && gl >= 1 && Math.random() < 0.9) { b.set(tmp); continue; } // avoid self-atari
+        if (heavy && c2 === 0 && group(b, i) === 1 && Math.random() < 0.9) { b.set(tmp); continue; } // avoid self-atari
         mv = i; found = true; }
       if (found) { ko = KO; last = mv; passes = 0; } else { ko = -1; last = -1; passes++; }
       color = opp; moves++;
@@ -513,45 +558,56 @@ ul.plan{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:14px}
     return areaScore(b);
   }
   function Node(move, color, parent) { this.move = move; this.color = color; this.parent = parent; this.kids = []; this.untried = null; this.w = 0; this.n = 0; }
-  // color = player to move at root. returns move index or -1 for pass.
+
+  var LEVELS = { 3: {iters: 900, ms: 800, heavy: false, widen: 1.0}, 4: {iters: 4000, ms: 2600, heavy: true, widen: 1.3}, 5: {iters: 12000, ms: 5500, heavy: true, widen: 1.5} };
+  // color = player to move at root. returns move index or -1 for pass. Details of the search go to pick.last
   function pick(s, color, level, last, moveCount, oppPassed, komi, opts) {
-    opts = opts || {}; var heavy = level >= 5, iters = opts.iters || (level >= 5 ? 5000 : 2500), ms = opts.ms || (level >= 5 ? 3500 : 1800);
+    opts = opts || {};
+    var L = LEVELS[level >= 5 ? 5 : level >= 4 ? 4 : 3], sc = NN > 81 ? 1.1 : 1;
+    var heavy = opts.heavy != null ? opts.heavy : L.heavy, iters = opts.iters || L.iters, ms = opts.ms || Math.round(L.ms * sc), widen = opts.widen || L.widen;
     var root0 = s.b; komi = komi == null ? 7 : komi;
     if (oppPassed) { var sc0 = areaScore(root0) - komi, lead = color === B ? sc0 : -sc0; if (lead > 0) return -1; }
-    var root = new Node(-1, 3 - color, null), t0 = Date.now(), b = new Int8Array(NN), it = 0;
-    function legalList(bb, c, ko) { var a = []; for (var i = 0; i < NN; i++) if (bb[i] === EMPTY && i !== ko && !isEye(bb, i, c)) a.push(i); return a; }
+    var root = new Node(-1, 3 - color, null), t0 = Date.now(), b = new Int8Array(NN), it = 0, maxMoves = NN * 2;
+    function legalList(bb, c, ko, mc) {
+      var a = [], near = buildNear(bb);
+      for (var i = 0; i < NN; i++) if (bb[i] === EMPTY && i !== ko && !isEye(bb, i, c)) a.push({i: i, h: prior(bb, i, c, mc, near) + Math.random() * 0.35});
+      a.sort(function (p, q) { return p.h - q.h; }); // best at the end, popped first
+      return a.map(function (p) { return p.i; });
+    }
     var rootKo = s.ko;
-    while (it < iters && (it & 31 || Date.now() - t0 < ms)) {
-      it++; b.set(root0); var ko = rootKo, node = root, c = color, passed = 0;
-      // selection
+    while (it < iters && (it & 15 || Date.now() - t0 < ms)) {
+      it++; b.set(root0); var ko = rootKo, node = root, c = color, depth = 0;
+      // selection (progressive widening: only the best-ranked moves are tried at first)
       while (true) {
-        if (!node.untried) node.untried = legalList(b, c, ko);
-        if (node.untried.length) break;
+        if (!node.untried) node.untried = legalList(b, c, ko, moveCount + depth);
+        var cap = 3 + Math.floor(Math.sqrt(node.n) * widen);
+        if (node.untried.length && node.kids.length < cap) break;
         if (!node.kids.length) break;
         var best = null, bv = -1, lg = Math.log(node.n + 1);
-        for (var k = 0; k < node.kids.length; k++) { var ch = node.kids[k], v = ch.w / (ch.n + 1e-9) + 0.55 * Math.sqrt(lg / (ch.n + 1e-9)); if (v > bv) { bv = v; best = ch; } }
+        for (var k = 0; k < node.kids.length; k++) { var ch = node.kids[k], v = ch.w / (ch.n + 1e-9) + 0.5 * Math.sqrt(lg / (ch.n + 1e-9)); if (v > bv) { bv = v; best = ch; } }
         var r = play(b, best.move, c, ko); if (r < 0) { node.kids.splice(node.kids.indexOf(best), 1); continue; }
-        ko = KO; node = best; c = 3 - c;
+        ko = KO; node = best; c = 3 - c; depth++;
       }
       // expansion
-      var expanded = false;
-      while (node.untried && node.untried.length) {
-        var ri = (Math.random() * node.untried.length) | 0, mv = node.untried[ri]; node.untried[ri] = node.untried[node.untried.length - 1]; node.untried.pop();
+      while (node.untried && node.untried.length && node.kids.length < 3 + Math.floor(Math.sqrt(node.n) * widen)) {
+        var mv = node.untried.pop();
+        if (heavy && selfAtari(b, mv, c, ko) && Math.random() < 0.9) continue;
         var r2 = play(b, mv, c, ko); if (r2 < 0) continue;
-        ko = KO; var kid = new Node(mv, c, node); node.kids.push(kid); node = kid; c = 3 - c; expanded = true; break;
+        ko = KO; var kid = new Node(mv, c, node); node.kids.push(kid); node = kid; c = 3 - c; break;
       }
-      var res = playout(b, ko, c, heavy, 160) - komi; // black perspective (black - white - komi)
+      var res = playout(b, ko, c, heavy, maxMoves, node.move) - komi; // black perspective (black - white - komi)
       // backprop: node.color = player who just moved into node
       while (node) { var win = node.color === B ? (res > 0 ? 1 : 0) : (res < 0 ? 1 : 0); node.n++; node.w += win; node = node.parent; }
     }
-    var bestKid = null, bn = -1; for (var q = 0; q < root.kids.length; q++) if (root.kids[q].n > bn) { bn = root.kids[q].n; bestKid = root.kids[q]; }
-    if (!bestKid) return -1;
-    var wr = bestKid.w / bestKid.n;
-    pick.last = { iters: it, winrate: wr };
-    if (wr < 0.04 && moveCount > 30) return -1;
+    var kids = root.kids.slice().sort(function (p, q) { return q.n - p.n; });
+    var top = kids.slice(0, 4).map(function (k) { return {move: k.move, n: k.n, wr: k.n ? k.w / k.n : 0}; });
+    pick.last = { iters: it, winrate: top.length ? top[0].wr : 0.5, top: top };
+    if (!kids.length) return -1;
+    var bestKid = kids[0];
+    if (bestKid.w / bestKid.n < 0.04 && moveCount > (NN > 81 ? 45 : 30)) return -1;
     return bestKid.move;
   }
-  var api = { pick: pick, areaScore: areaScore, play: play, isEye: isEye };
+  var api = { setN: setN, pick: pick, areaScore: areaScore, play: play, isEye: isEye, LEVELS: LEVELS };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.GoMC = api;
 })(typeof window !== 'undefined' ? window : this);
 
@@ -562,7 +618,7 @@ var LESSONS = [{"stage":1,"id":"l1-liberties","title":"Liberties","blurb":"What 
 </script>
 <script>
 (function(){
-var E = window.GoEngine, N = 9, B = 1, W = 2;
+var E = window.GoEngine, N = 9, B = 1, W = 2, R = 18;
 var $ = function(id){return document.getElementById(id);};
 /* ---------- Accounts (name only, no password; per device) ---------- */
 var ACCTS_KEY = 'go1d.accts', ACT_KEY = 'go1d.acct';
@@ -583,7 +639,7 @@ function persist(){ try { localStorage.setItem(KEY, JSON.stringify(save)); } cat
 function dayStr(d){ d = d || new Date(); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); }
 function yesterdayStr(){ var d = new Date(); d.setDate(d.getDate() - 1); return dayStr(d); }
 function coord(i){ var x = i % N; return String.fromCharCode(65 + x + (x >= 8 ? 1 : 0)) + (N - ((i / N) | 0)); }
-function show(id){ ['home','bots','stage','lesson','play','game','choice'].forEach(function(v){ $(v).classList.toggle('hide', v !== id); }); document.body.classList.toggle('ingame', id === 'game'); if (id !== 'game') { var gd = $('guide'); if (gd) gd.classList.remove('open'); } window.scrollTo(0, 0); }
+function show(id){ if (id !== 'game' && N !== 9) setSize(9); ['home','bots','stage','lesson','play','game','choice'].forEach(function(v){ $(v).classList.toggle('hide', v !== id); }); document.body.classList.toggle('ingame', id === 'game'); if (id !== 'game') { var gd = $('guide'); if (gd) gd.classList.remove('open'); } window.scrollTo(0, 0); }
 
 /* ---------- Stages ---------- */
 var STAGES = [
@@ -731,6 +787,7 @@ $('lsPractice').onclick = function(){
 
 /* ---------- Puzzle board ---------- */
 var CELL = 40, M = 34, VB = 388;
+function setSize(n){ n = n === 13 ? 13 : 9; N = n; E.setN(n); GoBot.setN(n); GoMC.setN(n); CELL = (VB - 2 * M) / (n - 1); R = CELL * 0.45; }
 function px(i){ return M + i * CELL; }
 function drawBoard(svgId, pre){
   pre = pre || ''; var svg = $(svgId || 'board'); svg.innerHTML = '';
@@ -738,7 +795,7 @@ function drawBoard(svgId, pre){
   var gb = el('radialGradient', {id:pre + 'gb', cx:'35%', cy:'30%', r:'75%'}, d); el('stop', {offset:'0', 'stop-color':'#666'}, gb); el('stop', {offset:'1', 'stop-color':'#050505'}, gb);
   var gw = el('radialGradient', {id:pre + 'gw', cx:'35%', cy:'30%', r:'75%'}, d); el('stop', {offset:'0', 'stop-color':'#fff'}, gw); el('stop', {offset:'1', 'stop-color':'#cfc8b8'}, gw);
   el('rect', {x:0, y:0, width:VB, height:VB, fill:'#d9a85b'}, svg);
-  var LET = 'ABCDEFGHJ';
+  var LET = 'ABCDEFGHJKLMN';
   for (var q = 0; q < N; q++) {
     var a = {'font-size':11, 'font-weight':600, fill:'#5a4220', 'text-anchor':'middle', 'dominant-baseline':'central'};
     var t1 = el('text', Object.assign({x:px(q), y:9}, a), svg); t1.textContent = LET[q];
@@ -750,18 +807,18 @@ function drawBoard(svgId, pre){
     el('line', {x1:px(0), y1:px(i), x2:px(N-1), y2:px(i), stroke:'#5a4220', 'stroke-width': (i === 0 || i === N-1) ? 2 : 1}, svg);
     el('line', {x1:px(i), y1:px(0), x2:px(i), y2:px(N-1), stroke:'#5a4220', 'stroke-width': (i === 0 || i === N-1) ? 2 : 1}, svg);
   }
-  [[2,2],[6,2],[2,6],[6,6],[4,4]].forEach(function(p){ el('circle', {cx:px(p[0]), cy:px(p[1]), r:3.5, fill:'#5a4220'}, svg); });
+  (N === 13 ? [[3,3],[9,3],[3,9],[9,9],[6,6]] : [[2,2],[6,2],[2,6],[6,6],[4,4]]).forEach(function(p){ el('circle', {cx:px(p[0]), cy:px(p[1]), r:3.5, fill:'#5a4220'}, svg); });
   el('g', {id:pre + 'stones'}, svg); el('g', {id:pre + 'ghosts'}, svg); el('g', {id:pre + 'marks'}, svg);
 }
 var cur = null, S = null, solver = null, dLeft = 0, busy = false, locked = false, lastMove = -1, hinted = 0, usedHelp = false, wrongTry = false, isReview = false, finished = false, failedLine = false, pBack = 'home';
 var prevB = null;
 function render(){
   var gh = $('ghosts');
-  if (prevB) for (var k = 0; k < 81; k++) if (prevB[k] && !S.b[k]) { var gc = el('circle', {cx:px(k % N), cy:px((k / N) | 0), r:18, fill:prevB[k] === B ? 'url(#gb)' : 'url(#gw)', stroke:prevB[k] === B ? '#000' : '#8c8570', 'stroke-width':1, 'class':'ghost'}, gh); (function(n){ setTimeout(function(){ if (n.parentNode) n.parentNode.removeChild(n); }, 900); })(gc); }
+  if (prevB) for (var k = 0; k < N * N; k++) if (prevB[k] && !S.b[k]) { var gc = el('circle', {cx:px(k % N), cy:px((k / N) | 0), r:R, fill:prevB[k] === B ? 'url(#gb)' : 'url(#gw)', stroke:prevB[k] === B ? '#000' : '#8c8570', 'stroke-width':1, 'class':'ghost'}, gh); (function(n){ setTimeout(function(){ if (n.parentNode) n.parentNode.removeChild(n); }, 900); })(gc); }
   prevB = Array.prototype.slice.call(S.b);
   var g = $('stones'); g.innerHTML = '';
-  for (var i = 0; i < 81; i++) { var c = S.b[i]; if (!c) continue;
-    el('circle', {cx:px(i % N), cy:px((i / N) | 0), r:18, fill:c === B ? 'url(#gb)' : 'url(#gw)', stroke:c === B ? '#000' : '#8c8570', 'stroke-width':1}, g); }
+  for (var i = 0; i < N * N; i++) { var c = S.b[i]; if (!c) continue;
+    el('circle', {cx:px(i % N), cy:px((i / N) | 0), r:R, fill:c === B ? 'url(#gb)' : 'url(#gw)', stroke:c === B ? '#000' : '#8c8570', 'stroke-width':1}, g); }
   var m = $('marks'); m.innerHTML = '';
   if (!finished) solver.targets.forEach(function(t){ if (S.b[t] === W) el('circle', {cx:px(t % N), cy:px((t / N) | 0), r:7, fill:'none', stroke:'#e0392b', 'stroke-width':3}, m); });
   if (lastMove >= 0) { var c2 = S.b[lastMove]; if (c2) el('circle', {cx:px(lastMove % N), cy:px((lastMove / N) | 0), r:5, fill:c2 === B ? '#fff' : '#000'}, m); }
@@ -884,21 +941,22 @@ $('ansBtn').onclick = function(){
 
 /* ---------- Game vs bot ---------- */
 var GKEY = 'go9p.game' + SUF, KOMI = 7, game = null, gs = null, gBusy = false, gPrev = null, gConfirm = '';
-var STAGE_BOT = {1:{level:1, name:'Beginner bot', note:'Makes simple mistakes. A good first opponent.'}, 2:{level:3, name:'Normal bot', note:'Saves stones, avoids self-atari, looks one move ahead.'}, 3:{level:4, name:'Fighting bot', note:'Tries thousands of random games to choose a move. Takes a few seconds.'}, 4:{level:5, name:'Whole-board bot', note:'Thinks longer and responds to ataris. Takes several seconds.'}};
+var STAGE_BOT = {1:{level:1, name:'Beginner bot', note:'Saves stones in atari and avoids silly moves. Still makes mistakes.'}, 2:{level:3, name:'Normal bot', note:'Tries hundreds of random games per move. Takes about a second.'}, 3:{level:4, name:'Fighting bot', note:'Tries thousands of random games to choose a move. Takes a few seconds.'}, 4:{level:5, name:'Whole-board bot', note:'Thinks longer and responds to ataris. Takes several seconds.'}};
 function botStage(lv){ return lv === 1 ? 1 : lv === 3 ? 2 : lv === 4 ? 3 : 4; }
 try { var rg = localStorage.getItem(GKEY); if (rg) game = JSON.parse(rg); } catch (e) {}
 function saveGame(){ try { if (game) localStorage.setItem(GKEY, JSON.stringify(game)); else localStorage.removeItem(GKEY); } catch (e) {} }
 function replay(g){
-  var s = {b:new Int8Array(81), ko:-1}, last = -1, passes = 0;
+  var s = {b:new Int8Array(N * N), ko:-1}, last = -1, passes = 0;
   for (var k = 0; k < g.moves.length; k++) { var m = g.moves[k];
     if (m.i < 0) { s = {b:s.b, ko:-1}; passes++; } else { var s2 = E.play(s, m.i, m.c); if (!s2) break; s = s2; passes = 0; last = m.i; } }
   return {s:s, last:last, passes:passes};
 }
-function gameOver(){ return game.resigned || (gs.passes >= 2) || game.moves.length >= 200; }
+function moveCap(){ return N === 13 ? 360 : 200; }
+function gameOver(){ return game.resigned || (gs.passes >= 2) || game.moves.length >= moveCap(); }
 function lastCount(){ return game ? game.moves.length : 0; }
 function refreshResume(){
   var c = $('resumeCard'); if (!c) return;
-  if (game && !game.done) { c.classList.remove('hide'); $('resumeTitle').textContent = STAGE_BOT[botStage(game.level)].name + ' \u00B7 move ' + lastCount(); } else c.classList.add('hide');
+  if (game && !game.done) { c.classList.remove('hide'); $('resumeTitle').textContent = STAGE_BOT[botStage(game.level)].name + ' \u00B7 ' + (game.size || 9) + '\u00D7' + (game.size || 9) + ' \u00B7 move ' + lastCount(); } else c.classList.add('hide');
 }
 $('resumeBtn').onclick = function(){ openGame(); };
 function playTab(){
@@ -912,13 +970,16 @@ function playTab(){
   return h;
 }
 function openBots(){ newConfirm = 0; $('botsBody').innerHTML = playTab(); bindPlayTab(); show('bots'); }
-var BOT_KEY = 'go1d.bot' + SUF, botPick = 3;
+var BOT_KEY = 'go1d.bot' + SUF, botPick = 3, SIZE_KEY = 'go1d.size' + SUF, sizePick = 9, COACH_KEY = 'go1d.coach' + SUF, coachAuto = false;
+try { if (+localStorage.getItem(SIZE_KEY) === 13) sizePick = 13; coachAuto = localStorage.getItem(COACH_KEY) === '1'; } catch (e) {}
 try { var bp = +localStorage.getItem(BOT_KEY); if ([1, 3, 4, 5].indexOf(bp) >= 0) botPick = bp; } catch (e) {}
 (function(){
   var sel = $('botSel'), h = '';
   for (var k = 1; k <= 4; k++) h += '<option value="' + STAGE_BOT[k].level + '">Stage ' + k + ' \u00B7 ' + STAGE_BOT[k].name + '</option>';
   sel.innerHTML = h; sel.value = String(botPick);
   sel.onchange = function(){ botPick = +sel.value; try { localStorage.setItem(BOT_KEY, String(botPick)); } catch (e) {} };
+  var ss = $('sizeSel'); ss.innerHTML = '<option value="9">9\u00D79</option><option value="13">13\u00D713</option>'; ss.value = String(sizePick);
+  ss.onchange = function(){ sizePick = +ss.value; try { localStorage.setItem(SIZE_KEY, String(sizePick)); } catch (e) {} };
 })();
 var playArm = 0, playArmT = null;
 $('playBtn').onclick = function(){
@@ -928,7 +989,7 @@ $('playBtn').onclick = function(){
     playArmT = setTimeout(function(){ playArm = 0; b.textContent = 'Play'; }, 3500); return;
   }
   playArm = 0; clearTimeout(playArmT); b.textContent = 'Play';
-  game = {level:botPick, moves:[], done:false, resigned:false}; saveGame(); openGame();
+  game = {level:botPick, size:sizePick, moves:[], done:false, resigned:false}; saveGame(); openGame();
 };
 $('botsBack').onclick = function(){ renderHome(); show('home'); };
 var newConfirm = 0;
@@ -937,24 +998,25 @@ function bindPlayTab(){
   Array.prototype.forEach.call($('botsBody').querySelectorAll('[data-lv]'), function(b){ b.onclick = function(){
     var lv = +b.getAttribute('data-lv');
     if (game && !game.done && lastCount() > 0 && newConfirm !== lv) { newConfirm = lv; b.querySelector('.mute').textContent = 'Tap again to replace your current game'; return; }
-    newConfirm = 0; game = {level:lv, moves:[], done:false, resigned:false}; saveGame(); openGame();
+    newConfirm = 0; game = {level:lv, size:sizePick, moves:[], done:false, resigned:false}; saveGame(); openGame();
   }; });
 }
 function openGame(){
-  if (!game) return; gs = replay(game); gBusy = false; gPrev = null; gConfirm = '';
-  $('gTitle').textContent = 'Stage ' + botStage(game.level) + ' bot';
+  if (!game) return; setSize(game.size || 9); gs = replay(game); gBusy = false; gPrev = null; gConfirm = ''; coachClear();
+  $('gTitle').textContent = 'Stage ' + botStage(game.level) + ' bot \u00B7 ' + N + '\u00D7' + N;
   drawBoard('gboard', 'g'); gRender(); guideLoad(); renderGuide(); show('game');
   if (!game.done && !gameOver() && game.moves.length % 2 === 1) botTurn();
   else gStatus();
 }
 function gRender(){
   var gh = $('gghosts');
-  if (gPrev) for (var k = 0; k < 81; k++) if (gPrev[k] && !gs.s.b[k]) { var gc = el('circle', {cx:px(k % N), cy:px((k / N) | 0), r:18, fill:gPrev[k] === B ? 'url(#ggb)' : 'url(#ggw)', stroke:gPrev[k] === B ? '#000' : '#8c8570', 'stroke-width':1, 'class':'ghost'}, gh); (function(n){ setTimeout(function(){ if (n.parentNode) n.parentNode.removeChild(n); }, 900); })(gc); }
+  if (gPrev) for (var k = 0; k < N * N; k++) if (gPrev[k] && !gs.s.b[k]) { var gc = el('circle', {cx:px(k % N), cy:px((k / N) | 0), r:R, fill:gPrev[k] === B ? 'url(#ggb)' : 'url(#ggw)', stroke:gPrev[k] === B ? '#000' : '#8c8570', 'stroke-width':1, 'class':'ghost'}, gh); (function(n){ setTimeout(function(){ if (n.parentNode) n.parentNode.removeChild(n); }, 900); })(gc); }
   gPrev = Array.prototype.slice.call(gs.s.b);
   var g = $('gstones'); g.innerHTML = '';
-  for (var i = 0; i < 81; i++) { var c = gs.s.b[i]; if (!c) continue; el('circle', {cx:px(i % N), cy:px((i / N) | 0), r:18, fill:c === B ? 'url(#ggb)' : 'url(#ggw)', stroke:c === B ? '#000' : '#8c8570', 'stroke-width':1}, g); }
+  for (var i = 0; i < N * N; i++) { var c = gs.s.b[i]; if (!c) continue; el('circle', {cx:px(i % N), cy:px((i / N) | 0), r:R, fill:c === B ? 'url(#ggb)' : 'url(#ggw)', stroke:c === B ? '#000' : '#8c8570', 'stroke-width':1}, g); }
   var m = $('gmarks'); m.innerHTML = '';
   if (gs.last >= 0) { var c2 = gs.s.b[gs.last]; if (c2) el('circle', {cx:px(gs.last % N), cy:px((gs.last / N) | 0), r:5, fill:c2 === B ? '#fff' : '#000'}, m); }
+  if (coachMove >= 0 && !gs.s.b[coachMove]) { el('circle', {cx:px(coachMove % N), cy:px((coachMove / N) | 0), r:R * 0.7, fill:'none', stroke:'#2f8f4e', 'stroke-width':3, 'stroke-dasharray':'5 3'}, m); }
 }
 function gStatus(extra){
   var sc = GoBot.score(gs.s.b, KOMI), line = 'Black ' + sc.black + ' · White ' + sc.white + ' + ' + KOMI + ' komi';
@@ -972,20 +1034,26 @@ function gStatus(extra){
 }
 function checkEnd(){
   gs = replay(game);
-  if (game.resigned || gs.passes >= 2 || game.moves.length >= 200) { game.done = true; }
+  if (game.resigned || gs.passes >= 2 || game.moves.length >= moveCap()) { game.done = true; }
   saveGame(); gRender();
   if (game.done) { gStatus(); return true; } return false;
 }
+function botMove(){
+  var lv = game.level, oppPassed = game.moves.length && game.moves[game.moves.length - 1].i < 0, fast = window.__fastMC ? {iters:60, ms:200} : null;
+  if (lv === 1) return GoBot.pick(gs.s, W, 2, gs.last, game.moves.length, oppPassed, KOMI);
+  return GoMC.pick(gs.s, W, lv, gs.last, game.moves.length, oppPassed, KOMI, fast);
+}
 function botTurn(){
-  gBusy = true; gStatus('White is thinking...');
+  gBusy = true; gStatus('White is thinking...'); coachClear();
   setTimeout(function(){
-    var oppPassed = game.moves.length && game.moves[game.moves.length - 1].i < 0;
-    var mv = game.level >= 4 ? GoMC.pick(gs.s, W, game.level, gs.last, game.moves.length, oppPassed, KOMI, window.__fastMC ? {iters:60, ms:200} : null) : GoBot.pick(gs.s, W, game.level, gs.last, game.moves.length, oppPassed, KOMI);
+    if (!game) return; setSize(game.size || 9); gs = replay(game);
+    var mv = botMove();
     var info = 'White passes';
     if (mv >= 0) { game.moves.push({c:W, i:mv}); info = 'White plays ' + coord(mv); } else game.moves.push({c:W, i:-1});
     gBusy = false;
-    if (!checkEnd()) gStatus(info + '. Your move');
-  }, window.__fast ? 0 : (game.level >= 4 ? 60 : 900));
+    var ended = checkEnd(); if (!ended) gStatus(info + '. Your move');
+    if ($('game').classList.contains('hide')) setSize(9); else if (!ended && coachAuto) coachAsk();
+  }, window.__fast ? 0 : (game.level >= 3 ? 60 : 900));
 }
 $('gboard').addEventListener('pointerdown', function(ev){
   if (!game || game.done || gBusy || game.moves.length % 2 === 1) return;
@@ -996,29 +1064,84 @@ $('gboard').addEventListener('pointerdown', function(ev){
   if (gs.s.b[i]) return;
   var s2 = E.play(gs.s, i, B);
   if (!s2) { gStatus('Illegal move (suicide or ko)'); return; }
-  gConfirm = ''; game.moves.push({c:B, i:i});
+  gConfirm = ''; coachClear(); game.moves.push({c:B, i:i});
   if (!checkEnd()) botTurn();
 });
 $('gPass').onclick = function(){
   if (!game || game.done || gBusy || game.moves.length % 2 === 1) return;
-  gConfirm = ''; game.moves.push({c:B, i:-1}); if (!checkEnd()) botTurn();
+  gConfirm = ''; coachClear(); game.moves.push({c:B, i:-1}); if (!checkEnd()) botTurn();
 };
 $('gUndo').onclick = function(){
   if (!game || gBusy || !game.moves.length) return;
   gConfirm = ''; game.resigned = false; game.done = false;
   do { game.moves.pop(); } while (game.moves.length % 2 === 1);
-  saveGame(); gs = replay(game); gPrev = null; gRender(); gStatus();
+  coachClear(); saveGame(); gs = replay(game); gPrev = null; gRender(); gStatus();
 };
 $('gRestart').onclick = function(){
   if (!game || gBusy) return;
   if (gConfirm !== 'restart') { gConfirm = 'restart'; gStatus(); return; }
-  gConfirm = ''; game = {level:game.level, moves:[], done:false, resigned:false}; saveGame(); gs = replay(game); gPrev = null; gRender(); gStatus();
+  gConfirm = ''; game = {level:game.level, size:game.size || 9, moves:[], done:false, resigned:false}; saveGame(); gs = replay(game); gPrev = null; gRender(); gStatus();
 };
 $('gResign').onclick = function(){
   if (!game || game.done || gBusy) return;
   if (gConfirm !== 'resign') { gConfirm = 'resign'; gStatus(); return; }
   gConfirm = ''; game.resigned = true; game.done = true; saveGame(); gStatus();
 };
+
+/* ---------- Live coach (offline, uses the strongest search + shape rules) ---------- */
+var coachMove = -1, coachTok = 0;
+function coachClear(){ coachTok++; coachMove = -1; var c = $('gcoach'); if (c) { c.classList.add('hide'); c.innerHTML = ''; } }
+function nbOf(i){ var x = i % N, y = (i / N) | 0, a = []; if (x > 0) a.push(i - 1); if (x < N - 1) a.push(i + 1); if (y > 0) a.push(i - N); if (y < N - 1) a.push(i + N); return a; }
+function chebD(a, b2){ return Math.max(Math.abs(a % N - b2 % N), Math.abs(((a / N) | 0) - ((b2 / N) | 0))); }
+function coachExplain(st, mv, color, mc){
+  var b = st.b, opp = 3 - color, r = E.play(st, mv, color), nn = N * N, why = [], cards = [], head = 'Think';
+  var x = mv % N, y = (mv / N) | 0, edge = Math.min(x, y, N - 1 - x, N - 1 - y);
+  if (!r) return {why:['A solid move that keeps your stones connected.'], cards:['Biggest move first']};
+  var cnt = function(bb, c){ var k = 0; for (var q = 0; q < nn; q++) if (bb[q] === c) k++; return k; };
+  var capN = cnt(b, opp) - cnt(r.b, opp), nbs = nbOf(mv), saved = 0, atari = 0, weak = 0;
+  nbs.forEach(function(n){
+    if (b[n] === color) { var g0 = E.group(b, n); if (g0.libs === 1) saved = Math.max(saved, g0.stones.length); }
+    if (b[n] === opp && r.b[n] === opp) { var g1 = E.group(r.b, n); if (g1.libs === 1) atari = Math.max(atari, g1.stones.length); }
+  });
+  var mine = E.group(r.b, mv); if (mine.libs <= 2 && capN === 0) weak = 1;
+  var oppNear = 0, ownNear = 0, oppWeak = 0; 
+  for (var q = 0; q < nn; q++) if (r.b[q] && chebD(q, mv) <= 2) { if (r.b[q] === opp) { oppNear++; if (E.group(r.b, q).libs <= 3) oppWeak = 1; } else ownNear++; }
+  var late = mc >= (N === 13 ? 70 : 36);
+  if (capN > 0) { why.push('Think: this captures ' + capN + ' stone' + (capN > 1 ? 's' : '') + ' and removes a threat before it can escape.'); why.push('Do: count the liberties of the other side first, then take the stones that cannot run.'); cards.push('Count liberties'); }
+  else if (saved > 0) { why.push('Think: your stones are in atari, so saving them comes before anything else.'); why.push('Do: extend to gain liberties, and check that the group does not stay in atari.'); cards.push('Extend out of atari', 'Count liberties'); }
+  else if (atari > 0) { why.push('Think: this puts their group in atari and forces a reply, so you keep the initiative.'); why.push('Avoid: chasing blindly. Read the ladder to its end before you push.'); cards.push('Unread ladder', 'Count liberties'); }
+  else if (mc < (N === 13 ? 10 : 6) && edge >= 2 && oppNear === 0) { why.push('Think: the opening is a race for corners first, then sides, then the center.'); why.push('Do: take a corner point while it is still empty.'); cards.push('Corners, sides, center', 'Corner points'); }
+  else if (oppWeak && oppNear >= 1) { why.push('Think: their nearby group is short of liberties. Push it toward your strong side.'); why.push('Do: attack from the side where you are strong, and keep your own stones connected.'); cards.push('Attack toward your strength', 'Chase or race?'); }
+  else if (edge <= 2 && oppNear >= 2 && !late) { why.push('Think: their stones are on the edge with room to grow. Reduce them from the outside.'); why.push('Avoid: crawling on the first line. Stay on the third or fourth line.'); cards.push('Reduce from the edge'); }
+  else if (late) { why.push('Think: the board is mostly settled. Take the biggest boundary point first, and prefer moves they must answer.'); why.push('Do: compare sente and gote moves, and play the one worth most points.'); cards.push('Biggest move first', 'Sente and gote', 'Push the open boundary'); }
+  else if (ownNear >= 2 && oppNear >= 1) { why.push('Think: this builds shape between your stones and theirs and claims the open boundary.'); why.push('Do: push where the boundary is still open.'); cards.push('Push the open boundary', 'Bamboo joint'); }
+  else { why.push('Think: this is the biggest open area. Build where your stones are strongest.'); why.push('Do: choose the move that helps the most groups at once.'); cards.push('Biggest move first'); }
+  if (weak) { why.push('Avoid: watch the liberties of this stone. It has few, so do not let it be chased.'); cards.push('Self-atari'); }
+  return {why:why, cards:cards.filter(function(v, k, a){ return a.indexOf(v) === k; })};
+}
+function coachAsk(){
+  if (!game || game.done || gBusy || game.moves.length % 2 === 1) return;
+  var tok = ++coachTok, c = $('gcoach'); c.classList.remove('hide'); c.innerHTML = '<b>Coach is thinking...</b>';
+  setTimeout(function(){
+    if (tok !== coachTok || !game) return;
+    var st = gs.s, mc = game.moves.length, passedOpp = mc && game.moves[mc - 1].i < 0;
+    var mv = GoMC.pick(st, B, 5, gs.last, mc, passedOpp, KOMI, window.__fastMC ? {iters:60, ms:200} : {iters:6000, ms: N === 13 ? 3500 : 2200});
+    var info = GoMC.pick.last || {winrate:0.5};
+    if (tok !== coachTok) return;
+    var html;
+    if (mv < 0) { html = '<b>Coach: pass</b><div class="why">Think: nothing left is worth more than a point. If every dead stone is already captured, pass.</div>'; coachMove = -1; }
+    else {
+      coachMove = mv; var ex = coachExplain(st, mv, B, mc);
+      html = '<b>Coach: play ' + coord(mv) + ' (about ' + Math.round(info.winrate * 100) + '% to win)</b>' + ex.why.map(function(w){ return '<div class="why">' + w + '</div>'; }).join('') + '<div class="chips">' + ex.cards.map(function(n){ return '<button class="chip" data-card="' + n + '">' + n + '</button>'; }).join('') + '</div>';
+    }
+    c.innerHTML = html; gRender();
+    Array.prototype.forEach.call(c.querySelectorAll('[data-card]'), function(bt){ bt.onclick = function(){ guideOpen[bt.getAttribute('data-card')] = true; guideSave(); var gd = $('guide'); if (gd && !gd.classList.contains('open')) $('gGuideBtn').click(); else renderGuide(); }; });
+  }, window.__fast ? 0 : 50);
+}
+$('gCoach').onclick = function(){ coachAsk(); };
+function coachBtn(){ $('gCoachAuto').textContent = 'Auto coach: ' + (coachAuto ? 'on' : 'off'); }
+coachBtn();
+$('gCoachAuto').onclick = function(){ coachAuto = !coachAuto; try { localStorage.setItem(COACH_KEY, coachAuto ? '1' : '0'); } catch (e) {} coachBtn(); if (coachAuto) coachAsk(); else coachClear(); };
 
 /* ---------- Guide (shape and thinking list) ---------- */
 var GST = [{n:1, t:'Rules'}, {n:2, t:'Shapes'}, {n:3, t:'Attack'}, {n:4, t:'Whole board'}];
