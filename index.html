@@ -158,12 +158,6 @@ ul.plan{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:14px}
   <p class="mute" id="syncNote" style="text-align:center;margin-top:14px">Progress is saved on this device only.</p>
 </div>
 
-<!-- BOTS -->
-<div id="bots" class="hide">
-  <div class="top"><button id="botsBack">&lsaquo; Home</button><div class="t">Play with bots</div><div style="width:64px"></div></div>
-  <div id="botsBody"></div>
-</div>
-
 <!-- STAGE -->
 <div id="stage" class="hide">
   <div class="top"><button id="stBack">‹ Home</button><div class="t" id="stTitle"></div><div style="width:64px"></div></div>
@@ -641,7 +635,7 @@ function persist(){ try { localStorage.setItem(KEY, JSON.stringify(save)); } cat
 function dayStr(d){ d = d || new Date(); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); }
 function yesterdayStr(){ var d = new Date(); d.setDate(d.getDate() - 1); return dayStr(d); }
 function coord(i){ var x = i % N; return String.fromCharCode(65 + x + (x >= 8 ? 1 : 0)) + (N - ((i / N) | 0)); }
-function show(id){ if (id !== 'game' && N !== 9) setSize(9); ['home','bots','stage','lesson','play','game','choice'].forEach(function(v){ $(v).classList.toggle('hide', v !== id); }); document.body.classList.toggle('ingame', id === 'game'); if (id !== 'game') { var gd = $('guide'); if (gd) gd.classList.remove('open'); } window.scrollTo(0, 0); }
+function show(id){ if (id !== 'game' && N !== 9) setSize(9); ['home','stage','lesson','play','game','choice'].forEach(function(v){ $(v).classList.toggle('hide', v !== id); }); document.body.classList.toggle('ingame', id === 'game'); if (id !== 'game') { var gd = $('guide'); if (gd) gd.classList.remove('open'); } window.scrollTo(0, 0); }
 
 /* ---------- Stages ---------- */
 var STAGES = [
@@ -722,8 +716,6 @@ function renderTab(){
         h += '</div>';
       });
     }
-  } else {
-    if (curStage <= 4) h += playTab(); else h += '<div class="card"><div class="big">Play on 9×9</div><p class="mute">Bots for this stage come later.</p></div>' + planned(s);
   }
   $('tabBody').innerHTML = h;
   Array.prototype.forEach.call($('tabBody').querySelectorAll('.lesson'), function(b){ b.onclick = function(){ openLesson(b.getAttribute('data-l')); }; });
@@ -814,13 +806,17 @@ function drawBoard(svgId, pre){
 }
 var cur = null, S = null, solver = null, dLeft = 0, busy = false, locked = false, lastMove = -1, hinted = 0, usedHelp = false, wrongTry = false, isReview = false, finished = false, failedLine = false, pBack = 'home';
 var prevB = null;
+/* Draws all stones of board b into the svg group <pre>stones and fades out captured ones (those in prev but not in b). pre = '' (puzzle) or 'g' (game). */
+function paintStones(pre, b, prev){
+  var gh = $(pre + 'ghosts'), g = $(pre + 'stones');
+  function stone(i, c, extra){ var a = {cx:px(i % N), cy:px((i / N) | 0), r:R, fill:'url(#' + pre + (c === B ? 'gb' : 'gw') + ')', stroke:c === B ? '#000' : '#8c8570', 'stroke-width':1}; for (var k in extra) a[k] = extra[k]; return a; }
+  if (prev) for (var k = 0; k < N * N; k++) if (prev[k] && !b[k]) { var gc = el('circle', stone(k, prev[k], {'class':'ghost'}), gh); (function(n){ setTimeout(function(){ if (n.parentNode) n.parentNode.removeChild(n); }, 900); })(gc); }
+  g.innerHTML = '';
+  for (var i = 0; i < N * N; i++) if (b[i]) el('circle', stone(i, b[i], {}), g);
+}
 function render(){
-  var gh = $('ghosts');
-  if (prevB) for (var k = 0; k < N * N; k++) if (prevB[k] && !S.b[k]) { var gc = el('circle', {cx:px(k % N), cy:px((k / N) | 0), r:R, fill:prevB[k] === B ? 'url(#gb)' : 'url(#gw)', stroke:prevB[k] === B ? '#000' : '#8c8570', 'stroke-width':1, 'class':'ghost'}, gh); (function(n){ setTimeout(function(){ if (n.parentNode) n.parentNode.removeChild(n); }, 900); })(gc); }
+  paintStones('', S.b, prevB);
   prevB = Array.prototype.slice.call(S.b);
-  var g = $('stones'); g.innerHTML = '';
-  for (var i = 0; i < N * N; i++) { var c = S.b[i]; if (!c) continue;
-    el('circle', {cx:px(i % N), cy:px((i / N) | 0), r:R, fill:c === B ? 'url(#gb)' : 'url(#gw)', stroke:c === B ? '#000' : '#8c8570', 'stroke-width':1}, g); }
   var m = $('marks'); m.innerHTML = '';
   if (!finished) solver.targets.forEach(function(t){ if (S.b[t] === W) el('circle', {cx:px(t % N), cy:px((t / N) | 0), r:7, fill:'none', stroke:'#e0392b', 'stroke-width':3}, m); });
   if (lastMove >= 0) { var c2 = S.b[lastMove]; if (c2) el('circle', {cx:px(lastMove % N), cy:px((lastMove / N) | 0), r:5, fill:c2 === B ? '#fff' : '#000'}, m); }
@@ -961,17 +957,6 @@ function refreshResume(){
   if (game && !game.done) { c.classList.remove('hide'); $('resumeTitle').textContent = STAGE_BOT[botStage(game.level)].name + ' \u00B7 ' + (game.size || 9) + '\u00D7' + (game.size || 9) + ' \u00B7 move ' + lastCount(); } else c.classList.add('hide');
 }
 $('resumeBtn').onclick = function(){ openGame(); };
-function playTab(){
-  var h = '';
-  if (game) {
-    var done = game.done;
-    h += '<div class="card"><div class="mute">' + (done ? 'Last game' : 'Game in progress') + '</div><div class="big">Stage ' + botStage(game.level) + ' bot &middot; ' + lastCount() + ' moves' + (done ? ' &middot; finished' : '') + '</div><div class="row" style="margin-top:12px"><button class="pri sp" id="resumeBtn2">' + (done ? 'View game' : 'Resume game') + '</button></div></div>';
-  }
-  h += '<p class="mute" style="margin:4px 2px 12px">9&times;9. You play Black and move first. White gets 7 points komi. Keep playing until every dead stone is captured, then pass.</p>';
-  for (var k = 1; k <= 4; k++) { var B2 = STAGE_BOT[k]; h += '<button class="lesson botbtn" data-lv="' + B2.level + '"><span class="ck">&#9654;</span><span><b>Stage ' + k + ' &middot; ' + B2.name + '</b><br><span class="mute">' + B2.note + '</span></span></button>'; }
-  return h;
-}
-function openBots(){ newConfirm = 0; $('botsBody').innerHTML = playTab(); bindPlayTab(); show('bots'); }
 var BOT_KEY = 'go1d.bot' + SUF, botPick = 3, SIZE_KEY = 'go1d.size' + SUF, sizePick = 9, COACH_KEY = 'go1d.coach' + SUF, coachAuto = false;
 try { if (+localStorage.getItem(SIZE_KEY) === 13) sizePick = 13; coachAuto = localStorage.getItem(COACH_KEY) === '1'; } catch (e) {}
 try { var bp = +localStorage.getItem(BOT_KEY); if ([1, 3, 4, 5].indexOf(bp) >= 0) botPick = bp; } catch (e) {}
@@ -993,16 +978,6 @@ $('playBtn').onclick = function(){
   playArm = 0; clearTimeout(playArmT); b.textContent = 'Play';
   game = {level:botPick, size:sizePick, moves:[], done:false, resigned:false}; saveGame(); openGame();
 };
-$('botsBack').onclick = function(){ renderHome(); show('home'); };
-var newConfirm = 0;
-function bindPlayTab(){
-  var r2 = $('resumeBtn2'); if (r2) r2.onclick = function(){ openGame(); };
-  Array.prototype.forEach.call($('botsBody').querySelectorAll('[data-lv]'), function(b){ b.onclick = function(){
-    var lv = +b.getAttribute('data-lv');
-    if (game && !game.done && lastCount() > 0 && newConfirm !== lv) { newConfirm = lv; b.querySelector('.mute').textContent = 'Tap again to replace your current game'; return; }
-    newConfirm = 0; game = {level:lv, size:sizePick, moves:[], done:false, resigned:false}; saveGame(); openGame();
-  }; });
-}
 function openGame(){
   if (!game) return; setSize(game.size || 9); gs = replay(game); gBusy = false; gPrev = null; gConfirm = ''; coachClear(); reviewClear();
   $('gTitle').textContent = 'Stage ' + botStage(game.level) + ' bot \u00B7 ' + N + '\u00D7' + N;
@@ -1011,11 +986,8 @@ function openGame(){
   else gStatus();
 }
 function gRender(){
-  var gh = $('gghosts');
-  if (gPrev) for (var k = 0; k < N * N; k++) if (gPrev[k] && !gs.s.b[k]) { var gc = el('circle', {cx:px(k % N), cy:px((k / N) | 0), r:R, fill:gPrev[k] === B ? 'url(#ggb)' : 'url(#ggw)', stroke:gPrev[k] === B ? '#000' : '#8c8570', 'stroke-width':1, 'class':'ghost'}, gh); (function(n){ setTimeout(function(){ if (n.parentNode) n.parentNode.removeChild(n); }, 900); })(gc); }
+  paintStones('g', gs.s.b, gPrev);
   gPrev = Array.prototype.slice.call(gs.s.b);
-  var g = $('gstones'); g.innerHTML = '';
-  for (var i = 0; i < N * N; i++) { var c = gs.s.b[i]; if (!c) continue; el('circle', {cx:px(i % N), cy:px((i / N) | 0), r:R, fill:c === B ? 'url(#ggb)' : 'url(#ggw)', stroke:c === B ? '#000' : '#8c8570', 'stroke-width':1}, g); }
   var m = $('gmarks'); m.innerHTML = '';
   if (gs.last >= 0) { var c2 = gs.s.b[gs.last]; if (c2) el('circle', {cx:px(gs.last % N), cy:px((gs.last / N) | 0), r:5, fill:c2 === B ? '#fff' : '#000'}, m); }
   if (coachMove >= 0 && !gs.s.b[coachMove]) { el('circle', {cx:px(coachMove % N), cy:px((coachMove / N) | 0), r:R * 0.7, fill:'none', stroke:'#2f8f4e', 'stroke-width':3, 'stroke-dasharray':'5 3'}, m); }
