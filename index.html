@@ -62,7 +62,7 @@ button:disabled{opacity:.4}
 .stitle{color:var(--acc);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin:0 0 8px 2px}
 button.wide{display:block;width:100%;min-height:46px;padding:10px 14px;text-align:center;font-weight:650;font-size:17px;border-radius:12px}
 button.sm{min-height:42px;min-width:116px;padding:8px 16px;text-align:center;white-space:nowrap}
-.cont{gap:12px}.selrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.coach{margin:0 0 10px;font-size:14px;line-height:1.45}.coach b{display:block;margin-bottom:2px}.coach .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.coach .chip{border:1px solid #5a554a;border-radius:999px;padding:4px 11px;min-height:0;min-width:0;font-size:12px;background:transparent;color:var(--mute);cursor:pointer;white-space:nowrap}.coach .why{margin:3px 0}.cont .big{font-size:17px;line-height:1.25}
+.cont{gap:12px}.selrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.coach{margin:0 0 10px;font-size:14px;line-height:1.45}.coach b{display:block;margin-bottom:2px}.coach .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.coach .chip{width:auto;height:auto;flex:none;line-height:1.3;border:1px solid #5a554a;border-radius:999px;padding:5px 12px;min-height:0;min-width:0;font-size:12px;background:transparent;color:var(--mute);cursor:pointer;white-space:nowrap}.coach .why{margin:3px 0}.cont .big{font-size:17px;line-height:1.25}
 .stage{padding:10px 12px;margin-bottom:8px}
 .stage .top2{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .stage .nm{font-size:18px;font-weight:650;line-height:1.25;margin-top:1px}
@@ -1128,7 +1128,7 @@ function wrPct(x){ return Math.round(x * 100) + '%'; }
 function reviewRun(done){
   var pr = pendingRev; pendingRev = null;
   if (!pr || !game || game.done) { if (done) done(); return; }
-  var tok = ++revTok, box = $('greview'); box.classList.remove('hide'); box.innerHTML = '<b>Reviewing your move...</b>';
+  var tok = ++revTok, box = $('greview'); box.classList.remove('hide'); box.className = 'msg coach'; box.innerHTML = '<b>Reviewing your move...</b>';
   setTimeout(function(){
     if (tok !== revTok || !game) return;
     var best, vBest;
@@ -1148,7 +1148,12 @@ function reviewRun(done){
     else { verdict = 'Big mistake. You gave up about ' + Math.round(loss * 100) + '% win chance'; cls = 'bad'; }
     var html = '<b>Review of ' + coord(pr.mv) + ': ' + verdict + '</b>';
     if (best !== pr.mv && best >= 0 && loss >= 0.06) html += '<div class="why">Better: ' + coord(best) + ' (about ' + wrPct(vBest) + ' to win, yours ' + wrPct(vMine) + ')</div><div class="chips"><button class="chip" id="revWhy">Why?</button></div>';
+    var mine = coachExplain(pr.prev, pr.mv, B, pr.mc).cards, ideal = best >= 0 && best !== pr.mv ? coachExplain(pr.prev, best, B, pr.mc).cards : mine;
+    var applied = mine.filter(function(n){ return ideal.indexOf(n) >= 0 || best === pr.mv || loss < 0.06; }), missed = ideal.filter(function(n){ return mine.indexOf(n) < 0; });
+    function tipRow(label, list){ return list.length ? '<div class="why">' + label + '</div><div class="chips">' + list.map(function(n){ return '<button class="chip" data-card="' + n + '">' + n + '</button>'; }).join('') + '</div>' : ''; }
+    html += tipRow('Tips you applied:', applied) + tipRow('Tips you missed:', missed);
     box.innerHTML = html; box.className = 'msg coach ' + cls;
+    Array.prototype.forEach.call(box.querySelectorAll('[data-card]'), function(bt){ bt.onclick = function(){ guideOpen[bt.getAttribute('data-card')] = true; guideSave(); var gd = $('guide'); if (gd && !gd.classList.contains('open')) $('gGuideBtn').click(); else renderGuide(); }; });
     var wb = $('revWhy');
     if (wb) wb.onclick = function(){ reviewWhy(pr, best, reply, vBest, vMine, tok); };
     if (done) done();
