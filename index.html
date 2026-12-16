@@ -1318,7 +1318,7 @@ function guideJump(name){
   if (!(name in jumpOpened)) jumpOpened[name] = !!guideOpen[name];
   guideView = 'lessons'; guideSel[g.st] = true; guideOpen[name] = true;
   gd.classList.add('open'); renderGuide();
-  var el = $('gList').querySelector('[data-gname="' + name.replace(/"/g, '\\"') + '"]'); if (el) setTimeout(function(){ el.scrollIntoView({block:'start'}); }, 30);
+  var el = $('gList').querySelector('[data-gname="' + name.replace(/"/g, '\\"') + '"]'); if (el) setTimeout(function(){ var gt = gd.querySelector('.gtop'), top = gt ? gt.getBoundingClientRect().bottom : gd.getBoundingClientRect().top; gd.scrollTop += el.getBoundingClientRect().top - top - 8; }, 30);
 }
 function guideRestore(){
   for (var n in jumpOpened) guideOpen[n] = jumpOpened[n];
