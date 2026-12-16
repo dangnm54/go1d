@@ -51,6 +51,7 @@ button:disabled{opacity:.4}
 #dia{max-width:360px;margin:0 auto}
 .msg{min-height:74px;margin:12px 0 10px}
 .msg b{font-size:18px}
+.coach .lb{font-weight:700}.coach b.better{display:inline;color:var(--ok)}.coach .lb.think,.coach .chip.c-think{color:var(--acc)}.coach .lb.do,.coach .chip.c-do,.coach .tiph.ok{color:var(--ok)}.coach .lb.avoid,.coach .chip.c-avoid,.coach .tiph.bad{color:var(--bad)}.coach .chip.c-start{color:#6aa5e0}.coach .chip.c-think{border-color:var(--acc)}.coach .chip.c-do{border-color:var(--ok)}.coach .chip.c-avoid{border-color:var(--bad)}.coach .chip.c-start{border-color:#6aa5e0}.coach .tiph{font-weight:700;margin-top:6px}
 .msg.ok b{color:var(--ok)}.msg.bad b{color:var(--bad)}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
 .btns button{flex:1;min-width:30%}
@@ -79,7 +80,8 @@ button.ok{background:var(--ok);color:#0f2a12;font-weight:650}
 .card.resume .rtitle{font-size:12px;margin-top:1px}
 #resumeBtn{min-height:34px;min-width:88px;padding:4px 14px;font-size:14px}
 .gcols{display:block}
-#guide{position:fixed;top:0;right:0;bottom:0;width:min(90vw,360px);background:#201e1b;box-shadow:-10px 0 28px #000a;transform:translateX(105%);visibility:hidden;transition:transform .2s,visibility 0s .2s;overflow:auto;padding:calc(12px + env(safe-area-inset-top)) 12px 28px;z-index:20}
+#guide{position:fixed;top:0;right:0;bottom:0;width:min(90vw,360px);background:#201e1b;box-shadow:-10px 0 28px #000a;transform:translateX(105%);visibility:hidden;transition:transform .2s,visibility 0s .2s;overflow:auto;padding:0 12px 28px;z-index:20}
+.gtop{position:sticky;top:0;z-index:2;background:#201e1b;padding:calc(12px + env(safe-area-inset-top)) 0 6px;margin:0 -12px;padding-left:12px;padding-right:12px;box-shadow:0 6px 8px -6px #000a}
 #guide.open{transform:none;visibility:visible;transition:transform .2s}
 .ghead{display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:8px}
 .gview{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
@@ -190,9 +192,9 @@ ul.plan{margin:8px 0 0;padding-left:20px;color:var(--mute);font-size:14px}
   <div class="btns" style="margin-top:8px"><button id="gReview">Move review: off</button></div>
   </div>
   <aside id="guide" aria-label="Shape and thinking guide">
-    <div class="ghead"><b>Shapes and thinking</b><button id="guideClose">Close</button></div>
+    <div class="gtop"><div class="ghead"><b>Shapes and thinking</b><button id="guideClose">Close</button></div>
     <div class="gview" id="gView"></div>
-    <div class="gst" id="gStages"></div>
+    <div class="gst" id="gStages"></div></div>
     <div id="gList"></div>
   </aside>
   </div>
@@ -1071,6 +1073,9 @@ function coachClear(){ coachTok++; coachMove = -1; var c = $('gcoach'); if (c) {
 function reviewClear(){ revTok++; pendingRev = null; var r = $('greview'); if (r) { r.classList.add('hide'); r.innerHTML = ''; } }
 function nbOf(i){ var x = i % N, y = (i / N) | 0, a = []; if (x > 0) a.push(i - 1); if (x < N - 1) a.push(i + 1); if (y > 0) a.push(i - N); if (y < N - 1) a.push(i + N); return a; }
 function chebD(a, b2){ return Math.max(Math.abs(a % N - b2 % N), Math.abs(((a / N) | 0) - ((b2 / N) | 0))); }
+function lbl(w){ return w.replace(/^(Think|Do|Avoid):/, function(m, k){ return '<span class="lb ' + k.toLowerCase() + '">' + k + ':</span>'; }); }
+function cardCat(n){ for (var i = 0; i < GUIDE.length; i++) if (GUIDE[i].name === n) return GUIDE[i].cat; return ''; }
+function chipHtml(n){ return '<button class="chip c-' + cardCat(n) + '" data-card="' + n + '">' + n + '</button>'; }
 function coachExplain(st, mv, color, mc){
   var b = st.b, opp = 3 - color, r = E.play(st, mv, color), nn = N * N, why = [], cards = [], head = 'Think';
   var x = mv % N, y = (mv / N) | 0, edge = Math.min(x, y, N - 1 - x, N - 1 - y);
@@ -1108,13 +1113,13 @@ function coachAsk(){
     if (tok !== coachTok) return;
     coachCache = {n:mc, mv:mv, wr:info.winrate};
     var html;
-    if (mv < 0) { html = '<b>Coach: pass</b><div class="why">Think: nothing left is worth more than a point. If every dead stone is already captured, pass.</div>'; coachMove = -1; }
+    if (mv < 0) { html = '<b>Coach: pass</b><div class="why">' + lbl('Think:') + ' nothing left is worth more than a point. If every dead stone is already captured, pass.</div>'; coachMove = -1; }
     else {
       coachMove = mv; var ex = coachExplain(st, mv, B, mc);
-      html = '<b>Coach: play ' + coord(mv) + ' (about ' + Math.round(info.winrate * 100) + '% to win)</b>' + ex.why.map(function(w){ return '<div class="why">' + w + '</div>'; }).join('') + '<div class="chips">' + ex.cards.map(function(n){ return '<button class="chip" data-card="' + n + '">' + n + '</button>'; }).join('') + '</div>';
+      html = '<b>Coach: play ' + coord(mv) + ' (about ' + Math.round(info.winrate * 100) + '% to win)</b>' + ex.why.map(function(w){ return '<div class="why">' + lbl(w) + '</div>'; }).join('') + '<div class="chips">' + ex.cards.map(function(n){ return chipHtml(n); }).join('') + '</div>';
     }
     c.innerHTML = html; gRender();
-    Array.prototype.forEach.call(c.querySelectorAll('[data-card]'), function(bt){ bt.onclick = function(){ guideOpen[bt.getAttribute('data-card')] = true; guideSave(); var gd = $('guide'); if (gd && !gd.classList.contains('open')) $('gGuideBtn').click(); else renderGuide(); }; });
+    Array.prototype.forEach.call(c.querySelectorAll('[data-card]'), function(bt){ bt.onclick = function(){ guideJump(bt.getAttribute('data-card')); }; });
   }, window.__fast ? 0 : 50);
 }
 $('gCoach').onclick = function(){ coachAsk(); };
@@ -1147,13 +1152,13 @@ function reviewRun(done){
     else if (loss < 0.28) { verdict = 'Mistake. You gave up about ' + Math.round(loss * 100) + '% win chance'; cls = 'bad'; }
     else { verdict = 'Big mistake. You gave up about ' + Math.round(loss * 100) + '% win chance'; cls = 'bad'; }
     var html = '<b>Review of ' + coord(pr.mv) + ': ' + verdict + '</b>';
-    if (best !== pr.mv && best >= 0 && loss >= 0.06) html += '<div class="why">Better: ' + coord(best) + ' (about ' + wrPct(vBest) + ' to win, yours ' + wrPct(vMine) + ')</div><div class="chips"><button class="chip" id="revWhy">Why?</button></div>';
+    if (best !== pr.mv && best >= 0 && loss >= 0.06) html += '<div class="why"><b class="better">Better:</b> ' + coord(best) + ' (about ' + wrPct(vBest) + ' to win, yours ' + wrPct(vMine) + ')</div><div class="chips"><button class="chip" id="revWhy">Why?</button></div>';
     var mine = coachExplain(pr.prev, pr.mv, B, pr.mc).cards, ideal = best >= 0 && best !== pr.mv ? coachExplain(pr.prev, best, B, pr.mc).cards : mine;
     var applied = mine.filter(function(n){ return ideal.indexOf(n) >= 0 || best === pr.mv || loss < 0.06; }), missed = ideal.filter(function(n){ return mine.indexOf(n) < 0; });
-    function tipRow(label, list){ return list.length ? '<div class="why">' + label + '</div><div class="chips">' + list.map(function(n){ return '<button class="chip" data-card="' + n + '">' + n + '</button>'; }).join('') + '</div>' : ''; }
-    html += tipRow('Tips you applied:', applied) + tipRow('Tips you missed:', missed);
+    function tipRow(label, cls, list){ return list.length ? '<div class="why tiph ' + cls + '">' + label + '</div><div class="chips">' + list.map(function(n){ return chipHtml(n); }).join('') + '</div>' : ''; }
+    html += tipRow('Tips you applied:', 'ok', applied) + tipRow('Tips you missed:', 'bad', missed);
     box.innerHTML = html; box.className = 'msg coach ' + cls;
-    Array.prototype.forEach.call(box.querySelectorAll('[data-card]'), function(bt){ bt.onclick = function(){ guideOpen[bt.getAttribute('data-card')] = true; guideSave(); var gd = $('guide'); if (gd && !gd.classList.contains('open')) $('gGuideBtn').click(); else renderGuide(); }; });
+    Array.prototype.forEach.call(box.querySelectorAll('[data-card]'), function(bt){ bt.onclick = function(){ guideJump(bt.getAttribute('data-card')); }; });
     var wb = $('revWhy');
     if (wb) wb.onclick = function(){ reviewWhy(pr, best, reply, vBest, vMine, tok); };
     if (done) done();
@@ -1169,13 +1174,13 @@ function reviewWhy(pr, best, reply, vBest, vMine, tok){
     if (tok !== revTok) return;
     var ex = coachExplain(pr.prev, best, B, pr.mc), sMine = E.play(pr.prev, pr.mv, B), line = '';
     var h = '<div class="why"><b>Why ' + coord(best) + ' is better</b></div>';
-    ex.why.forEach(function(w){ h += '<div class="why">' + w + '</div>'; });
-    if (sMine && reply >= 0) { var exr = coachExplain(sMine, reply, W, pr.mc + 1); h += '<div class="why">After your ' + coord(pr.mv) + ', the engine\'s best answer for White is ' + coord(reply) + ' and you are left with about ' + wrPct(vMine) + '. ' + exr.why[0].replace(/^Think: /, 'White\'s idea: ') + '</div>'; }
+    ex.why.forEach(function(w){ h += '<div class="why">' + lbl(w) + '</div>'; });
+    if (sMine && reply >= 0) { var exr = coachExplain(sMine, reply, W, pr.mc + 1); h += '<div class="why">After your ' + coord(pr.mv) + ', the engine\'s best answer for White is ' + coord(reply) + ' and you are left with about ' + wrPct(vMine) + '. ' + exr.why[0].replace(/^Think: /, lbl('Think:') + ' White\'s idea: ').replace(/^(Do|Avoid): /, '') + '</div>'; }
     if (sBest && replyBest >= 0) h += '<div class="why">After ' + coord(best) + ', White\'s best answer is ' + coord(replyBest) + ' and you keep about ' + wrPct(wrB) + '.</div>';
-    h += '<div class="chips">' + ex.cards.map(function(n){ return '<button class="chip" data-card="' + n + '">' + n + '</button>'; }).join('') + '</div>';
+    h += '<div class="chips">' + ex.cards.map(function(n){ return chipHtml(n); }).join('') + '</div>';
     var w = $('revWait'); if (w) w.remove();
     box.insertAdjacentHTML('beforeend', h);
-    Array.prototype.forEach.call(box.querySelectorAll('[data-card]'), function(bt){ bt.onclick = function(){ guideOpen[bt.getAttribute('data-card')] = true; guideSave(); var gd = $('guide'); if (gd && !gd.classList.contains('open')) $('gGuideBtn').click(); else renderGuide(); }; });
+    Array.prototype.forEach.call(box.querySelectorAll('[data-card]'), function(bt){ bt.onclick = function(){ guideJump(bt.getAttribute('data-card')); }; });
   }, window.__fast ? 0 : 60);
 }
 function reviewBtn(){ $('gReview').textContent = 'Move review: ' + (reviewOn ? 'on' : 'off'); }
@@ -1221,7 +1226,7 @@ var guideSel = {1:true, 2:true, 3:false, 4:false}, guideOpen = {}, guidePins = {
 function guideLoad(){
   var def = {}; var bs = game ? botStage(game.level) : 2;
   for (var i = 1; i <= 4; i++) def[i] = i <= bs;
-  guidePins = {}; guidePt = 0; guideView = null; guideOpen = {};
+  guidePins = {}; guidePt = 0; guideView = null; guideOpen = {}; jumpSnap = null; jumpOpened = {};
   try { var r = localStorage.getItem(GUIDE_KEY); if (r) { var o = JSON.parse(r); if (o && o.sel) { for (var k in o.sel) def[k] = !!o.sel[k]; } if (o && o.open) guideOpen = o.open; if (o && o.pins) guidePins = o.pins; if (o && o.pt) guidePt = o.pt; if (o && (o.view === 'focus' || o.view === 'lessons')) guideView = o.view; } } catch (e) {}
   if (!guideView) guideView = Object.keys(guidePins).length ? 'focus' : 'lessons';
   guideSel = def;
@@ -1241,7 +1246,7 @@ function guideLetter(g){
   return grp.length > 1 ? '-' + String.fromCharCode(97 + grp.indexOf(g)) : '';
 }
 function guideCard(g){
-  var d = document.createElement('div'); d.className = 'gi' + (guideOpen[g.name] ? ' open' : '');
+  var d = document.createElement('div'); d.className = 'gi' + (guideOpen[g.name] ? ' open' : ''); d.setAttribute('data-gname', g.name);
   var row = document.createElement('div'); row.className = 'ghr';
   var hd = document.createElement('button'); hd.className = 'gh'; hd.setAttribute('aria-expanded', guideOpen[g.name] ? 'true' : 'false');
   var nm = document.createElement('b'); nm.textContent = g.name;
@@ -1252,7 +1257,7 @@ function guideCard(g){
   pb.className = 'pin' + (on ? ' on' : ''); pb.innerHTML = PIN_SVG; pb.setAttribute('aria-pressed', on ? 'true' : 'false'); pb.setAttribute('aria-label', (on ? 'Unpin ' : 'Pin ') + g.name);
   pb.onclick = function(){ if (guidePins[g.name]) delete guidePins[g.name]; else guidePins[g.name] = 1; guideSave(true); renderGuide(); };
   row.appendChild(pb); d.appendChild(row);
-  hd.onclick = function(){ var o = !d.classList.contains('open'); d.classList.toggle('open', o); hd.setAttribute('aria-expanded', o ? 'true' : 'false'); guideOpen[g.name] = o; guideSave(); };
+  hd.onclick = function(){ var o = !d.classList.contains('open'); d.classList.toggle('open', o); hd.setAttribute('aria-expanded', o ? 'true' : 'false'); guideOpen[g.name] = o; delete jumpOpened[g.name]; guideSave(); };
   var body = document.createElement('div'); body.className = 'gb';
   var dia = guideDia(g);
   if (dia) { var sv = document.createElementNS(svgNS, 'svg'); sv.setAttribute('role', 'img'); sv.setAttribute('aria-label', g.name + ' diagram'); drawDiagram(sv, dia); body.appendChild(sv); }
@@ -1280,13 +1285,13 @@ function renderGuide(){
   var vw = $('gView'); vw.innerHTML = '';
   [['focus', 'Focus' + (nPins ? ' (' + nPins + ')' : '')], ['lessons', 'Lessons']].forEach(function(v){
     var b = document.createElement('button'); b.textContent = v[1]; b.className = guideView === v[0] ? 'on' : '';
-    b.onclick = function(){ guideView = v[0]; guideSave(); renderGuide(); }; vw.appendChild(b);
+    b.onclick = function(){ jumpSnap = null; guideView = v[0]; guideSave(); renderGuide(); }; vw.appendChild(b);
   });
   var st = $('gStages'); st.innerHTML = ''; st.classList.toggle('hide', guideView !== 'lessons');
   GST.forEach(function(s){
     var lb = document.createElement('label'); lb.className = guideSel[s.n] ? 'on' : '';
     var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!guideSel[s.n];
-    cb.onchange = function(){ guideSel[s.n] = cb.checked; guideSave(); renderGuide(); };
+    cb.onchange = function(){ jumpSnap = null; guideSel[s.n] = cb.checked; guideSave(); renderGuide(); };
     var sp = document.createElement('span'); sp.textContent = s.n + ' · ' + s.t;
     lb.appendChild(cb); lb.appendChild(sp); st.appendChild(lb);
   });
@@ -1302,7 +1307,25 @@ function renderGuide(){
   if (!any) { var e = document.createElement('p'); e.className = 'mute'; e.style.margin = '12px 4px'; e.textContent = focus ? 'Nothing pinned yet. Open Lessons and tap the pin on a card to keep it here.' : 'Tick at least one stage to see its shapes and tips.'; list.appendChild(e); }
 }
 $('gGuideBtn').onclick = function(){ $('guide').classList.add('open'); };
-$('guideClose').onclick = function(){ $('guide').classList.remove('open'); };
+$('guideClose').onclick = function(){ $('guide').classList.remove('open'); guideRestore(); };
+/* Tip bubbles in the coach / move review: open the guide on that card (Lessons view, its stage ticked, card expanded) as a TEMPORARY view. On close the panel goes back to the view, stage ticks and card states the player had before. A manual change of view or stage ticks while it is open keeps the player's change. */
+var jumpSnap = null, jumpOpened = {};
+function guideJump(name){
+  var g = null; GUIDE.forEach(function(x){ if (x.name === name) g = x; }); if (!g) return;
+  var gd = $('guide'), closed = getComputedStyle(gd).visibility === 'hidden';
+  if (closed && !jumpSnap) jumpSnap = {view:guideView, sel:JSON.parse(JSON.stringify(guideSel)), open:{}};
+  for (var k in jumpOpened) if (k !== name) { guideOpen[k] = jumpOpened[k]; delete jumpOpened[k]; }
+  if (!(name in jumpOpened)) jumpOpened[name] = !!guideOpen[name];
+  guideView = 'lessons'; guideSel[g.st] = true; guideOpen[name] = true;
+  gd.classList.add('open'); renderGuide();
+  var el = $('gList').querySelector('[data-gname="' + name.replace(/"/g, '\\"') + '"]'); if (el) setTimeout(function(){ el.scrollIntoView({block:'start'}); }, 30);
+}
+function guideRestore(){
+  for (var n in jumpOpened) guideOpen[n] = jumpOpened[n];
+  jumpOpened = {};
+  if (jumpSnap) { guideView = jumpSnap.view; guideSel = jumpSnap.sel; jumpSnap = null; }
+  guideSave(); renderGuide();
+}
 $('gBack').onclick = function(){ gBusy = false; renderHome(); show('home'); };
 
 /* ---------- Choice puzzles (pick the move) ---------- */
