@@ -82,7 +82,7 @@ button.sm{min-height:36px;min-width:100px;padding:6px 12px;text-align:center;whi
 .rtitle{color:#cfe8c8;font-size:14px;font-weight:500;margin-top:2px}
 button.ok{background:var(--ok);color:#0f2a12;font-weight:600}
 #botSel,#sizeSel,#gBotSel{-webkit-appearance:none;appearance:none;display:block;margin:0;min-height:30px;max-width:100%;font-size:14px;padding:4px 20px 4px 0;border:0;border-radius:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23a79f90' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 4px center;color:var(--mute)}
-#botSel option,#sizeSel option,#gBotSel option{background:#2a2824;color:var(--ink)}
+#botSel{color:var(--ink)!important}#botSel option,#sizeSel option,#gBotSel option{background:#2a2824;color:var(--ink)}
 .sect>.card.resume{padding:6px 10px;margin:10px 0 0}
 .card.resume .rlab{font-size:10px}
 .card.resume .rtitle{font-size:12px;margin-top:1px}
@@ -173,7 +173,7 @@ button{padding:6px 10px;min-height:34px}button.wide{padding:6px 10px;min-height:
   <p class="sub">A small offline Go (weiqi) trainer for 9x9 and 13x13 boards. Lessons, puzzles and a bot for each of 4 stages, from 20 kyu to 1 dan.</p>
   <div class="sect">
     <div class="stitle">Play</div>
-    <div class="row cont"><div class="sp"><div class="big">Play with bots</div><div class="selrow"><select id="botSel" aria-label="Bot level"></select><select id="sizeSel" aria-label="Board size"></select></div></div><button class="pri sm" id="playBtn">Play</button></div>
+    <div class="row cont"><div class="sp"><div class="selrow"><select id="botSel" aria-label="Bot level"></select><select id="sizeSel" aria-label="Board size"></select></div></div><button class="pri sm" id="playBtn">Play</button></div>
     <div class="card resume hide" id="resumeCard"><div class="row"><div class="sp"><div class="rlab">Game in progress</div><div class="rtitle" id="resumeTitle"></div></div><button class="ok sm" id="resumeBtn">Resume</button></div></div>
   </div>
   <div class="sect">
@@ -972,7 +972,10 @@ $('ansBtn').onclick = function(){
 
 /* ---------- Game vs bot ---------- */
 var GKEY = 'go9p.game' + SUF, KOMI = 7, game = null, gs = null, gBusy = false, gPrev = null, gConfirm = '';
-var STAGE_BOT = {1:{level:1, name:'Beginner bot', note:'Saves stones in atari and avoids silly moves. Still makes mistakes.'}, 2:{level:3, name:'Normal bot', note:'Tries hundreds of random games per move. Takes about a second.'}, 3:{level:4, name:'Fighting bot', note:'Tries thousands of random games to choose a move. Takes a few seconds.'}, 4:{level:5, name:'Whole-board bot', note:'Thinks longer and responds to ataris. Takes several seconds.'}};
+var STAGE_BOT = {1:{level:1, name:'Beginner', note:'Saves stones in atari and avoids silly moves. Still makes mistakes.'}, 2:{level:3, name:'Normal', note:'Tries hundreds of random games per move. Takes about a second.'}, 3:{level:4, name:'Fighting', note:'Tries thousands of random games to choose a move. Takes a few seconds.'}, 4:{level:5, name:'Whole-board', note:'Thinks longer and responds to ataris. Takes several seconds.'}};
+function isPvp(g){ return !!g && g.level === 0; }
+function turnC(){ return game && game.moves.length % 2 ? W : B; }
+function botLabel(lv){ return lv === 0 ? 'Player vs Player' : 'Bot ' + botStage(lv) + ' \u00B7 ' + STAGE_BOT[botStage(lv)].name; }
 function botStage(lv){ return lv === 1 ? 1 : lv === 3 ? 2 : lv === 4 ? 3 : 4; }
 try { var rg = localStorage.getItem(GKEY); if (rg) game = JSON.parse(rg); } catch (e) {}
 function saveGame(){ try { if (game) localStorage.setItem(GKEY, JSON.stringify(game)); else localStorage.removeItem(GKEY); } catch (e) {} }
@@ -987,15 +990,15 @@ function gameOver(){ return game.resigned || (gs.passes >= 2) || game.moves.leng
 function lastCount(){ return game ? game.moves.length : 0; }
 function refreshResume(){
   var c = $('resumeCard'); if (!c) return;
-  if (game && !game.done) { c.classList.remove('hide'); $('resumeTitle').textContent = 'Stage ' + botStage(game.level) + ' \u00B7 ' + STAGE_BOT[botStage(game.level)].name + ' \u00B7 ' + (game.size || 9) + '\u00D7' + (game.size || 9) + ' \u00B7 move ' + lastCount(); } else c.classList.add('hide');
+  if (game && !game.done) { c.classList.remove('hide'); $('resumeTitle').textContent = botLabel(game.level) + ' \u00B7 ' + (game.size || 9) + '\u00D7' + (game.size || 9) + ' \u00B7 move ' + lastCount(); } else c.classList.add('hide');
 }
 $('resumeBtn').onclick = function(){ openGame(); };
 var BOT_KEY = 'go1d.bot' + SUF, botPick = 3, SIZE_KEY = 'go1d.size' + SUF, sizePick = 9, COACH_KEY = 'go1d.coach' + SUF, coachAuto = false;
 try { if (+localStorage.getItem(SIZE_KEY) === 13) sizePick = 13; coachAuto = localStorage.getItem(COACH_KEY) === '1'; } catch (e) {}
-try { var bp = +localStorage.getItem(BOT_KEY); if ([1, 3, 4, 5].indexOf(bp) >= 0) botPick = bp; } catch (e) {}
+try { var bpr = localStorage.getItem(BOT_KEY), bp = +bpr; if (bpr !== null && bpr !== '' && [0, 1, 3, 4, 5].indexOf(bp) >= 0) botPick = bp; } catch (e) {}
 (function(){
   var sel = $('botSel'), h = '';
-  for (var k = 1; k <= 4; k++) h += '<option value="' + STAGE_BOT[k].level + '">Stage ' + k + ' \u00B7 ' + STAGE_BOT[k].name + '</option>';
+  for (var k = 1; k <= 4; k++) h += '<option value="' + STAGE_BOT[k].level + '">Bot ' + k + ' \u00B7 ' + STAGE_BOT[k].name + '</option>'; h += '<option value="0">Player vs Player</option>';
   sel.innerHTML = h; sel.value = String(botPick);
   sel.onchange = function(){ botPick = +sel.value; try { localStorage.setItem(BOT_KEY, String(botPick)); } catch (e) {} };
   var ss = $('sizeSel'); ss.innerHTML = '<option value="9">9\u00D79</option><option value="13">13\u00D713</option>'; ss.value = String(sizePick);
@@ -1015,7 +1018,7 @@ function openGame(){
   if (!game) return; setSize(game.size || 9); gs = replay(game); gBusy = false; gPrev = null; gConfirm = ''; coachClear(); reviewClear();
   gTitleSet();
   drawBoard('gboard', 'g'); gRender(); guideLoad(); renderGuide(); show('game');
-  if (!game.done && !gameOver() && game.moves.length % 2 === 1) botTurn();
+  if (!game.done && !gameOver() && !isPvp(game) && game.moves.length % 2 === 1) botTurn();
   else gStatus();
 }
 function gRender(){
@@ -1029,12 +1032,13 @@ function gStatus(extra){
   var sc = GoBot.score(gs.s.b, KOMI), line = 'Black ' + sc.black + ' · White ' + sc.white + ' + ' + KOMI + ' komi';
   var m = $('gmsg');
   if (game.done) {
-    var res = game.resigned ? 'You resigned. White wins.' : (sc.diff > 0 ? 'You win by ' + sc.diff + ' points!' : 'White wins by ' + (-sc.diff) + ' points.');
-    m.className = 'msg ' + (sc.diff > 0 && !game.resigned ? 'ok' : 'bad'); m.innerHTML = '<b>Game over</b><br>' + res + '<br><span class="mute">' + line + '</span>';
+    var pv = isPvp(game), res = pv ? (game.resigned ? (game.rb === W ? 'White' : 'Black') + ' resigned. ' + (game.rb === W ? 'Black' : 'White') + ' wins.' : (sc.diff > 0 ? 'Black wins by ' + sc.diff + ' points.' : 'White wins by ' + (-sc.diff) + ' points.')) : game.resigned ? 'You resigned. White wins.' : (sc.diff > 0 ? 'You win by ' + sc.diff + ' points!' : 'White wins by ' + (-sc.diff) + ' points.');
+    m.className = 'msg ' + (pv || (sc.diff > 0 && !game.resigned) ? 'ok' : 'bad'); m.innerHTML = '<b>Game over</b><br>' + res + '<br><span class="mute">' + line + '</span>';
   } else {
-    m.className = 'msg'; m.innerHTML = '<b>' + (extra || 'Your move (Black)') + '</b><br><span class="mute">' + line + '</span>';
+    m.className = 'msg'; m.innerHTML = '<b>' + (extra || (isPvp(game) ? (turnC() === B ? 'Black to play' : 'White to play') : 'Your move (Black)')) + '</b><br><span class="mute">' + line + '</span>';
   }
   if (game.done) recordGame();
+  var g3 = document.querySelector('.gt3'); if (g3) g3.classList.toggle('hide', isPvp(game));
   var gbs = $('gBotSel'); gbs.value = String(game.level); gbs.disabled = game.moves.length > 0 || !!game.done;
   $('gBotNote').textContent = gbs.disabled ? 'Locked after the first move' : 'Change it before your first move';
   $('gPass').disabled = !!game.done || gBusy; $('gUndo').disabled = gBusy || game.moves.length === 0;
@@ -1066,26 +1070,27 @@ function botTurn(){
   }, window.__fast ? 0 : (game.level >= 3 ? 60 : 900));
 }
 $('gboard').addEventListener('pointerdown', function(ev){
-  if (!game || game.done || gBusy || game.moves.length % 2 === 1) return;
+  var pv = isPvp(game); if (!game || game.done || gBusy || (!pv && game.moves.length % 2 === 1)) return;
   var rect = this.getBoundingClientRect(), sc = VB / rect.width;
   var x = Math.round(((ev.clientX - rect.left) * sc - M) / CELL), y = Math.round(((ev.clientY - rect.top) * sc - M) / CELL);
   if (x < 0 || y < 0 || x >= N || y >= N) return;
-  var i = y * N + x;
+  var i = y * N + x, tc = turnC();
   if (gs.s.b[i]) return;
-  var s2 = E.play(gs.s, i, B);
+  var s2 = E.play(gs.s, i, tc);
   if (!s2) { gStatus('Illegal move (suicide or ko)'); return; }
-  gConfirm = ''; coachClear(); reviewClear(); if (reviewOn) pendingRev = {prev:gs.s, last:gs.last, mc:game.moves.length, mv:i};
-  game.moves.push({c:B, i:i});
-  if (!checkEnd()) botTurn();
+  gConfirm = ''; coachClear(); reviewClear(); if (reviewOn && !pv) pendingRev = {prev:gs.s, last:gs.last, mc:game.moves.length, mv:i};
+  game.moves.push({c:tc, i:i});
+  if (!checkEnd()) { if (pv) gStatus(); else botTurn(); }
 });
 $('gPass').onclick = function(){
-  if (!game || game.done || gBusy || game.moves.length % 2 === 1) return;
-  gConfirm = ''; coachClear(); reviewClear(); game.moves.push({c:B, i:-1}); if (!checkEnd()) botTurn();
+  if (!game || game.done || gBusy || (!isPvp(game) && game.moves.length % 2 === 1)) return;
+  var pv = isPvp(game); gConfirm = ''; coachClear(); reviewClear(); game.moves.push({c:turnC(), i:-1}); if (!checkEnd()) { if (pv) gStatus(); else botTurn(); }
 };
 $('gUndo').onclick = function(){
   if (!game || gBusy || !game.moves.length) return;
   gConfirm = ''; game.resigned = false; game.done = false;
-  do { game.moves.pop(); } while (game.moves.length % 2 === 1);
+  do { game.moves.pop(); } while (!isPvp(game) && game.moves.length % 2 === 1);
+  delete game.rb;
   coachClear(); reviewClear(); saveGame(); gs = replay(game); gPrev = null; gRender(); gStatus();
 };
 $('gRestart').onclick = function(){
@@ -1096,12 +1101,12 @@ $('gRestart').onclick = function(){
 $('gResign').onclick = function(){
   if (!game || game.done || gBusy) return;
   if (gConfirm !== 'resign') { gConfirm = 'resign'; gStatus(); return; }
-  gConfirm = ''; game.resigned = true; game.done = true; saveGame(); gStatus();
+  gConfirm = ''; game.rb = turnC(); game.resigned = true; game.done = true; saveGame(); gStatus();
 };
 
 /* ---------- Game history (last 10 finished games) and offline analysis ---------- */
-function gTitleSet(){ $('gTitle').textContent = 'Stage ' + botStage(game.level) + ' bot \u00B7 ' + N + '\u00D7' + N; }
-(function(){ var sel = $('gBotSel'), h = ''; for (var k = 1; k <= 4; k++) h += '<option value="' + STAGE_BOT[k].level + '">Stage ' + k + ' \u00B7 ' + STAGE_BOT[k].name + '</option>'; sel.innerHTML = h;
+function gTitleSet(){ $('gTitle').textContent = (isPvp(game) ? 'Player vs Player' : 'Bot ' + botStage(game.level)) + ' \u00B7 ' + N + '\u00D7' + N; }
+(function(){ var sel = $('gBotSel'), h = ''; for (var k = 1; k <= 4; k++) h += '<option value="' + STAGE_BOT[k].level + '">Bot ' + k + ' \u00B7 ' + STAGE_BOT[k].name + '</option>'; h += '<option value="0">Player vs Player</option>'; sel.innerHTML = h;
   sel.onchange = function(){ if (!game || game.moves.length || game.done) { gStatus(); return; } game.level = +sel.value; saveGame(); gTitleSet(); gStatus(); refreshResume(); };
 })();
 var HIST_KEY = 'go9p.hist' + SUF, HIST_MAX = 10, hist = [], histRunning = false, histStat = '';
@@ -1114,7 +1119,7 @@ function recordGame(){
   var ex = null; hist.forEach(function(h){ if (h.id === game.rid) ex = h; });
   if (ex && ex.moves.length === game.moves.length && ex.resigned === !!game.resigned) return;
   var fin = replay(game), sc = GoBot.score(fin.s.b, KOMI);
-  var rec = {id:game.rid, t:Date.now(), level:game.level, size:game.size || 9, moves:game.moves.map(function(m){ return m.i; }), resigned:!!game.resigned, diff:sc.diff, an:null, part:null};
+  var rec = {id:game.rid, t:Date.now(), level:game.level, size:game.size || 9, moves:game.moves.map(function(m){ return m.i; }), resigned:!!game.resigned, rb:game.rb || 0, diff:sc.diff, an:null, part:null};
   hist = hist.filter(function(h){ return h.id !== game.rid; }); hist.unshift(rec); if (hist.length > HIST_MAX) hist.length = HIST_MAX;
   histSave(); histKick();
 }
@@ -1181,8 +1186,8 @@ function histRender(){
     h += '<div class="why" id="histTip" style="margin-top:8px"></div></div>';
   } else h += '<p class="mute" style="margin:8px 4px">The focus plan appears when the first game is analysed.</p>';
   hist.forEach(function(r, i){
-    var d = new Date(r.t), res = r.resigned ? 'You resigned' : r.diff > 0 ? 'You won by ' + r.diff : 'You lost by ' + (-r.diff);
-    var rc = (!r.resigned && r.diff > 0) ? ' ok' : ' bad', info = 'Stage ' + botStage(r.level) + ' \u00B7 ' + (STAGE_BOT[botStage(r.level)] ? STAGE_BOT[botStage(r.level)].name + ' \u00B7 ' : '') + r.size + '\u00D7' + r.size;
+    var d = new Date(r.t), res = r.level === 0 ? (r.resigned ? (r.rb === W ? 'White' : 'Black') + ' resigned' : r.diff > 0 ? 'Black won by ' + r.diff : 'White won by ' + (-r.diff)) : r.resigned ? 'You resigned' : r.diff > 0 ? 'You won by ' + r.diff : 'You lost by ' + (-r.diff);
+    var rc = (r.level === 0 ? (r.resigned ? r.rb === W : r.diff > 0) : (!r.resigned && r.diff > 0)) ? ' ok' : ' bad', info = (r.level === 0 ? 'Player vs Player \u00B7 Black moves analysed' : 'Bot ' + botStage(r.level) + ' \u00B7 ' + (STAGE_BOT[botStage(r.level)] ? STAGE_BOT[botStage(r.level)].name : '')) + ' \u00B7 ' + r.size + '\u00D7' + r.size;
     h += '<div class="hrow" data-g="' + i + '"><div class="hr1"><span class="hres' + rc + '">Game ' + (i + 1) + ' \u00B7 ' + res + '</span><span class="hwhen">' + d.toLocaleDateString(undefined, {day:'numeric', month:'short'}) + ' \u00B7 ' + d.toLocaleTimeString(undefined, {hour:'2-digit', minute:'2-digit'}) + '</span></div>';
     if (r.an && !r.an.err) { var nm = r.an.mist.length; h += '<div class="hsub">' + info + ' \u00B7 ' + nm + ' mistake' + (nm === 1 ? '' : 's') + ' \u00B7 ' + pct1(r.an.nb ? r.an.tot / r.an.nb : 0) + ' lost per move</div>';
       if (nm) { h += '<div class="hmist hide">'; r.an.mist.forEach(function(m){ h += '<div class="hm"><div class="hm1"><span>Move ' + (m.k / 2 + 1) + '</span><span>' + coordFor(r.size, m.mv) + ' \u2192 ' + coordFor(r.size, m.best) + '</span><em>\u2212' + m.loss + '%</em></div>' + (m.miss.length ? '<div class="hm2">Missed: ' + m.miss.join(', ') + '</div>' : '') + '</div>'; }); h += '</div>'; } }
@@ -1359,7 +1364,7 @@ var GUIDE = [
 var GCAT = [['start', 'Start of the game'], ['do', 'Do (good shapes)'], ['avoid', 'Avoid (bad shapes)'], ['think', 'Think (ask before you move)']];
 var guideSel = {1:true, 2:true, 3:false, 4:false}, guideOpen = {}, guidePins = {}, guidePt = 0, guideView = 'lessons';
 function guideLoad(){
-  var def = {}; var bs = game ? botStage(game.level) : 2;
+  var def = {}; var bs = game && game.level ? botStage(game.level) : 2;
   for (var i = 1; i <= 4; i++) def[i] = i <= bs;
   guidePins = {}; guidePt = 0; guideView = null; guideOpen = {}; jumpSnap = null; jumpOpened = {};
   try { var r = localStorage.getItem(GUIDE_KEY); if (r) { var o = JSON.parse(r); if (o && o.sel) { for (var k in o.sel) def[k] = !!o.sel[k]; } if (o && o.open) guideOpen = o.open; if (o && o.pins) guidePins = o.pins; if (o && o.pt) guidePt = o.pt; if (o && (o.view === 'focus' || o.view === 'lessons')) guideView = o.view; } } catch (e) {}
@@ -1581,7 +1586,7 @@ function renderAcct(){
   var h = '<div class="mute">Accounts on this device (name only, no password)</div>';
   accts.forEach(function(n, i){
     var on = n === acct;
-    h += '<div class="row acctrow"><div class="sp big">' + esc(n) + (on ? ' <span class="mute">\u00B7 current</span>' : '') + '</div>' + (on ? '' : '<button data-sw="' + i + '">Switch</button>') + '<button data-del="' + i + '" class="acctdel" aria-label="Delete ' + esc(n) + '">\u2715</button>' + '</div>';
+    h += '<div class="row acctrow"><div class="sp big">' + esc(n) + (on ? ' <span class="mute">\u00B7 current</span>' : '') + '</div>' + (on ? '' : '<button data-sw="' + i + '">Switch</button>') + (n.toLowerCase() === 'leo' ? '' : '<button data-del="' + i + '" class="acctdel" aria-label="Delete ' + esc(n) + '">\u2715</button>') + '</div>';
   });
   h += '<div class="row" style="margin-top:10px"><input id="acctNew" maxlength="20" placeholder="New account name" autocomplete="off" class="sp"><button class="pri" id="acctAdd">Add</button></div><div class="mute" id="acctMsg" style="margin-top:6px"></div>';
   p.innerHTML = h;
@@ -1601,6 +1606,7 @@ function addAcct(){
 }
 var delArm = '';
 function delAcct(n){
+  if (n.toLowerCase() === 'leo') return;
   if (delArm !== n) { delArm = n; acctMsg(accts.length < 2 ? 'Tap \u2715 again to erase "' + n + '" and start a new empty "leo".' : 'Tap \u2715 again to delete "' + n + '" and its progress.'); return; }
   var suf = acctSuffix(n);
   try { localStorage.removeItem('go9p.v1' + suf); localStorage.removeItem('go9p.game' + suf); localStorage.removeItem('go9p.guide' + suf); localStorage.removeItem('go9p.hist' + suf); } catch (e) {}

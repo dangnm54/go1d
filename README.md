@@ -32,6 +32,17 @@ Four stages, from 20 kyu to 1 dan. Each stage has lessons, puzzles and a game ag
 - The video lessons need internet.
 - The Stage 3 and 4 bots think for a few seconds, and the screen pauses while they do.
 
+## Rebuild from the source
+
+The whole app is one file, `index.html`, built from the files in `src/`.
+
+1. Install Node.js (any recent version).
+2. In a terminal: `cd src`, then `node build2.js`. This writes `src/dist/index2.html`.
+3. Copy `src/dist/index2.html` over `index.html` in the top folder (rename it to `index.html`).
+4. Bump the version in `sw.js` (for example `go1d-v23` to `go1d-v24`), then upload `index.html` and `sw.js`.
+
+Edit the app in `src/app2.template.html`, the bots in `src/bot.js` and `src/mcts.js`, the lessons in `src/lessons.json` and the puzzles in `src/puzzles_*.json`. `context.md` holds the project notes and design rules (read it first).
+
 ## For the person updating it
 
 When you upload a new `index.html`, also change the version name in `sw.js` (for example `go1d-v9` to `go1d-v10`). Otherwise phones keep showing the old copy.
