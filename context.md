@@ -1,4 +1,4 @@
-# go1d: context. Read this first, then build. (Rewritten clean 2026-12-14; reflects app version go1d-v24.)
+# go1d: context. Read this first, then build. (Rewritten clean 2026-12-14; reflects app version go1d-v25, repo layout 2026-12-19.)
 
 ## What it is
 Leo's offline, phone-first web Go (Chinese weiqi) app for solo play, personal use only, installable PWA. Name: go1d (was "go" / "Go Path to 1 Dan"). Live at https://dangnm54.github.io/go1d/ (GitHub Pages, user dangnm54, repo go1d). Test/preview link (Claude artifact, same app): https://claude.ai/artifact/EZKj4KVVdkRn9mR2RdSHiX (slug 6dca249a-d9e9-49bf-a75c-027c4e790910). Copy of this file also lives in the Claude Project "ideas" as go1d/context.md.
@@ -17,7 +17,7 @@ Leo's offline, phone-first web Go (Chinese weiqi) app for solo play, personal us
 - Hand-judged (not engine-proved): direction, reduce/invade, boundary-vs-dame puzzles and lessons, S3-S4 guide tips. If a real game contradicts one, revisit.
 - Known gaps: more S3-S4 reading/mixed puzzles; 13x13 lessons and puzzles not built (lessons/puzzles are 9x9 only); more hard tsumego (see Research).
 
-## App features (v24)
+## App features (v25)
 - ACCOUNTS: name only, no password; auto-login 'leo'; add/switch/delete from the home account chip; last account deletable (resets to empty leo). Keys go1d.accts, go1d.acct; data keys 'go9p.v1' / 'go9p.game' / 'go9p.guide' get suffix '.'+lowercase name (none for leo). A brand-new device gets a one-time preset for leo (stage 1-2 lessons + stage 2 puzzles done).
 - SYNC: GitHub version syncs progress through Supabase (table `progress`, row per lowercase account name, open RLS, publishable key in the app; Claude's shell cannot reach supabase.co, tests mock it). Merge = union of solved/lessons/missed, newer streak, max best, newest guide state and pins. A game in progress is NOT synced. Artifact version syncs through the claude db doc instead. Account delete also deletes the remote row.
 - HOME: sections Play and Stages. Play card: "Play with bots", bot-level dropdown (remembered per account, key go1d.bot+suffix), board-size dropdown 9x9/13x13 (key go1d.size+suffix), Play button (tap twice to replace a game in progress), small Resume card when a game exists.
@@ -30,8 +30,10 @@ Leo's offline, phone-first web Go (Chinese weiqi) app for solo play, personal us
 
 ## Build, files, release routine
 - Source in src/ on the Mac: app2.template.html, engine.js, bot.js (GoBot levels 1-3), mcts.js (GoMC levels 3-5, setN), lessons.json, puzzles_*.json, build2.js (node build2.js inlines everything into dist/index2.html, copied to deploy/index.html). Claude's cloud work copy: /home/claude/go. Test scripts t_*.py (Playwright) and sim2.js (bot-vs-bot).
-- deploy/ = index.html, sw.js, manifest.webmanifest, icons, README.md. sw.js `var VERSION = 'go1d-vNN'` MUST be bumped on every upload (latest go1d-v24). To update the live app Leo uploads index.html + sw.js to the GitHub repo (Add file > Upload files), waits about a minute, then opens the app twice. Progress stays (localStorage + Supabase).
-- Mac paths: /Users/dangnm/Documents/doc/code/claude-int/project/go1d/{deploy,src}. Mac commit routine: copy files to /mnt/user-data/outputs/go-deploy/, device_stage_files for fresh mtimes, device_commit_files (stagedPath + expectedMtimeMs), re-stage, wait ~6 s, md5-check. The first commit sometimes looks applied but is stale; re-check.
+- ONE Mac folder = the git repo: /Users/dangnm/Documents/doc/code/claude-int/project/go1d/app/ (root: index.html, sw.js, manifest.webmanifest, icons, README.md, context.md; src/: app2.template.html, engine.js, bot.js, mcts.js, lessons.json, puzzles_*.json, build2.js, tsumego.js). The old deploy/ and src/ folders were retired on 2026-12-19: deploy went to claude-int/_to_delete/go1d-cleanup-2026-12-19/, old src (puzzle builders, tsu_* checkers, sims, old tests) to app/archive/old-src/ (do NOT upload archive/ to git). The go1d/context.md in the project folder is only a pointer to this file.
+- sw.js `var VERSION = 'go1d-vNN'` MUST be bumped on every upload (latest go1d-v25). To update the live app Leo uploads the changed files from app (usually index.html, sw.js, src/app2.template.html, context.md) to GitHub repo dangnm54/go1d via Add file > Upload files, commits, waits about a minute, opens the app twice. Progress stays (localStorage + Supabase). v24 was uploaded and verified live with Claude in Chrome on 2026-12-19.
+- Rebuild: cd src, node build2.js (writes src/dist/index2.html), copy it over ../index.html, bump sw.js. Claude's cloud work copy /home/claude/go (tests t_*.py, backups) is disposable.
+- Mac commit routine: copy files to /mnt/user-data/outputs/<dir>/, device_stage_files for fresh mtimes, device_commit_files (stagedPath + expectedMtimeMs), wait ~6 s, md5-check with md5sum in device_bash (cd $HOME/mnt/claude-int/...). Removing files = move to claude-int/_to_delete/ (soul.md rule), never rm.
 - Preview: publish_files to the artifact slug above (get_artifact first; Leo also edits it through in-page Claude, so re-read if the version changed).
 - Never kept on purpose: localStorage keys 'go9p.*' (renaming would wipe saved progress).
 
@@ -41,7 +43,7 @@ Leo's offline, phone-first web Go (Chinese weiqi) app for solo play, personal us
 - Building blocks seen: Tenuki, BesoGo, Kaya (AGPL), gogogo.
 
 ## Open items
-- Leo to phone-test v24: Move review accuracy and speed, 13x13 speed, bot strength per stage, coach usefulness; tune thresholds and strengths from his feedback.
+- Leo to phone-test v25 (and v24): Move review accuracy and speed, 13x13 speed, bot strength per stage, coach usefulness; tune thresholds and strengths from his feedback.
 - 13x13 lessons/puzzles (Leo's plan: after Stage 3 lessons and beating the Normal bot).
 - More S3-S4 reading/mixed puzzles; optional progress snapshot to Mac progress/ on request.
 
@@ -76,4 +78,11 @@ Leo's offline, phone-first web Go (Chinese weiqi) app for solo play, personal us
 - Bot names: "Bot 1 · Beginner", "Bot 2 · Normal", "Bot 3 · Fighting", "Bot 4 · Whole-board" (dropdowns, game title, resume card, history). "Stage" is now used only for the learning stages. Home Play card: heading "Play with bots" removed, mode dropdown text is white.
 - Account "leo" can no longer be deleted (no X button, delAcct guard). Other accounts still can.
 - Bug fixed during v24: with no saved choice the Home bot dropdown defaulted to Player vs Player (+null = 0); now reads the raw value and defaults to Bot 2.
-- Repo layout (2026-12-19): Leo wants ONE git repo = live app + source. Ready folder on the Mac: claude-int/project/go1d/repo-go1d/ (root: index.html, sw.js, manifest, icons, README.md, context.md; src/: app2.template.html, engine.js, bot.js, mcts.js, lessons.json, puzzles_*.json, build2.js, tsumego.js). Rebuild: cd src, node build2.js, copy src/dist/index2.html to ../index.html, bump sw.js. Keep repo-go1d in sync on every ship; deploy/ and src/ in the go1d folder are the older working copies.
+- Repo layout (2026-12-19): Leo wants ONE git repo = live app + source. Ready folder on the Mac: claude-int/project/go1d/app/ (root: index.html, sw.js, manifest, icons, README.md, context.md; src/: app2.template.html, engine.js, bot.js, mcts.js, lessons.json, puzzles_*.json, build2.js, tsumego.js). Rebuild: cd src, node build2.js, copy src/dist/index2.html to ../index.html, bump sw.js. Keep app in sync on every ship; deploy/ and src/ in the go1d folder are the older working copies.
+
+## v25 (2026-12-30)
+- PUZZLE RESET (not lessons): Puzzles tab of each stage has "Reset puzzles in this stage" (shown only when a puzzle in that stage is solved; tap twice to confirm). Clears that stage's solved puzzles and missed list; lessons are never reset. Stored as save.pr[stage] = reset time; solved puzzles older than that are dropped, also when they come back through sync (mergeRemote takes the newest pr and calls applyResets).
+- SCENARIO MODE (9x9 only, practice, not saved to History): Home Play card has a "Scenario" button (tap twice to replace a game in progress). It builds a random mid-game position (12-28 moves: 4 random centre moves, then GoBot level 2 for both colours; both sides need >= 6 stones), Black to move, vs the bot chosen in the Home dropdown (Player vs Player falls back to Bot 2). game = {level, size:9, moves, scen:n (start moves), goal:{type, pts, n:10}}. Title shows "Scenario · Bot N · 9x9".
+- GOAL: every scenario has one goal, marked with red squares on the stones. atk = capture the marked White group (2-3 liberties, >= 2 stones) within 10 of Leo's moves; def = keep the marked Black group alive for 10 moves. goalEval(game) replays the moves each time (no stored latch). Results: Goal reached; attack after the limit = "Captured, but too slow" (he may keep playing after the limit); "Out of moves" while still uncaptured; Goal missed (defence group captured).
+- Controls: Undo stops at the scenario start; Restart returns to the start position (same goal). "New scenario" button inside the goal box (always there; after a move it becomes "Replace?" and needs a second tap; resets when another move is played or the goal type changes). "Goal [Random/Attack/Defense]" line above the Bot line (key go1d.scen+SUF) only sets the NEXT scenario, never touches the current game. Random alternates attack and defence (key go1d.scenlast+SUF).
+- Tests: t_preset.py, t_scen*.py (Playwright, mock supabase). Late attack capture path not exercised in tests.

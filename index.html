@@ -51,6 +51,7 @@ button:disabled{opacity:.4}
 #dia{max-width:360px;margin:0 auto}
 .msg{min-height:74px;margin:12px 0 10px}
 .msg b{font-size:18px}
+#gGoal b{font-size:15px}
 .coach .lb{font-weight:600}.coach b.better{display:inline;color:var(--ok)}.coach .lb.think,.coach .chip.c-think{color:var(--acc)}.coach .lb.do,.coach .chip.c-do,.coach .tiph.ok{color:var(--ok)}.coach .lb.avoid,.coach .chip.c-avoid,.coach .tiph.bad{color:var(--bad)}.coach .chip.c-start{color:#6aa5e0}.coach .chip.c-think{border-color:var(--acc)}.coach .chip.c-do{border-color:var(--ok)}.coach .chip.c-avoid{border-color:var(--bad)}.coach .chip.c-start{border-color:#6aa5e0}.coach .tiph{font-weight:600;margin-top:6px}
 .hrow{border:1px solid #4a463c;border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card)}.hrow b{display:block}.hmist{margin:6px 0 0;font-size:13px;line-height:1.4}.hbar{height:8px;border-radius:4px;background:#3a372f;margin:4px 0 8px;overflow:hidden}.hbar i{display:block;height:100%;background:var(--bad)}.hp{margin:10px 0}.hp .why{margin:3px 0;font-size:14px;line-height:1.4}
 .hr1{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.hres{font-weight:500}.hres.ok{color:var(--ok)}.hres.bad{color:var(--bad)}.hwhen{font-size:12px;color:var(--mute);white-space:nowrap}.hsub{font-size:13px;color:var(--mute);margin-top:2px}.hm{margin-top:8px;padding-top:8px;border-top:1px solid #3a372f;font-size:13px}.hm1{display:flex;justify-content:space-between;gap:8px}.hm1 em{font-style:normal;color:var(--bad)}.hm2{font-size:12px;color:var(--mute);margin-top:2px}.hdiv{height:0;border-top:1px solid #4a463c;margin:12px 0}
@@ -58,6 +59,7 @@ button:disabled{opacity:.4}
 #histBody .chip{width:auto;height:auto;flex:none;line-height:1.3;border:1px solid #5a554a;border-radius:999px;padding:5px 12px;min-height:0;min-width:0;font-size:12px;background:transparent;color:var(--mute);white-space:nowrap;text-align:left}
 #histBody .chip.c-think{color:var(--acc);border-color:var(--acc)}#histBody .chip.c-do{color:var(--ok);border-color:var(--ok)}#histBody .chip.c-avoid{color:var(--bad);border-color:var(--bad)}#histBody .chip.c-start{color:#6aa5e0;border-color:#6aa5e0}
 #gBotSel:disabled{opacity:.55}
+#gScenSel{-webkit-appearance:none;appearance:none;display:block;margin:0;min-height:30px;font-size:14px;padding:4px 20px 4px 0;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none' stroke='%23a79f90' stroke-width='1.5'%3E%3Cpath d='M1 1l4 4 4-4'/%3E%3C/svg%3E") no-repeat right 4px center;color:var(--ink)}#gScenSel option{background:#2a2824;color:var(--ink)}
 .msg.ok>b:first-child{color:var(--ok)}.msg.bad>b:first-child{color:var(--bad)}.msg.coach>b.better,.msg.coach b.better{color:var(--ok)}
 #gcoach,#greview{min-height:0;margin:12px 0 0;padding-top:10px;border-top:1px solid #4a463c}#gcoach::before,#greview::before{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--mute);margin-bottom:6px}#gcoach::before{content:"Coach"}#greview::before{content:"Move review"}.msg.coach>b:first-child{color:var(--ink);font-size:16px;line-height:1.3;margin-bottom:6px}.coach .wr{font-size:14px;font-weight:400;color:var(--mute)}.coach .why b{font-size:14px;display:inline}.coach .why{margin:4px 0;color:#d8d2c4}.coach .tiph{font-size:13px;margin-top:10px;margin-bottom:0}.coach .chips{margin-top:8px}.coach #revWhy{color:var(--ink)}.msg.ok.coach>b:first-child{color:var(--ok)}.msg.bad.coach>b:first-child{color:var(--bad)}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
@@ -174,6 +176,7 @@ button{padding:6px 10px;min-height:34px}button.wide{padding:6px 10px;min-height:
   <div class="sect">
     <div class="stitle">Play</div>
     <div class="row cont"><div class="sp"><div class="selrow"><select id="botSel" aria-label="Bot level"></select><select id="sizeSel" aria-label="Board size"></select></div></div><button class="pri sm" id="playBtn">Play</button></div>
+    <div class="row cont"><div class="sp mute" style="font-size:12px">Scenario: a random mid-game 9×9 position. You are Black and must find the move.</div><button class="sm" id="scenBtn">Scenario</button></div>
     <div class="card resume hide" id="resumeCard"><div class="row"><div class="sp"><div class="rlab">Game in progress</div><div class="rtitle" id="resumeTitle"></div></div><button class="ok sm" id="resumeBtn">Resume</button></div></div>
   </div>
   <div class="sect">
@@ -215,8 +218,10 @@ button{padding:6px 10px;min-height:34px}button.wide{padding:6px 10px;min-height:
 <div id="game" class="hide">
   <div class="top"><button id="gBack">‹ Back</button><div class="t" id="gTitle"></div><button id="gGuideBtn" style="min-width:64px">Guide</button></div>
   <div class="gcols"><div class="gleft">
+  <div id="gGoal" class="msg hide" style="min-height:0;margin:0 0 8px"></div>
   <svg id="gboard" viewBox="0 0 388 388" style="width:100%;display:block;border-radius:12px;background:#d9a85b;touch-action:manipulation" role="img" aria-label="Go board"></svg>
   <div class="msg" id="gmsg"></div>
+  <div class="gbot hide" id="gScenRow"><span class="mute">Goal</span><select id="gScenSel" aria-label="Scenario goal type"><option value="any">Random</option><option value="atk">Attack</option><option value="def">Defense</option></select><span class="mute">Used by the next new scenario</span></div>
   <div class="gbot" id="gBotRow"><span class="mute">Bot</span><select id="gBotSel" aria-label="Bot level for this game"></select><span class="mute" id="gBotNote"></span></div>
   <div class="btns gtools"><button id="gPass">Pass</button><button id="gUndo">Undo</button><button id="gRestart">Restart</button><button id="gResign">Resign</button></div>
   <div class="btns gtools gt3"><button id="gCoach">Coach: what next?</button><button id="gCoachAuto">Auto coach: off</button><button id="gReview">Move review: off</button></div>
@@ -663,6 +668,7 @@ var KEY = 'go9p.v1' + SUF, GUIDE_KEY = 'go9p.guide' + SUF;
 var save = {solved:{}, missed:[], streak:0, best:0, lastDaily:'', lessons:{}};
 try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); for (var k in o) save[k] = o[k]; } } catch (e) {}
 if (!save.lessons) save.lessons = {};
+if (!save.pr) save.pr = {};
 save.missed = (save.missed || []).filter(function(x){ return !save.solved[x]; });
 function persist(){ try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} if (!syncMerging) scheduleSync(); }
 function dayStr(d){ d = d || new Date(); return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate(); }
@@ -682,6 +688,9 @@ var STAGES = [
   plan:['Territory vs influence','Sente vs gote','Endgame (yose) values','Basic ko, simplifying when ahead']}
 ];
 function stageLessons(s){ return LESSONS.filter(function(l){return l.stage === s;}); }
+/* Puzzle reset: save.pr[stage] = time of the last reset; a solved puzzle older than that is dropped (also when it comes back from sync). Lessons are never reset. */
+function applyResets(){ var ch = false; PUZZLES.forEach(function(p){ var t = save.solved[p.id]; if (t && t < (save.pr[p.stage || 1] || 0)) { delete save.solved[p.id]; ch = true; } }); var n0 = save.missed.length; save.missed = save.missed.filter(function(x){ return !save.solved[x]; }); return ch; }
+applyResets();
 function stagePuzzles(s){ return PUZZLES.filter(function(p){return (p.stage || 1) === s;}); }
 /* One-time starting progress for leo on a brand-new device: stage 1-2 lessons and stage 2 puzzles done. */
 (function seedLeo(){
@@ -720,6 +729,7 @@ function renderHome(){
 /* ---------- Stage page ---------- */
 var curStage = 1, curTab = 'lessons';
 function openStage(id, tab){
+  lsResetArm = false;
   curStage = id; var s = STAGES[id - 1];
   $('stTitle').textContent = 'Stage ' + id + ' · ' + s.rank;
   var hasL = stageLessons(id).length, hasP = stagePuzzles(id).length;
@@ -729,6 +739,7 @@ function openStage(id, tab){
 }
 $('stBack').onclick = function(){ renderHome(); show('home'); };
 Array.prototype.forEach.call($('tabs').querySelectorAll('button'), function(b){ b.onclick = function(){ curTab = b.getAttribute('data-t'); renderTab(); }; });
+var lsResetArm = false, lsResetT = null;
 function renderTab(){
   Array.prototype.forEach.call($('tabs').querySelectorAll('button'), function(b){ b.classList.toggle('on', b.getAttribute('data-t') === curTab); });
   var s = STAGES[curStage - 1], h = '';
@@ -748,11 +759,16 @@ function renderTab(){
         inSec.forEach(function(p){ h += '<button class="chip' + (save.solved[p.id] ? ' done' : '') + (save.missed.indexOf(p.id) >= 0 ? ' miss' : '') + '" data-id="' + p.id + '">' + p.id + '</button>'; });
         h += '</div>';
       });
+      if (ps.some(function(p){ return save.solved[p.id]; })) h += '<button id="lsReset" class="mute" style="width:100%;margin-top:10px">' + (lsResetArm ? 'Tap again to reset all puzzles in this stage' : 'Reset puzzles in this stage') + '</button>';
     }
   }
   $('tabBody').innerHTML = h;
   Array.prototype.forEach.call($('tabBody').querySelectorAll('.lesson'), function(b){ b.onclick = function(){ openLesson(b.getAttribute('data-l')); }; });
   Array.prototype.forEach.call($('tabBody').querySelectorAll('.chip'), function(b){ b.onclick = function(){ openPuzzle(+b.getAttribute('data-id'), 'stage'); }; });
+  var rb = $('lsReset'); if (rb) rb.onclick = function(){
+    if (!lsResetArm) { lsResetArm = true; clearTimeout(lsResetT); lsResetT = setTimeout(function(){ lsResetArm = false; renderTab(); }, 3500); renderTab(); return; }
+    lsResetArm = false; clearTimeout(lsResetT); var t0 = Date.now(); save.pr[curStage] = t0; stagePuzzles(curStage).forEach(function(p){ delete save.solved[p.id]; }); save.missed = save.missed.filter(function(x){ return !save.solved[x]; }); persist(); renderTab();
+  };
   var mb = $('missBtn'); if (mb) mb.onclick = function(){ openPuzzle(save.missed[0], 'stage', true); };
 }
 function planned(s){ var h = '<div class="card"><div class="big">Planned for this stage</div><ul class="plan">'; s.plan.forEach(function(t){ h += '<li>' + t + '</li>'; }); return h + '</ul></div>'; }
@@ -1014,6 +1030,85 @@ $('playBtn').onclick = function(){
   playArm = 0; clearTimeout(playArmT); b.textContent = 'Play';
   game = {level:botPick, size:sizePick, moves:[], done:false, resigned:false}; saveGame(); openGame();
 };
+/* Scenario: a random mid-game 9x9 position (even number of moves, so Black is to play). Practice only, not saved to History. */
+var scenArm = 0, scenArmT = null, scenMode = 'any', SCEN_KEY = 'go1d.scen' + SUF;
+var scenLast = 'def', SCEN_LAST = 'go1d.scenlast' + SUF, newScenArm = -1;
+try { var sl0 = localStorage.getItem(SCEN_LAST); if (sl0 === 'atk' || sl0 === 'def') scenLast = sl0; } catch (e) {}
+try { var sm0 = localStorage.getItem(SCEN_KEY); if (sm0 === 'atk' || sm0 === 'def') scenMode = sm0; } catch (e) {}
+function genScenario(){
+  setSize(9);
+  var want = scenMode === 'any' ? (scenLast === 'atk' ? 'def' : 'atk') : scenMode;
+  for (var tries = 0; tries < 80; tries++) {
+    var s = {b:new Int8Array(81), ko:-1}, mv = [], last = -1, n = 12 + 2 * Math.floor(Math.random() * 9), ok = true;
+    for (var k = 0; k < n && ok; k++) {
+      var c = k % 2 ? W : B, i = -1;
+      if (k < 4) { var cs = []; for (var q = 0; q < 81; q++) { var x = q % 9, y = (q / 9) | 0; if (!s.b[q] && x > 1 && x < 7 && y > 1 && y < 7) cs.push(q); } i = cs[Math.floor(Math.random() * cs.length)]; }
+      else i = GoBot.pick(s, c, 2, last, k, false, KOMI);
+      if (i < 0) { ok = false; break; }
+      var s2 = E.play(s, i, c); if (!s2) { ok = false; break; }
+      s = s2; last = i; mv.push({c:c, i:i});
+    }
+    if (!ok) continue;
+    var nb = 0, nw = 0; for (var z = 0; z < 81; z++) { if (s.b[z] === B) nb++; else if (s.b[z] === W) nw++; }
+    if (nb < 6 || nw < 6) continue;
+    var cand = [], seenG = {};
+    for (var q2 = 0; q2 < 81; q2++) { var col = s.b[q2]; if (!col || seenG[q2]) continue; var gr = E.group(s.b, q2); gr.stones.forEach(function(t){ seenG[t] = 1; });
+      if (gr.libs >= 2 && gr.libs <= 3 && gr.stones.length >= 2) cand.push({type: col === W ? 'atk' : 'def', pts: gr.stones}); }
+    if (tries < 70) cand = cand.filter(function(x){ return x.type === want; });
+    if (!cand.length) continue;
+    var pk = cand[Math.floor(Math.random() * cand.length)];
+    scenLast = pk.type; try { localStorage.setItem(SCEN_LAST, scenLast); } catch (e) {}
+    return {moves:mv, goal:{type:pk.type, pts:pk.pts, n:10}};
+  }
+  return null;
+}
+/* Goal check: replays the moves after the start. atk = capture the marked White group; def = keep the marked Black group on the board. */
+function goalEval(g){
+  var gl = g.goal; if (!gl) return null;
+  var s = {b:new Int8Array(N * N), ko:-1}, bp = 0, st = 'run', want = gl.type === 'atk' ? W : B;
+  for (var k = 0; k < g.moves.length; k++) { var m = g.moves[k];
+    if (m.i < 0) s = {b:s.b, ko:-1}; else { var s2 = E.play(s, m.i, m.c); if (!s2) break; s = s2; }
+    if (k < g.scen) continue;
+    if (m.c === B) bp++;
+    var alive = gl.pts[0] !== undefined && s.b[gl.pts[0]] === want;
+    if (gl.type === 'atk' && !alive) { st = bp > gl.n ? 'late' : 'ok'; break; }
+    if (gl.type === 'def' && !alive) { st = 'fail'; break; }
+    if (bp >= gl.n) { if (gl.type === 'def') { st = 'ok'; break; } st = 'over'; }
+  }
+  return {st:st, left:Math.max(0, gl.n - bp), bp:bp};
+}
+function goalNextBtn(d, ev){
+  var bt = document.createElement('button'); bt.className = ev.st === 'run' ? 'sm' : 'pri sm'; bt.style.margin = '8px 0 0 14px'; var moved = game.moves.length > game.scen, armed = moved && newScenArm === game.moves.length; bt.textContent = armed ? 'Replace?' : 'New scenario';
+  bt.onclick = function(){ if (moved && !armed) { newScenArm = game.moves.length; goalUpdate(); return; } newScenArm = -1; coachClear(); reviewClear(); startScenario(game.level > 0 ? game.level : 3); };
+  d.appendChild(bt);
+}
+function goalUpdate(){
+  var d = $('gGoal'); if (!d) return;
+  var sr = $('gScenRow'); if (sr) { sr.classList.toggle('hide', !(game && game.scen)); $('gScenSel').value = scenMode; }
+  if (!game || !game.goal) { d.classList.add('hide'); return; }
+  var gl = game.goal, ev = goalEval(game), atk = gl.type === 'atk';
+  var txt = atk ? 'Goal: capture the marked White stones' : 'Goal: keep the marked Black stones alive';
+  if (ev.st === 'ok') { d.className = 'msg ok'; d.innerHTML = '<b>Goal reached \u2713</b><br><span class="mute">' + (atk ? 'You captured the group.' : 'The group survived.') + ' You can keep playing or restart.</span>'; }
+  else if (ev.st === 'late') { d.className = 'msg ok'; d.innerHTML = '<b>Captured, but too slow \u2713</b><br><span class="mute">It took ' + ev.bp + ' moves; the goal was ' + gl.n + '. It works, but it is not efficient.</span>'; }
+  else if (ev.st === 'over') { d.className = 'msg bad'; d.innerHTML = '<b>Out of moves \u2717</b><br><span class="mute">Keep playing to see if your plan still captures it (it will count as slow), or tap Restart.</span>'; }
+  else if (ev.st === 'fail') { d.className = 'msg bad'; d.innerHTML = '<b>Goal missed \u2717</b><br><span class="mute">' + (atk ? 'You ran out of moves.' : 'The group was captured.') + ' Tap Restart to try again.</span>'; }
+  else d.innerHTML = '<b>' + txt + '</b><br><span class="mute">' + (atk ? 'within ' : 'for ') + ev.left + ' more of your moves</span>', d.className = 'msg';
+  goalNextBtn(d, ev);
+}
+$('scenBtn').onclick = function(){
+  var b = $('scenBtn');
+  if (game && !game.done && lastCount() > 0 && !scenArm) { scenArm = 1; b.textContent = 'Replace?'; clearTimeout(scenArmT); scenArmT = setTimeout(function(){ scenArm = 0; b.textContent = 'Scenario'; }, 3500); return; }
+  scenArm = 0; clearTimeout(scenArmT); b.textContent = 'Scenario';
+  startScenario(botPick > 0 ? botPick : 3);
+};
+$('gScenSel').onchange = function(){
+  scenMode = this.value; try { localStorage.setItem(SCEN_KEY, scenMode); } catch (e) {}
+  newScenArm = -1; if (game && game.scen) goalUpdate();
+};
+function startScenario(lv){
+  var sc = genScenario(); if (!sc) return;
+  game = {level:lv, size:9, moves:sc.moves, scen:sc.moves.length, goal:sc.goal, done:false, resigned:false}; saveGame(); openGame();
+}
 function openGame(){
   if (!game) return; setSize(game.size || 9); gs = replay(game); gBusy = false; gPrev = null; gConfirm = ''; coachClear(); reviewClear();
   gTitleSet();
@@ -1026,6 +1121,8 @@ function gRender(){
   gPrev = Array.prototype.slice.call(gs.s.b);
   var m = $('gmarks'); m.innerHTML = '';
   if (gs.last >= 0) { var c2 = gs.s.b[gs.last]; if (c2) el('circle', {cx:px(gs.last % N), cy:px((gs.last / N) | 0), r:5, fill:c2 === B ? '#fff' : '#000'}, m); }
+  if (game && game.goal) game.goal.pts.forEach(function(t){ if (gs.s.b[t]) el('rect', {x:px(t % N) - R * 0.42, y:px((t / N) | 0) - R * 0.42, width:R * 0.84, height:R * 0.84, rx:3, fill:'none', stroke:'#d33', 'stroke-width':3}, m); });
+  goalUpdate();
   if (coachMove >= 0 && !gs.s.b[coachMove]) { el('circle', {cx:px(coachMove % N), cy:px((coachMove / N) | 0), r:R * 0.7, fill:'none', stroke:'#2f8f4e', 'stroke-width':3, 'stroke-dasharray':'5 3'}, m); }
 }
 function gStatus(extra){
@@ -1041,7 +1138,7 @@ function gStatus(extra){
   var g3 = document.querySelector('.gt3'); if (g3) g3.classList.toggle('hide', isPvp(game));
   var gbs = $('gBotSel'); gbs.value = String(game.level); gbs.disabled = game.moves.length > 0 || !!game.done;
   $('gBotNote').textContent = gbs.disabled ? 'Locked after the first move' : 'Change it before your first move';
-  $('gPass').disabled = !!game.done || gBusy; $('gUndo').disabled = gBusy || game.moves.length === 0;
+  $('gPass').disabled = !!game.done || gBusy; $('gUndo').disabled = gBusy || game.moves.length <= (game.scen || 0);
   $('gResign').disabled = !!game.done || gBusy;
   $('gRestart').textContent = gConfirm === 'restart' ? 'Tap again to restart' : 'Restart';
   $('gResign').textContent = gConfirm === 'resign' ? 'Tap again to resign' : 'Resign';
@@ -1087,16 +1184,19 @@ $('gPass').onclick = function(){
   var pv = isPvp(game); gConfirm = ''; coachClear(); reviewClear(); game.moves.push({c:turnC(), i:-1}); if (!checkEnd()) { if (pv) gStatus(); else botTurn(); }
 };
 $('gUndo').onclick = function(){
-  if (!game || gBusy || !game.moves.length) return;
+  if (!game || gBusy || game.moves.length <= (game.scen || 0)) return;
   gConfirm = ''; game.resigned = false; game.done = false;
-  do { game.moves.pop(); } while (!isPvp(game) && game.moves.length % 2 === 1);
+  do { game.moves.pop(); } while (!isPvp(game) && game.moves.length % 2 === 1 && game.moves.length > (game.scen || 0));
   delete game.rb;
   coachClear(); reviewClear(); saveGame(); gs = replay(game); gPrev = null; gRender(); gStatus();
 };
 $('gRestart').onclick = function(){
   if (!game || gBusy) return;
   if (gConfirm !== 'restart') { gConfirm = 'restart'; gStatus(); return; }
-  gConfirm = ''; coachClear(); reviewClear(); game = {level:game.level, size:game.size || 9, moves:[], done:false, resigned:false}; saveGame(); gs = replay(game); gPrev = null; gRender(); gStatus();
+  gConfirm = ''; coachClear(); reviewClear();
+  if (game.scen) { game.moves = game.moves.slice(0, game.scen); game.done = false; game.resigned = false; delete game.rb; }
+  else game = {level:game.level, size:game.size || 9, moves:[], done:false, resigned:false};
+  saveGame(); gs = replay(game); gPrev = null; gRender(); gStatus();
 };
 $('gResign').onclick = function(){
   if (!game || game.done || gBusy) return;
@@ -1105,7 +1205,7 @@ $('gResign').onclick = function(){
 };
 
 /* ---------- Game history (last 10 finished games) and offline analysis ---------- */
-function gTitleSet(){ $('gTitle').textContent = (isPvp(game) ? 'Player vs Player' : 'Bot ' + botStage(game.level)) + ' \u00B7 ' + N + '\u00D7' + N; }
+function gTitleSet(){ $('gTitle').textContent = (game.scen ? 'Scenario \u00B7 ' : '') + (isPvp(game) ? 'Player vs Player' : 'Bot ' + botStage(game.level)) + ' \u00B7 ' + N + '\u00D7' + N; }
 (function(){ var sel = $('gBotSel'), h = ''; for (var k = 1; k <= 4; k++) h += '<option value="' + STAGE_BOT[k].level + '">Bot ' + k + ' \u00B7 ' + STAGE_BOT[k].name + '</option>'; h += '<option value="0">Player vs Player</option>'; sel.innerHTML = h;
   sel.onchange = function(){ if (!game || game.moves.length || game.done) { gStatus(); return; } game.level = +sel.value; saveGame(); gTitleSet(); gStatus(); refreshResume(); };
 })();
@@ -1114,7 +1214,7 @@ try { var hr = JSON.parse(localStorage.getItem(HIST_KEY) || '[]'); if (Array.isA
 function histSave(){ try { localStorage.setItem(HIST_KEY, JSON.stringify(hist)); } catch (e) {} }
 function coordFor(size, i){ var n0 = N; if (n0 !== size) setSize(size); var c = coord(i); if (n0 !== size) setSize(n0); return c; }
 function recordGame(){
-  if (!game || !game.done || game.moves.length < 8) return;
+  if (!game || !game.done || game.scen || game.moves.length < 8) return;
   if (!game.rid) { game.rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); saveGame(); }
   var ex = null; hist.forEach(function(h){ if (h.id === game.rid) ex = h; });
   if (ex && ex.moves.length === game.moves.length && ex.resigned === !!game.resigned) return;
@@ -1517,7 +1617,9 @@ function mergeRemote(rem){
   if (!rem || !rem.save) return false;
   var ch = false, r = rem.save, k;
   for (k in (r.solved || {})) if (!save.solved[k]) { save.solved[k] = r.solved[k]; ch = true; }
+  for (k in (r.pr || {})) if (r.pr[k] > (save.pr[k] || 0)) { save.pr[k] = r.pr[k]; ch = true; }
   for (k in (r.lessons || {})) if (!save.lessons[k]) { save.lessons[k] = r.lessons[k]; ch = true; }
+  if (applyResets()) ch = true;
   (r.missed || []).forEach(function(x){ if (!save.solved[x] && save.missed.indexOf(x) < 0) { save.missed.push(x); ch = true; } });
   var n0 = save.missed.length; save.missed = save.missed.filter(function(x){ return !save.solved[x]; }); if (save.missed.length !== n0) ch = true;
   if (dnum(r.lastDaily) > dnum(save.lastDaily)) { save.lastDaily = r.lastDaily; save.streak = r.streak || 0; ch = true; }
